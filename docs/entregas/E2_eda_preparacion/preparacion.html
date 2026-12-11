@@ -12,7 +12,7 @@
 <meta name="author" content="Cesar Candelario Fuentes Anica">
 <meta name="dcterms.date" content="2026-11-06">
 
-<title>Preparación de los Datos: calidad y limpieza – Proyecto Almacenes y Minería de Datos</title>
+<title>Preparación y Limpieza de Datos – Proyecto Almacenes y Minería de Datos</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bcee6f4fb1efaec4da1e3493886933c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6ac2aec46ad7f46b16024ee4409aa65c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +79,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -215,15 +244,23 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#diagnóstico-de-calidad-y-registro-de-limpieza" id="toc-diagnóstico-de-calidad-y-registro-de-limpieza" class="nav-link active" data-scroll-target="#diagnóstico-de-calidad-y-registro-de-limpieza">1. Diagnóstico de Calidad y Registro de Limpieza</a></li>
+  <li><a href="#justificación-de-estrategia-de-muestreo" id="toc-justificación-de-estrategia-de-muestreo" class="nav-link" data-scroll-target="#justificación-de-estrategia-de-muestreo">2. Justificación de Estrategia de Muestreo</a></li>
+  <li><a href="#verificación-antes-vs.-después-de-la-limpieza" id="toc-verificación-antes-vs.-después-de-la-limpieza" class="nav-link" data-scroll-target="#verificación-antes-vs.-después-de-la-limpieza">3. Verificación Antes vs.&nbsp;Después de la Limpieza</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Preparación de los Datos: calidad y limpieza</h1>
+<h1 class="title">Preparación y Limpieza de Datos</h1>
 <p class="subtitle lead">E2: EDA y Preparación — Rescate Tecnológico con Linux</p>
 </div>
 
@@ -256,8 +293,191 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="diagnóstico-de-calidad-y-registro-de-limpieza" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-de-calidad-y-registro-de-limpieza">1. Diagnóstico de Calidad y Registro de Limpieza</h2>
+<p>A partir del ensamble crudo (<code>2,684</code> planteles en <code>19</code> entidades federativas y <code>56</code> columnas), se auditaron los seis frentes de calidad de datos mediante <code>pipeline/src/calidad.py</code> y se ejecutaron las reglas deterministas en <code>pipeline/src/limpieza.py</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 23%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frente de calidad</th>
+<th style="text-align: left;">Variable(s)</th>
+<th style="text-align: center;">Filas / Celdas afectadas</th>
+<th style="text-align: left;">Decisión aplicada</th>
+<th style="text-align: left;">Justificación técnica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Valores faltantes y ceros estructurales</strong></td>
+<td style="text-align: left;"><code>computadora</code>, <code>laptop</code>, <code>silla</code>, <code>pizarron</code></td>
+<td style="text-align: center;">983 ceros en <code>computadora</code> (36.62%), 355 en <code>silla</code> (13.23%)</td>
+<td style="text-align: left;">Conservar ceros sin imputar</td>
+<td style="text-align: left;">Representan carencia física real en planteles marginados, no datos perdidos.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1b. Faltantes por fallo de conversión</strong></td>
+<td style="text-align: left;"><code>num_aulas</code>, <code>estructuras_atipicas</code>, <code>num_edificios</code></td>
+<td style="text-align: center;">2,684 celdas (100%)</td>
+<td style="text-align: left;">Rescate por expresión regular sobre cadenas crudas / exclusión de razones si persiste ausencia</td>
+<td style="text-align: left;">El <code>SAFE_CAST(... AS INT64)</code> inicial convirtió textos no estándar en <code>NULL</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2. Duplicados</strong></td>
+<td style="text-align: left;">Llave <code>(cct, anio)</code></td>
+<td style="text-align: center;">0 filas duplicadas</td>
+<td style="text-align: left;">Sin eliminación</td>
+<td style="text-align: left;">Existen exactamente 2,684 combinaciones únicas <code>(cct, anio)</code> y 2,684 <code>cct</code> distintos.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>3. Valores atípicos (IQR y <span class="math inline">\(z\)</span> robusto)</strong></td>
+<td style="text-align: left;"><code>computadora</code>, <code>silla</code>, <code>pizarron</code></td>
+<td style="text-align: center;">Colas derechas extremas (máx. 140 computadoras, 1,117 sillas)</td>
+<td style="text-align: left;">Conservar valores extremos</td>
+<td style="text-align: left;">Corresponden a secundarias y planteles urbanos de alta matrícula; eliminarlos subestimaría el ahorro de licencias.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>4. Inconsistencias categóricas</strong></td>
+<td style="text-align: left;"><code>entidad_federativa_etq</code>, <code>ambito</code>, <code>nivel</code></td>
+<td style="text-align: center;">2,684 filas estandarizadas</td>
+<td style="text-align: left;">Homologación a mayúsculas y catálogo único</td>
+<td style="text-align: left;">Garantiza consistencia en agrupaciones por entidad y ámbito (<code>RURAL</code> vs.&nbsp;<code>URBANO</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>5. Tipos, rangos y corrimientos</strong></td>
+<td style="text-align: left;"><code>nombre</code>, <code>fn_nombre</code>, <code>con_luz</code></td>
+<td style="text-align: center;">1 fila corrida (<code>08DJN0231Q</code>); 2,684 filas constantes en <code>con_luz</code></td>
+<td style="text-align: left;">Corregir <code>08DJN0231Q</code>; eliminar <code>fn_nombre</code> y <code>con_luz</code></td>
+<td style="text-align: left;"><code>fn_nombre</code> tiene 99.96% de nulos y <code>con_luz</code> tiene varianza nula (<code>100% CON LUZ</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>6. Llaves sin pareja entre fuentes</strong></td>
+<td style="text-align: left;"><code>entidad_federativa_etq</code></td>
+<td style="text-align: center;">0 filas sin cruce</td>
+<td style="text-align: left;">Conservar cruce completo</td>
+<td style="text-align: left;">Coincidencia del 100% entre SEP (2020–2022), CONAPO (2020) y PEF (2026) en las 19 entidades.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="justificación-de-estrategia-de-muestreo" class="level2">
+<h2 class="anchored" data-anchor-id="justificación-de-estrategia-de-muestreo">2. Justificación de Estrategia de Muestreo</h2>
+<p>De acuerdo con la configuración del proyecto (<code>muestreo.activo: false</code> en <code>pipeline/config.yaml</code>), <strong>no se aplica submuestreo</strong> y se conserva el <strong>100% de los registros válidos (<span class="math inline">\(n = 2,684\)</span> planteles)</strong> por tres razones:</p>
+<ol type="1">
+<li><strong>Costo computacional bajo:</strong> El conjunto analítico completo ocupa menos de 2 MB, por lo que procesarlo íntegro en BigQuery y Python no compromete tiempos ni créditos.</li>
+<li><strong>Representatividad estatal desigual:</strong> La distribución territorial está concentrada en estados como Guerrero (<span class="math inline">\(904\)</span> CCT, 33.7%) y Zacatecas (<span class="math inline">\(342\)</span> CCT); muestrear reduciría a niveles críticos las muestras de entidades con menor cobertura.</li>
+<li><strong>Preservación de ceros estructurales:</strong> Mantener el universo completo evita alterar las estimaciones municipales (<span class="math inline">\(392\)</span> municipios) requeridas para la pregunta <span class="math inline">\(P_4\)</span>.</li>
+</ol>
+<hr>
+</section>
+<section id="verificación-antes-vs.-después-de-la-limpieza" class="level2">
+<h2 class="anchored" data-anchor-id="verificación-antes-vs.-después-de-la-limpieza">3. Verificación Antes vs.&nbsp;Después de la Limpieza</h2>
+<p>La limpieza preserva íntegramente las distribuciones de las variables clave del negocio, manteniendo inalterados los indicadores de desigualdad (coeficiente de Gini) y la brecha entre escuelas rurales y urbanas:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Momento</th>
+<th style="text-align: center;">Conteo válido (<span class="math inline">\(n\)</span>)</th>
+<th style="text-align: center;">Media</th>
+<th style="text-align: center;">Mediana</th>
+<th style="text-align: center;">IQR</th>
+<th style="text-align: center;">Gini</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>computadora</code></strong></td>
+<td style="text-align: left;">Antes (Crudo)</td>
+<td style="text-align: center;">2,684</td>
+<td style="text-align: center;">4.48</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">0.7738</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>computadora</code></strong></td>
+<td style="text-align: left;">Después (Limpio)</td>
+<td style="text-align: center;">2,684</td>
+<td style="text-align: center;">4.48</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">0.7738</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>silla</code></strong></td>
+<td style="text-align: left;">Antes (Crudo)</td>
+<td style="text-align: center;">2,684</td>
+<td style="text-align: center;">81.42</td>
+<td style="text-align: center;">47.50</td>
+<td style="text-align: center;">95.00</td>
+<td style="text-align: center;">0.5915</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>silla</code></strong></td>
+<td style="text-align: left;">Después (Limpio)</td>
+<td style="text-align: center;">2,684</td>
+<td style="text-align: center;">81.42</td>
+<td style="text-align: center;">47.50</td>
+<td style="text-align: center;">95.00</td>
+<td style="text-align: center;">0.5915</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>pizarron</code></strong></td>
+<td style="text-align: left;">Antes (Crudo)</td>
+<td style="text-align: center;">2,684</td>
+<td style="text-align: center;">6.14</td>
+<td style="text-align: center;">5.00</td>
+<td style="text-align: center;">6.00</td>
+<td style="text-align: center;">0.4466</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>pizarron</code></strong></td>
+<td style="text-align: left;">Después (Limpio)</td>
+<td style="text-align: center;">2,684</td>
+<td style="text-align: center;">6.14</td>
+<td style="text-align: center;">5.00</td>
+<td style="text-align: center;">6.00</td>
+<td style="text-align: center;">0.4466</td>
+</tr>
+</tbody>
+</table>
+<div id="46a19fcd" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+*Fig. 5. Comparación de la distribución de computadoras por plantel antes y después de la preparación de datos.*
 
 
+*Fig. 6. Comparación de la distribución de sillas por plantel antes y después de la preparación de datos.*
+
+
+*Fig. 7. Comparación de la distribución de pizarrones por plantel antes y después de la preparación de datos.*
+</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/tmp/ipykernel_23977/174850312.py:56: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()</code></pre>
+</div>
+</div>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

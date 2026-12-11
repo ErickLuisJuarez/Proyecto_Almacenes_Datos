@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bcee6f4fb1efaec4da1e3493886933c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6ac2aec46ad7f46b16024ee4409aa65c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +79,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -215,8 +244,14 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#ajustes-derivados-de-la-evidencia-empírica-eda" id="toc-ajustes-derivados-de-la-evidencia-empírica-eda" class="nav-link active" data-scroll-target="#ajustes-derivados-de-la-evidencia-empírica-eda">1. Ajustes Derivados de la Evidencia Empírica (EDA)</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -256,8 +291,34 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="ajustes-derivados-de-la-evidencia-empírica-eda" class="level2">
+<h2 class="anchored" data-anchor-id="ajustes-derivados-de-la-evidencia-empírica-eda">1. Ajustes Derivados de la Evidencia Empírica (EDA)</h2>
+<p>Con base en la auditoría de la vista <code>proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo</code> se formalizan los siguientes ajustes al alcance que teníamos en cuenta en E0 y al diseño de almacenamiento de E1:</p>
+<ol type="1">
+<li><strong>Naturaleza de corte transversal repetido:</strong>
+<ul>
+<li><em>Planteamiento previo:</em> Seguimiento de infraestructura educativa a lo largo del periodo 2020–2022.</li>
+<li><em>Ajuste:</em> Al verificar que existen <strong>2,684 combinaciones únicas <code>(cct, anio)</code></strong> y exactamente <strong>2,684 planteles únicos (<code>cct</code>)</strong> distribuidos en <strong>19 entidades federativas</strong> (10 entidades en 2020, 11 en 2021 y 15 en 2022), se establece que el dataset es un <strong>corte transversal repetido por olas estatales</strong> y no un panel longitudinal. Las comparaciones entre años deben controlarse por entidad y ámbito (<code>RURAL</code> vs.&nbsp;<code>URBANO</code>), evitando atribuir cambios composicionales a evolución temporal de las mismas escuelas.</li>
+</ul></li>
+<li><strong>Tratamiento de CONAPO 2020 y PEF 2026 como atributos de contexto estatal fijo:</strong>
+<ul>
+<li><em>Planteamiento previo:</em> Cruce temporal por año entre infraestructura, marginación y presupuesto.</li>
+<li><em>Ajuste:</em> Dado que <code>Infraestructura</code> abarca levantamientos de <strong>2020–2022</strong>, mientras que <code>Indice de marginación</code> corresponde al corte censal <strong>2020</strong> y <code>PEF</code> al ejercicio fiscal <strong>2026</strong> desglosado por partidas estatales, ambas fuentes se integran mediante <code>LEFT JOIN</code> por <code>entidad_federativa_etq</code> (previa agregación del PEF por entidad para evitar duplicación de planteles). En el modelo analítico funcionan como variables de contexto estructural estatal y no como series anuales sincronizadas.</li>
+</ul></li>
+<li><strong>Acotamiento de la estimación de ahorro municipal (<span class="math inline">\(P_4\)</span>):</strong>
+<ul>
+<li><em>Planteamiento previo:</em> Estimación nacional por municipio del ahorro en licenciamiento y contraste contra presupuesto municipal.</li>
+<li><em>Ajuste:</em> La estimación municipal se circunscribe a los <strong>392 municipios</strong> presentes en las 19 entidades auditadas, utilizando el parque de cómputo reportado (<code>computadora + laptop</code>) como base de cálculo, mientras que el contraste presupuestal (<code>monto_pef_sep_2026</code>) se reporta a nivel entidad federativa.</li>
+</ul></li>
+<li><strong>Redefinición de reglas de limpieza para variables críticas (insumo para Parte B):</strong>
+<ul>
+<li><strong>Ceros estructurales:</strong> No se eliminarán ni imputarán los valores iguales a <code>0</code> en <code>computadora</code> (36.62%), <code>laptop</code> (75.37%) o <code>silla</code> (13.23%), ya que representan carencia real de equipamiento y son el núcleo de la medición de brecha digital (<span class="math inline">\(Gini = 0.7738\)</span>).</li>
+<li><strong>Depuración de columnas sin varianza o con fallos de origen:</strong> Se excluye <code>con_luz</code> del modelado predictivo por presentar varianza nula (<code>100% CON LUZ</code>), se descarta <code>fn_nombre</code> (99.96% nulos) tras corregir el corrimiento del registro <code>08DJN0231Q</code>, y se instruye el rescate de cadenas originales en <code>num_aulas</code>, <code>estructuras_atipicas</code> y <code>num_edificios</code> antes de aplicar <code>CAST</code> numérico.</li>
+</ul></li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

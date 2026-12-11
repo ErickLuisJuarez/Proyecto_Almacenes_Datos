@@ -1,5 +1,5 @@
 ---
-title: "Documento de decisiones"
+title: "Resumen Ejecutivo de Decisiones de Datos"
 subtitle: "E2: EDA y Preparación — Rescate Tecnológico con Linux"
 author:
   - "Erick Luis Juárez"
@@ -12,3 +12,46 @@ format:
     theme: cosmo
     toc: true
 ---
+
+## Propósito del Documento
+
+Este informe explica, sin tecnicismos, qué problemas encontramos al revisar la información oficial de **2,684 escuelas públicas en 19 estados de México**, cómo los corregimos y qué limitaciones debemos tomar en cuenta al interpretar los resultados de ahorro tecnológico y conectividad.
+
+---
+
+## Decisiones Principales Tomadas
+
+### 1. Respetar las escuelas sin computadoras en lugar de "rellenar" datos
+* **Qué se encontró:** El **36.6% de las escuelas auditadas (983 planteles)** reportó tener **cero computadoras**, y en zonas rurales esta carencia sube al **42.1%** (además, el **74.8%** de las escuelas rurales no tiene internet).
+* **Qué se hizo:** Se mantuvieron todos los valores en cero tal como aparecen en los registros oficiales, sin sustituirlos por promedios.
+* **Por qué se eligió esta opción:** En estos planteles el cero no es un dato perdido, sino el reflejo real de la brecha digital. Rellenar con promedios habría ocultado el problema que el proyecto busca resolver.
+* **Impacto y riesgos:** Permite medir con precisión la desigualdad tecnológica, aunque obliga a separar en los reportes a las escuelas que ya tienen equipo (candidatas a migración a Linux) de las que requieren dotación inicial.
+
+### 2. Conservar escuelas muy grandes sin tratarlas como errores
+* **Qué se encontró:** Algunas escuelas urbanas reportan hasta **140 computadoras** o **1,117 sillas**, cifras muy superiores al promedio nacional de 4.5 computadoras por plantel.
+* **Qué se hizo:** No se recortaron ni eliminaron estos registros.
+* **Por qué se eligió esta opción:** Corresponden a secundarias y planteles urbanos reales con alta población estudiantil. Eliminarlas habría subestimado el inventario real de equipos donde el ahorro por licenciamiento es mayor.
+
+### 3. Descartar columnas vacías o sin variación real
+* **Qué se encontró:** La columna de energía eléctrica (`con_luz`) marcaba exactamente el mismo valor (`CON LUZ`) en las **2,684 escuelas**. Por otro lado, los campos de número de aulas y edificios quedaron vacíos al convertir textos no numéricos, y se detectó un registro en Chihuahua (`08DJN0231Q`) donde un código numérico se había desplazado hacia la columna del nombre de la escuela.
+* **Qué se hizo:** Se corrigió el desplazamiento del plantel de Chihuahua, se eliminaron columnas sin información útil (`con_luz` y `fn_nombre`) y se evitó calcular indicadores por aula donde el dato origen estaba dañado.
+* **Impacto y riesgos:** Evita afirmar erróneamente que el 100% de las escuelas del país tiene electricidad estable o presentar promedios falsos por salón de clases.
+
+### 4. Usar toda la información disponible sin recortar muestras
+* **Qué se encontró:** El volumen total de 2,684 planteles en 392 municipios es manejable y tiene una fuerte concentración en ciertos estados (por ejemplo, Guerrero representa un tercio del total con 904 escuelas).
+* **Qué se hizo:** Se conservó el 100% de los registros limpios en lugar de tomar una muestra parcial.
+* **Impacto y riesgos:** Preserva la representación completa de los estados con menos escuelas auditadas.
+
+### 5. Advertencia sobre comparaciones entre años (2020, 2021 y 2022)
+* **Qué se encontró:** Cada fila corresponde a una escuela distinta auditada en un solo año (10 estados en 2020, 11 en 2021 y 15 en 2022), sin seguimiento repetido de las mismas escuelas.
+* **Qué se hizo:** Se documentó que los indicadores se analizan por estado y tipo de zona (rural o urbana), y no como evolución año contra año de un mismo plantel.
+
+---
+
+## Glosario Breve
+
+* **Cero estructural:** Valor igual a cero que representa una realidad física (una escuela que realmente no tiene computadoras), a diferencia de una celda vacía por falta de captura.
+* **Valor atípico:** Dato que se aleja mucho del comportamiento de la mayoría (por ejemplo, una escuela urbana grande frente a escuelas rurales pequeñas) y que debe revisarse antes de decidir si es error o un caso real.
+* **Imputación:** Técnica para estimar un dato faltante a partir de otros registros; en este proyecto se evitó sobre el equipamiento para no inventar computadoras inexistentes.
+* **Varianza nula:** Situación en la que una columna tiene exactamente el mismo valor en todos los registros, por lo que no aporta información para comparar escuelas.
+* **Corte transversal:** Fotografía de distintos planteles tomados en diferentes momentos, a diferencia de un seguimiento continuo de las mismas escuelas a lo largo del tiempo.

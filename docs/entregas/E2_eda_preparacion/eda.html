@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bcee6f4fb1efaec4da1e3493886933c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6ac2aec46ad7f46b16024ee4409aa65c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,6 +79,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -215,8 +244,30 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#alcance-y-ensamble-inicial-del-dataset" id="toc-alcance-y-ensamble-inicial-del-dataset" class="nav-link active" data-scroll-target="#alcance-y-ensamble-inicial-del-dataset">1. Alcance y Ensamble Inicial del Dataset</a>
+  <ul class="collapse">
+  <li><a href="#ficha-técnica-de-alcance" id="toc-ficha-técnica-de-alcance" class="nav-link" data-scroll-target="#ficha-técnica-de-alcance">Ficha técnica de alcance</a></li>
+  <li><a href="#reglas-de-agregación-y-cruce-aplicadas" id="toc-reglas-de-agregación-y-cruce-aplicadas" class="nav-link" data-scroll-target="#reglas-de-agregación-y-cruce-aplicadas">Reglas de agregación y cruce aplicadas</a></li>
+  </ul></li>
+  <li><a href="#estadística-descriptiva-en-cuatro-dimensiones" id="toc-estadística-descriptiva-en-cuatro-dimensiones" class="nav-link" data-scroll-target="#estadística-descriptiva-en-cuatro-dimensiones">2. Estadística Descriptiva en Cuatro Dimensiones</a>
+  <ul class="collapse">
+  <li><a href="#medidas-de-localización-variabilidad-y-forma-n-2684-cct" id="toc-medidas-de-localización-variabilidad-y-forma-n-2684-cct" class="nav-link" data-scroll-target="#medidas-de-localización-variabilidad-y-forma-n-2684-cct">Medidas de localización, variabilidad y forma (n = 2,684 CCT)</a></li>
+  <li><a href="#desglose-comparativo-por-ámbito-rural-vs.-urbano" id="toc-desglose-comparativo-por-ámbito-rural-vs.-urbano" class="nav-link" data-scroll-target="#desglose-comparativo-por-ámbito-rural-vs.-urbano">Desglose comparativo por ámbito (Rural vs.&nbsp;Urbano)</a></li>
+  </ul></li>
+  <li><a href="#concentración-gini-y-lorenz-y-heterogeneidad-entropía-de-shannon" id="toc-concentración-gini-y-lorenz-y-heterogeneidad-entropía-de-shannon" class="nav-link" data-scroll-target="#concentración-gini-y-lorenz-y-heterogeneidad-entropía-de-shannon">3. Concentración (Gini y Lorenz) y Heterogeneidad (Entropía de Shannon)</a>
+  <ul class="collapse">
+  <li><a href="#coeficiente-de-gini-y-curva-de-lorenz" id="toc-coeficiente-de-gini-y-curva-de-lorenz" class="nav-link" data-scroll-target="#coeficiente-de-gini-y-curva-de-lorenz">Coeficiente de Gini y Curva de Lorenz</a></li>
+  <li><a href="#entropía-de-shannon-normalizada-h_norm" id="toc-entropía-de-shannon-normalizada-h_norm" class="nav-link" data-scroll-target="#entropía-de-shannon-normalizada-h_norm">Entropía de Shannon Normalizada (<span class="math inline">\(H_{norm}\)</span>)</a></li>
+  </ul></li>
+  <li><a href="#visualizaciones-multivariadas-y-cobertura-territorial" id="toc-visualizaciones-multivariadas-y-cobertura-territorial" class="nav-link" data-scroll-target="#visualizaciones-multivariadas-y-cobertura-territorial">4. Visualizaciones Multivariadas y Cobertura Territorial</a></li>
+  <li><a href="#hallazgos-documentados-para-limpieza-y-modelado" id="toc-hallazgos-documentados-para-limpieza-y-modelado" class="nav-link" data-scroll-target="#hallazgos-documentados-para-limpieza-y-modelado">5. Hallazgos Documentados para Limpieza y Modelado</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -256,8 +307,425 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="alcance-y-ensamble-inicial-del-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="alcance-y-ensamble-inicial-del-dataset">1. Alcance y Ensamble Inicial del Dataset</h2>
+<p>Para construir la vista analítica inicial, se integraron las tres fuentes que se presentaron en la entrega E1 manteniendo el grano declarado: <strong>una fila por cct por año de levantamiento</strong>. En esta etapa no se aplicó limpieza en los datos solamente se estandarizaron cadenas de texto y se ajustaron tipos de datos mediante <code>SAFE_CAST</code>.</p>
+<section id="ficha-técnica-de-alcance" class="level3">
+<h3 class="anchored" data-anchor-id="ficha-técnica-de-alcance">Ficha técnica de alcance</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Atributo</th>
+<th style="text-align: left;">Valor / Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Vista resultante</strong></td>
+<td style="text-align: left;"><code>proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Grano analítico</strong></td>
+<td style="text-align: left;">1 fila por plantel (<code>cct</code>) por año (<code>anio</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dimensiones</strong></td>
+<td style="text-align: left;"><strong>2,684 filas</strong> <span class="math inline">\(\times\)</span> <strong>56 columnas</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Unicidad de llave</strong></td>
+<td style="text-align: left;">2,684 combinaciones únicas <code>(cct, anio)</code> y 2,684 planteles únicos (<code>cct</code>) — 0 duplicados exactos de llave</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Fuentes integradas</strong></td>
+<td style="text-align: left;">1. SEP — Infraestructura educativa por plantel (<code>Infraestructura</code>)<br>2. CONAPO — Índice de marginación estatal 2020 (<code>Indice de marginación</code>)<br>3. SHCP — Presupuesto de Egresos de la Federación 2026 (<code>PEF</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Periodo cubierto</strong></td>
+<td style="text-align: left;"><strong>2020 – 2022</strong> para infraestructura escolar (cruzado con contexto censal CONAPO 2020 y referencia presupuestal PEF 2026)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cobertura territorial</strong></td>
+<td style="text-align: left;"><strong>19 entidades federativas</strong> y <strong>392 municipios</strong> de México (100% de coincidencia en cruces estatales)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reglas-de-agregación-y-cruce-aplicadas" class="level3">
+<h3 class="anchored" data-anchor-id="reglas-de-agregación-y-cruce-aplicadas">Reglas de agregación y cruce aplicadas</h3>
+<ul>
+<li><strong>Tabla base (<code>Infraestructura</code>):</strong> Define el grano del ensamble con 2,684 registros únicos de planteles levantados en 2020 (10 entidades), 2021 (11 entidades) y 2022 (15 entidades). Los campos almacenados como texto (<code>num_aulas</code>, <code>estructuras_atipicas</code>, <code>num_edificios</code>) se convirtieron a <code>INT64</code> con <code>SAFE_CAST</code>.</li>
+<li><strong>Subida de granularidad en <code>PEF</code>:</strong> Comoo que el archivo del PEF desglosa el presupuesto por ramo, unidad responsable y partida específica, se agrupó por entidad federativa (<code>DESC_ENTIDAD_FEDERATIVA</code>) sumando el monto total (<code>MONTO_PEF_2026</code>) y el monto específico del Ramo 11 para evitar la multiplicación de planteles.</li>
+<li><strong>Cruce de contexto estatal (<code>LEFT JOIN</code>):</strong> Tanto el <code>Indice de marginación</code> (2020) como el <code>PEF</code> agregado (2026) se unieron mediante <code>LEFT JOIN</code> utilizando la etiqueta estandarizada de entidad federativa (<code>entidad_federativa_etq</code>), funcionando como variables de contexto estructural por entidad sin alterar el conteo de 2,684 escuelas.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="estadística-descriptiva-en-cuatro-dimensiones" class="level2">
+<h2 class="anchored" data-anchor-id="estadística-descriptiva-en-cuatro-dimensiones">2. Estadística Descriptiva en Cuatro Dimensiones</h2>
+<p>El análisis descriptivo revela distribuciones fuertemente sesgadas a la derecha en el equipamiento escolar: en todos los rubros físicos la <strong>media supera ampliamente a la mediana</strong> y la <strong>desviación estándar duplica o triplica al rango intercuartílico (IQR)</strong>, evidenciando que un grupo reducido de planteles urbanos grandes concentra el inventario mientras la mayoría opera con dotaciones mínimas.</p>
+<section id="medidas-de-localización-variabilidad-y-forma-n-2684-cct" class="level3">
+<h3 class="anchored" data-anchor-id="medidas-de-localización-variabilidad-y-forma-n-2684-cct">Medidas de localización, variabilidad y forma (n = 2,684 CCT)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: center;">Media</th>
+<th style="text-align: center;">Mediana</th>
+<th style="text-align: center;">Moda</th>
+<th style="text-align: center;">Media Rec. (10%)</th>
+<th style="text-align: center;">Q1 – Q3</th>
+<th style="text-align: center;">P10 – P90</th>
+<th style="text-align: center;">Rango</th>
+<th style="text-align: center;">Desv. Est.</th>
+<th style="text-align: center;">IQR</th>
+<th style="text-align: center;">MAD</th>
+<th style="text-align: center;">CV (%)</th>
+<th style="text-align: center;">Asimetría</th>
+<th style="text-align: center;">Curtosis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>silla</code></strong></td>
+<td style="text-align: center;">81.42</td>
+<td style="text-align: center;">47.50</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">60.44</td>
+<td style="text-align: center;">15.0 – 110.0</td>
+<td style="text-align: center;">0.0 – 200.0</td>
+<td style="text-align: center;">1,117</td>
+<td style="text-align: center;">107.55</td>
+<td style="text-align: center;">95.00</td>
+<td style="text-align: center;">41.50</td>
+<td style="text-align: center;">132.09</td>
+<td style="text-align: center;">3.15</td>
+<td style="text-align: center;">15.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>computadora</code></strong></td>
+<td style="text-align: center;">4.48</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2.14</td>
+<td style="text-align: center;">0.0 – 4.0</td>
+<td style="text-align: center;">0.0 – 14.0</td>
+<td style="text-align: center;">140</td>
+<td style="text-align: center;">10.16</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">226.56</td>
+<td style="text-align: center;">5.49</td>
+<td style="text-align: center;">46.06</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>pizarron</code></strong></td>
+<td style="text-align: center;">6.14</td>
+<td style="text-align: center;">5.00</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5.22</td>
+<td style="text-align: center;">2.0 – 8.0</td>
+<td style="text-align: center;">1.0 – 13.0</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">5.74</td>
+<td style="text-align: center;">6.00</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">93.42</td>
+<td style="text-align: center;">2.82</td>
+<td style="text-align: center;">15.79</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>wc_alumnos</code></strong></td>
+<td style="text-align: center;">2.54</td>
+<td style="text-align: center;">2.00</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2.19</td>
+<td style="text-align: center;">1.0 – 3.0</td>
+<td style="text-align: center;">1.0 – 5.0</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">2.01</td>
+<td style="text-align: center;">2.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">79.23</td>
+<td style="text-align: center;">2.39</td>
+<td style="text-align: center;">8.93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>wc_alumnas</code></strong></td>
+<td style="text-align: center;">3.38</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2.97</td>
+<td style="text-align: center;">2.0 – 4.0</td>
+<td style="text-align: center;">1.0 – 6.0</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">2.64</td>
+<td style="text-align: center;">2.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">77.91</td>
+<td style="text-align: center;">2.14</td>
+<td style="text-align: center;">7.55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>anio_creacion</code></strong></td>
+<td style="text-align: center;">1983.85</td>
+<td style="text-align: center;">1985.00</td>
+<td style="text-align: center;">1988</td>
+<td style="text-align: center;">1984.89</td>
+<td style="text-align: center;">1978 – 1993</td>
+<td style="text-align: center;">1965 – 2001</td>
+<td style="text-align: center;">133</td>
+<td style="text-align: center;">14.95</td>
+<td style="text-align: center;">15.00</td>
+<td style="text-align: center;">7.00</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">-0.98</td>
+<td style="text-align: center;">2.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>im_2020_entidad</code></strong></td>
+<td style="text-align: center;">16.71</td>
+<td style="text-align: center;">18.33</td>
+<td style="text-align: center;">10.99</td>
+<td style="text-align: center;">16.74</td>
+<td style="text-align: center;">10.99 – 20.02</td>
+<td style="text-align: center;">10.99 – 22.21</td>
+<td style="text-align: center;">11.56</td>
+<td style="text-align: center;">4.33</td>
+<td style="text-align: center;">9.03</td>
+<td style="text-align: center;">1.68</td>
+<td style="text-align: center;">25.88</td>
+<td style="text-align: center;">-0.41</td>
+<td style="text-align: center;">-1.53</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="desglose-comparativo-por-ámbito-rural-vs.-urbano" class="level3">
+<h3 class="anchored" data-anchor-id="desglose-comparativo-por-ámbito-rural-vs.-urbano">Desglose comparativo por ámbito (Rural vs.&nbsp;Urbano)</h3>
+<p>El 70.79 de los planteles auditados son rurales (<span class="math inline">\(n = 1,900\)</span>) y el 29.21% son urbanos (<span class="math inline">\(n = 784\)</span>). Al desagregar por ámbito se observa una brecha estructural: la mediana de sillas en planteles urbanos (115.0, IQR = 160.0) triplica la de los rurales (<strong>36.0</strong>, IQR = 64.25), y el 42.05% de las escuelas rurales carece por completo de computadoras frente al 23.47% en zonas urbanas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/distribucion_equipamiento.png" class="img-fluid figure-img"></p>
+<figcaption>Brecha de equipamiento escolar entre ámbito rural y urbano</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+</section>
+<section id="concentración-gini-y-lorenz-y-heterogeneidad-entropía-de-shannon" class="level2">
+<h2 class="anchored" data-anchor-id="concentración-gini-y-lorenz-y-heterogeneidad-entropía-de-shannon">3. Concentración (Gini y Lorenz) y Heterogeneidad (Entropía de Shannon)</h2>
+<section id="coeficiente-de-gini-y-curva-de-lorenz" class="level3">
+<h3 class="anchored" data-anchor-id="coeficiente-de-gini-y-curva-de-lorenz">Coeficiente de Gini y Curva de Lorenz</h3>
+<p>Se hizo la evauación de la desigualdad en la distribución de activos físicos tomando como unidad de agregación el plantel individual (<code>cct</code>) y conservando los ceros estructurales (planteles que tienen 0 equipos).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable evaluada</th>
+<th style="text-align: center;">Gini Total</th>
+<th style="text-align: center;">Gini Rural</th>
+<th style="text-align: center;">Gini Urbano</th>
+<th style="text-align: center;">% Planteles con Cero</th>
+<th style="text-align: left;">Lectura en el contexto de E0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>computadora</code></strong></td>
+<td style="text-align: center;"><strong>0.7738</strong></td>
+<td style="text-align: center;">0.7621</td>
+<td style="text-align: center;">0.7338</td>
+<td style="text-align: center;">36.62%</td>
+<td style="text-align: left;">Desigualdad extrema: más de un tercio de las escuelas tiene 0 equipos y el 10% superior acapara la mayoría del parque computacional.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>silla</code></strong></td>
+<td style="text-align: center;"><strong>0.5915</strong></td>
+<td style="text-align: center;">0.5660</td>
+<td style="text-align: center;">0.5065</td>
+<td style="text-align: center;">13.23%</td>
+<td style="text-align: left;">Concentración alta asociada al tamaño de matrícula y nivel educativo (preescolares rurales vs.&nbsp;secundarias urbanas).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>pizarron</code></strong></td>
+<td style="text-align: center;"><strong>0.4466</strong></td>
+<td style="text-align: center;">0.4134</td>
+<td style="text-align: center;">0.3968</td>
+<td style="text-align: center;">3.87%</td>
+<td style="text-align: left;">Distribución moderadamente desigual; es el insumo básico más extendido en las aulas.</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/curvas_lorenz.png" class="img-fluid figure-img"></p>
+<figcaption>Curvas de Lorenz de equipamiento escolar por plantel</figcaption>
+</figure>
+</div>
+</section>
+<section id="entropía-de-shannon-normalizada-h_norm" class="level3">
+<h3 class="anchored" data-anchor-id="entropía-de-shannon-normalizada-h_norm">Entropía de Shannon Normalizada (<span class="math inline">\(H_{norm}\)</span>)</h3>
+<p>Se calculó <span class="math inline">\(H_{norm} = -\sum p_i \log_2(p_i) / \log_2(k)\)</span> sobre variables categóricas clave para medir su diversidad composicional entre años de levantamiento y ámbitos:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable categórica</th>
+<th style="text-align: center;">Categorías (<span class="math inline">\(k\)</span>)</th>
+<th style="text-align: center;"><span class="math inline">\(H_{norm}\)</span> Total</th>
+<th style="text-align: center;">2020</th>
+<th style="text-align: center;">2021</th>
+<th style="text-align: center;">2022</th>
+<th style="text-align: center;">Rural</th>
+<th style="text-align: center;">Urbano</th>
+<th style="text-align: left;">Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>entidad_federativa_etq</code></strong></td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;"><strong>0.7046</strong></td>
+<td style="text-align: center;">0.7272</td>
+<td style="text-align: center;">0.6719</td>
+<td style="text-align: center;">0.5946</td>
+<td style="text-align: center;">0.6532</td>
+<td style="text-align: center;">0.7816</td>
+<td style="text-align: left;">Concentración geográfica creciente: Guerrero aporta el 33.7% del total (904 CCT), reduciendo la diversidad estatal en 2022.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>nivel</code></strong></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>0.7163</strong></td>
+<td style="text-align: center;">0.6872</td>
+<td style="text-align: center;">0.7314</td>
+<td style="text-align: center;">0.7137</td>
+<td style="text-align: center;">0.6801</td>
+<td style="text-align: center;">0.7668</td>
+<td style="text-align: left;">Predominio de Preescolar (49.4%) y Primaria (39.6%); mayor diversidad de niveles (Secundaria y CAM) en zonas urbanas.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>internet</code></strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>0.9627</strong></td>
+<td style="text-align: center;">0.9979</td>
+<td style="text-align: center;">0.9601</td>
+<td style="text-align: center;">0.8431</td>
+<td style="text-align: center;">0.8146</td>
+<td style="text-align: center;">0.8648</td>
+<td style="text-align: left;">A nivel global parece equilibrado (61.3% sin internet vs.&nbsp;38.7% con internet), pero al dividir por ámbito se polariza: <strong>74.8% sin internet en rural</strong> vs.&nbsp;<strong>71.3% con internet en urbano</strong>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>gm_2020_entidad</code></strong></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>0.8609</strong></td>
+<td style="text-align: center;">0.5193</td>
+<td style="text-align: center;">0.8890</td>
+<td style="text-align: center;">0.6959</td>
+<td style="text-align: center;">0.8334</td>
+<td style="text-align: center;">0.8391</td>
+<td style="text-align: left;">En 2020 el levantamiento se concentró en estados de marginación <em>Muy alta</em> (<span class="math inline">\(H_{norm}=0.5193\)</span>), diversificándose en 2021.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="visualizaciones-multivariadas-y-cobertura-territorial" class="level2">
+<h2 class="anchored" data-anchor-id="visualizaciones-multivariadas-y-cobertura-territorial">4. Visualizaciones Multivariadas y Cobertura Territorial</h2>
+<p>La <strong>Figura 3</strong> contrasta la concentración territorial del padrón auditado (encabezado por Guerrero con 904 CCT y Zacatecas con 342) frente al gradiente de conectividad digital según el grado de marginación estatal de CONAPO: mientras en entidades de marginación <em>Muy baja</em> el <strong>80.32%</strong> de los planteles cuenta con internet, en estados de marginación <em>Muy alta</em> la conectividad cae al <strong>15.34%</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/entidades_conectividad.png" class="img-fluid figure-img"></p>
+<figcaption>Cobertura estatal y conectividad por marginación</figcaption>
+</figure>
+</div>
+<p>La <strong>Figura 4</strong> confirma esta relación inversa a nivel agregado por entidad federativa: conforme aumenta el Índice de Marginación 2020 (donde valores más altos indican mejores condiciones socioeconómicas), disminuye sistemáticamente el porcentaje de escuelas sin acceso a internet.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/marginacion_conectividad.png" class="img-fluid figure-img"></p>
+<figcaption>Relación entre índice de marginación estatal y falta de internet</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="hallazgos-documentados-para-limpieza-y-modelado" class="level2">
+<h2 class="anchored" data-anchor-id="hallazgos-documentados-para-limpieza-y-modelado">5. Hallazgos Documentados para Limpieza y Modelado</h2>
+<ol type="1">
+<li><strong>Hallazgo 1 — Colapso total de campos estructurales tras conversión numérica (<code>SAFE_CAST</code>)</strong>
+<ul>
+<li><strong>Frase verificable:</strong> El 100% de los registros (<span class="math inline">\(2,684 / 2,684\)</span>) en <code>num_aulas</code>, <code>estructuras_atipicas</code> y <code>num_edificios</code> resultaron en <code>NULL</code> luego de aplicar <code>SAFE_CAST(... AS INT64)</code> en el ensamble inicial.</li>
+<li><strong>Evidencia:</strong> Tabla de conteo de valores nulos de <code>eda_ensamble_crudo</code>.</li>
+<li><strong>Tipo:</strong> Inesperado.</li>
+<li><strong>Vínculo con E0:</strong> Esto no permite calcular razones básicas como computadoras o sillas por aula disponible (<span class="math inline">\(P_2\)</span> y <span class="math inline">\(P_3\)</span>).</li>
+<li><strong>Consecuencia para Parte B:</strong> El Integrante 2 debe inspeccionar las cadenas de texto originales en <code>eq_staging.Infraestructura</code> (posibles etiquetas como <code>"SIN INFORMACIÓN"</code>, <code>"N/A"</code> o formatos con decimales/comas) para rescatar los valores numéricos antes de imputar o descartar.</li>
+</ul></li>
+<li><strong>Hallazgo 2 — Corrimiento de columnas y variable constante sin varianza</strong>
+<ul>
+<li><strong>Frase verificable:</strong> El registro con llave <code>cct = '08DJN0231Q'</code> (Chihuahua, 2020) presenta el valor numérico <code>'11049'</code> en la columna <code>nombre</code> y <code>11049.0</code> en <code>fn_nombre</code> (único registro no nulo de esa columna), mientras que la columna <code>con_luz</code> toma el valor único <code>'CON LUZ'</code> en los 2,684 registros (100%).</li>
+<li><strong>Evidencia:</strong> Perfilamiento de esquemas y frecuencias categóricas.</li>
+<li><strong>Tipo:</strong> Inesperado.</li>
+<li><strong>Vínculo con E0:</strong> Evita falsas conclusiones sobre cobertura eléctrica universal en <span class="math inline">\(P_1\)</span>.</li>
+<li><strong>Consecuencia para Parte B:</strong> Corregir el corrimiento del CCT <code>08DJN0231Q</code>, eliminar <code>fn_nombre</code> por dispersión del 99.96% y descartar <code>con_luz</code> en la reducción de dimensionalidad por varianza nula.</li>
+</ul></li>
+<li><strong>Hallazgo 3 — Brecha digital y tecnológica ligada al ámbito rural y marginación estatal</strong>
+<ul>
+<li><strong>Frase verificable:</strong> El 74.79% de los planteles rurales carece de internet (frente al 28.70% en urbanos) y el coeficiente de Gini de computadoras alcanza 0.7738, con una caída de conectividad del 80.32% en estados de marginación <em>Muy baja</em> al 15.34% en <em>Muy alta</em>.</li>
+<li><strong>Evidencia:</strong> Tabla comparativa Rural vs.&nbsp;Urbano, Curvas de Lorenz y gráficos de conectividad territorial.</li>
+<li><strong>Tipo:</strong> Esperado (confirmado con magnitud cuantificada).</li>
+<li><strong>Vínculo con E0:</strong> Responde a <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> y <span class="math inline">\(P_3\)</span> sobre desigualdad de infraestructura educativa y su relación con el rezago socioeconómico territorial.</li>
+<li><strong>Consecuencia para Parte B:</strong> Conservar los ceros en <code>computadora</code> y <code>laptop</code> como ceros estructurales reales para no distorsionar la medición de brecha digital.</li>
+</ul></li>
+<li><strong>Hallazgo 4 — Naturaleza de corte transversal repetido y cobertura parcial por año</strong>
+<ul>
+<li><strong>Frase verificable:</strong> Los 2,684 registros corresponden a 2,684 planteles (<code>cct</code>) distintos distribuidos en 19 entidades federativas entre 2020 (10 entidades), 2021 (11 entidades) y 2022 (15 entidades), sin repetición longitudinal de un mismo plantel entre años.</li>
+<li><strong>Evidencia:</strong> Ficha de alcance de <code>eda_ensamble_crudo</code> (Sección 1).</li>
+<li><strong>Tipo:</strong> Inesperad.</li>
+<li><strong>Vínculo con E0:</strong> Nos da cota del alcance temporal y municipal de <span class="math inline">\(P_4\)</span>: las comparaciones entre 2020, 2021 y 2022 reflejan cambios en las entidades auditadas cada año y no la evolución longitudinal de las mismas escuelas.</li>
+<li><strong>Consecuencia para Parte B y E1:</strong> Documentar en <code>trazabilidad.qmd</code> y <code>ajustes.qmd</code> de que el análisis interanual se controlará por entidad y no como panel longitudinal.</li>
+</ul></li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

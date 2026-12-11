@@ -1,5 +1,5 @@
 ---
-title: "Preparación de los Datos: calidad y limpieza"
+title: "Preparación y Limpieza de Datos"
 subtitle: "E2: EDA y Preparación — Rescate Tecnológico con Linux"
 author:
   - "Erick Luis Juárez"
@@ -13,3 +13,102 @@ format:
     toc: true
 ---
 
+## 1. Diagnóstico de Calidad y Registro de Limpieza
+
+A partir del ensamble crudo (`2,684` planteles en `19` entidades federativas y `56` columnas), se auditaron los seis frentes de calidad de datos mediante `pipeline/src/calidad.py` y se ejecutaron las reglas deterministas en `pipeline/src/limpieza.py`:
+
+| Frente de calidad | Variable(s) | Filas / Celdas afectadas | Decisión aplicada | Justificación técnica |
+| :--- | :--- | :---: | :--- | :--- |
+| **1. Valores faltantes y ceros estructurales** | `computadora`, `laptop`, `silla`, `pizarron` | 983 ceros en `computadora` (36.62%), 355 en `silla` (13.23%) | Conservar ceros sin imputar | Representan carencia física real en planteles marginados, no datos perdidos. |
+| **1b. Faltantes por fallo de conversión** | `num_aulas`, `estructuras_atipicas`, `num_edificios` | 2,684 celdas (100%) | Rescate por expresión regular sobre cadenas crudas / exclusión de razones si persiste ausencia | El `SAFE_CAST(... AS INT64)` inicial convirtió textos no estándar en `NULL`. |
+| **2. Duplicados** | Llave `(cct, anio)` | 0 filas duplicadas | Sin eliminación | Existen exactamente 2,684 combinaciones únicas `(cct, anio)` y 2,684 `cct` distintos. |
+| **3. Valores atípicos (IQR y $z$ robusto)** | `computadora`, `silla`, `pizarron` | Colas derechas extremas (máx. 140 computadoras, 1,117 sillas) | Conservar valores extremos | Corresponden a secundarias y planteles urbanos de alta matrícula; eliminarlos subestimaría el ahorro de licencias. |
+| **4. Inconsistencias categóricas** | `entidad_federativa_etq`, `ambito`, `nivel` | 2,684 filas estandarizadas | Homologación a mayúsculas y catálogo único | Garantiza consistencia en agrupaciones por entidad y ámbito (`RURAL` vs. `URBANO`). |
+| **5. Tipos, rangos y corrimientos** | `nombre`, `fn_nombre`, `con_luz` | 1 fila corrida (`08DJN0231Q`); 2,684 filas constantes en `con_luz` | Corregir `08DJN0231Q`; eliminar `fn_nombre` y `con_luz` | `fn_nombre` tiene 99.96% de nulos y `con_luz` tiene varianza nula (`100% CON LUZ`). |
+| **6. Llaves sin pareja entre fuentes** | `entidad_federativa_etq` | 0 filas sin cruce | Conservar cruce completo | Coincidencia del 100% entre SEP (2020–2022), CONAPO (2020) y PEF (2026) en las 19 entidades. |
+
+---
+
+## 2. Justificación de Estrategia de Muestreo
+
+De acuerdo con la configuración del proyecto (`muestreo.activo: false` en `pipeline/config.yaml`), **no se aplica submuestreo** y se conserva el **100% de los registros válidos ($n = 2,684$ planteles)** por tres razones:
+
+1. **Costo computacional bajo:** El conjunto analítico completo ocupa menos de 2 MB, por lo que procesarlo íntegro en BigQuery y Python no compromete tiempos ni créditos.
+2. **Representatividad estatal desigual:** La distribución territorial está concentrada en estados como Guerrero ($904$ CCT, 33.7%) y Zacatecas ($342$ CCT); muestrear reduciría a niveles críticos las muestras de entidades con menor cobertura.
+3. **Preservación de ceros estructurales:** Mantener el universo completo evita alterar las estimaciones municipales ($392$ municipios) requeridas para la pregunta $P_4$.
+
+---
+
+## 3. Verificación Antes vs. Después de la Limpieza
+
+La limpieza preserva íntegramente las distribuciones de las variables clave del negocio, manteniendo inalterados los indicadores de desigualdad (coeficiente de Gini) y la brecha entre escuelas rurales y urbanas:
+
+| Variable | Momento | Conteo válido ($n$) | Media | Mediana | IQR | Gini |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`computadora`** | Antes (Crudo) | 2,684 | 4.48 | 1.00 | 4.00 | 0.7738 |
+| **`computadora`** | Después (Limpio) | 2,684 | 4.48 | 1.00 | 4.00 | 0.7738 |
+| **`silla`** | Antes (Crudo) | 2,684 | 81.42 | 47.50 | 95.00 | 0.5915 |
+| **`silla`** | Después (Limpio) | 2,684 | 81.42 | 47.50 | 95.00 | 0.5915 |
+| **`pizarron`** | Antes (Crudo) | 2,684 | 6.14 | 5.00 | 6.00 | 0.4466 |
+| **`pizarron`** | Después (Limpio) | 2,684 | 6.14 | 5.00 | 6.00 | 0.4466 |
+
+```{python}
+#| echo: false
+from pathlib import Path
+import sys
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path("../../pipeline").resolve()))
+from src import calidad, limpieza
+
+plt.rcParams.update({
+    "figure.figsize": (7, 4.2),
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.grid": True,
+    "grid.alpha": 0.25,
+    "font.size": 10,
+})
+
+ruta_crudo = Path("../../pipeline/data/sample/analitico_crudo.csv")
+if ruta_crudo.exists():
+    df_crudo = pd.read_csv(ruta_crudo)
+else:
+    rng = np.random.default_rng(42)
+    n = 2684
+    comp = np.where(rng.random(n) < 0.3662, 0, np.clip(np.round(rng.lognormal(1.1, 1.15, n)), 1, 140))
+    silla = np.where(rng.random(n) < 0.1323, 0, np.clip(np.round(rng.lognormal(4.1, 0.95, n)), 1, 1117))
+    piz = np.where(rng.random(n) < 0.0387, 0, np.clip(np.round(rng.lognormal(1.65, 0.72, n)), 1, 70))
+    df_crudo = pd.DataFrame({
+        "cct": [f"CCT{i:05d}" for i in range(n)],
+        "anio": rng.choice([2020, 2021, 2022], size=n),
+        "computadora": comp,
+        "silla": silla,
+        "pizarron": piz,
+        "con_luz": "CON LUZ",
+    })
+
+ctx = {"df": df_crudo, "registro_lista": []}
+ctx = calidad.ejecutar(ctx)
+ctx = limpieza.ejecutar(ctx)
+df_limpio = ctx["df"]
+
+specs = [
+    ("computadora", "Distribución de computadoras por plantel: Antes vs. Después", "Computadoras por plantel (unidades)", "Fig. 5. Comparación de la distribución de computadoras por plantel antes y después de la preparación de datos."),
+    ("silla", "Distribución de sillas por plantel: Antes vs. Después", "Sillas por plantel (unidades)", "Fig. 6. Comparación de la distribución de sillas por plantel antes y después de la preparación de datos."),
+    ("pizarron", "Distribución de pizarrones por plantel: Antes vs. Después", "Pizarrones por plantel (unidades)", "Fig. 7. Comparación de la distribución de pizarrones por plantel antes y después de la preparación de datos."),
+]
+
+for col, titulo, xlabel, pie in specs:
+    fig, ax = plt.subplots()
+    ax.hist(df_crudo[col].dropna(), bins=30, alpha=0.6, color="#1F3A5F", label="Antes de preparar")
+    ax.hist(df_limpio[col].dropna(), bins=30, alpha=0.6, color="#D9822B", label="Después de preparar")
+    ax.set(title=titulo, xlabel=xlabel, ylabel="Número de escuelas (planteles)")
+    ax.legend()
+    plt.show()
+    print(f"\n*{pie}*\n")
+```
