@@ -13,3 +13,119 @@ format:
     toc: true
 ---
 
+## 1. Alcance y Ensamble Inicial del Dataset
+
+Para construir la vista analítica inicial, se integraron las tres fuentes que se presentaron en la entrega E1 manteniendo el grano declarado: **una fila por cct por año de levantamiento**. En esta etapa no se aplicó limpieza en los datos solamente se estandarizaron cadenas de texto y se ajustaron tipos de datos mediante `SAFE_CAST`.
+
+### Ficha técnica de alcance
+
+| Atributo | Valor / Descripción |
+| :--- | :--- |
+| **Vista resultante** | `proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo` |
+| **Grano analítico** | 1 fila por plantel (`cct`) por año (`anio`) |
+| **Dimensiones** | **2,684 filas** $\times$ **56 columnas** |
+| **Unicidad de llave** | 2,684 combinaciones únicas `(cct, anio)` y 2,684 planteles únicos (`cct`) — 0 duplicados exactos de llave |
+| **Fuentes integradas** | 1. SEP — Infraestructura educativa por plantel (`Infraestructura`)<br>2. CONAPO — Índice de marginación estatal 2020 (`Indice de marginación`)<br>3. SHCP — Presupuesto de Egresos de la Federación 2026 (`PEF`) |
+| **Periodo cubierto** | **2020 – 2022** para infraestructura escolar (cruzado con contexto censal CONAPO 2020 y referencia presupuestal PEF 2026) |
+| **Cobertura territorial** | **19 entidades federativas** y **392 municipios** de México (100% de coincidencia en cruces estatales) |
+
+### Reglas de agregación y cruce aplicadas
+
+- **Tabla base (`Infraestructura`):** Define el grano del ensamble con 2,684 registros únicos de planteles levantados en 2020 (10 entidades), 2021 (11 entidades) y 2022 (15 entidades). Los campos almacenados como texto (`num_aulas`, `estructuras_atipicas`, `num_edificios`) se convirtieron a `INT64` con `SAFE_CAST`.
+- **Subida de granularidad en `PEF`:** Comoo que el archivo del PEF desglosa el presupuesto por ramo, unidad responsable y partida específica, se agrupó por entidad federativa (`DESC_ENTIDAD_FEDERATIVA`) sumando el monto total (`MONTO_PEF_2026`) y el monto específico del Ramo 11 para evitar la multiplicación de planteles.
+- **Cruce de contexto estatal (`LEFT JOIN`):** Tanto el `Indice de marginación` (2020) como el `PEF` agregado (2026) se unieron mediante `LEFT JOIN` utilizando la etiqueta estandarizada de entidad federativa (`entidad_federativa_etq`), funcionando como variables de contexto estructural por entidad sin alterar el conteo de 2,684 escuelas.
+
+---
+
+## 2. Estadística Descriptiva en Cuatro Dimensiones
+
+El análisis descriptivo revela distribuciones fuertemente sesgadas a la derecha en el equipamiento escolar: en todos los rubros físicos la **media supera ampliamente a la mediana** y la **desviación estándar duplica o triplica al rango intercuartílico (IQR)**, evidenciando que un grupo reducido de planteles urbanos grandes concentra el inventario mientras la mayoría opera con dotaciones mínimas.
+
+### Medidas de localización, variabilidad y forma (n = 2,684 CCT)
+
+| Variable | Media | Mediana | Moda | Media Rec. (10%) | Q1 – Q3 | P10 – P90 | Rango | Desv. Est. | IQR | MAD | CV (%) | Asimetría | Curtosis |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`silla`** | 81.42 | 47.50 | 0 | 60.44 | 15.0 – 110.0 | 0.0 – 200.0 | 1,117 | 107.55 | 95.00 | 41.50 | 132.09 | 3.15 | 15.09 |
+| **`computadora`** | 4.48 | 1.00 | 0 | 2.14 | 0.0 – 4.0 | 0.0 – 14.0 | 140 | 10.16 | 4.00 | 1.00 | 226.56 | 5.49 | 46.06 |
+| **`pizarron`** | 6.14 | 5.00 | 2 | 5.22 | 2.0 – 8.0 | 1.0 – 13.0 | 70 | 5.74 | 6.00 | 3.00 | 93.42 | 2.82 | 15.79 |
+| **`wc_alumnos`** | 2.54 | 2.00 | 2 | 2.19 | 1.0 – 3.0 | 1.0 – 5.0 | 20 | 2.01 | 2.00 | 1.00 | 79.23 | 2.39 | 8.93 |
+| **`wc_alumnas`** | 3.38 | 3.00 | 2 | 2.97 | 2.0 – 4.0 | 1.0 – 6.0 | 27 | 2.64 | 2.00 | 1.00 | 77.91 | 2.14 | 7.55 |
+| **`anio_creacion`** | 1983.85 | 1985.00 | 1988 | 1984.89 | 1978 – 1993 | 1965 – 2001 | 133 | 14.95 | 15.00 | 7.00 | 0.75 | -0.98 | 2.50 |
+| **`im_2020_entidad`** | 16.71 | 18.33 | 10.99 | 16.74 | 10.99 – 20.02 | 10.99 – 22.21 | 11.56 | 4.33 | 9.03 | 1.68 | 25.88 | -0.41 | -1.53 |
+
+### Desglose comparativo por ámbito (Rural vs. Urbano)
+
+El 70.79 de los planteles auditados son rurales ($n = 1,900$) y el 29.21% son urbanos ($n = 784$). Al desagregar por ámbito se observa una brecha estructural: la mediana de sillas en planteles urbanos (115.0, IQR = 160.0) triplica la de los rurales (**36.0**, IQR = 64.25), y el 42.05% de las escuelas rurales carece por completo de computadoras frente al 23.47% en zonas urbanas.
+
+![Brecha de equipamiento escolar entre ámbito rural y urbano](img/distribucion_equipamiento.png)
+
+---
+
+## 3. Concentración (Gini y Lorenz) y Heterogeneidad (Entropía de Shannon)
+
+### Coeficiente de Gini y Curva de Lorenz
+
+Se hizo la evauación de la desigualdad en la distribución de activos físicos tomando como unidad de agregación el plantel individual (`cct`) y conservando los ceros estructurales (planteles que tienen 0 equipos).
+
+| Variable evaluada | Gini Total | Gini Rural | Gini Urbano | % Planteles con Cero | Lectura en el contexto de E0 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`computadora`** | **0.7738** | 0.7621 | 0.7338 | 36.62% | Desigualdad extrema: más de un tercio de las escuelas tiene 0 equipos y el 10% superior acapara la mayoría del parque computacional. |
+| **`silla`** | **0.5915** | 0.5660 | 0.5065 | 13.23% | Concentración alta asociada al tamaño de matrícula y nivel educativo (preescolares rurales vs. secundarias urbanas). |
+| **`pizarron`** | **0.4466** | 0.4134 | 0.3968 | 3.87% | Distribución moderadamente desigual; es el insumo básico más extendido en las aulas. |
+
+![Curvas de Lorenz de equipamiento escolar por plantel](img/curvas_lorenz.png)
+
+### Entropía de Shannon Normalizada ($H_{norm}$)
+
+Se calculó $H_{norm} = -\sum p_i \log_2(p_i) / \log_2(k)$ sobre variables categóricas clave para medir su diversidad composicional entre años de levantamiento y ámbitos:
+
+| Variable categórica | Categorías ($k$) | $H_{norm}$ Total | 2020 | 2021 | 2022 | Rural | Urbano | Interpretación |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`entidad_federativa_etq`** | 19 | **0.7046** | 0.7272 | 0.6719 | 0.5946 | 0.6532 | 0.7816 | Concentración geográfica creciente: Guerrero aporta el 33.7% del total (904 CCT), reduciendo la diversidad estatal en 2022. |
+| **`nivel`** | 4 | **0.7163** | 0.6872 | 0.7314 | 0.7137 | 0.6801 | 0.7668 | Predominio de Preescolar (49.4%) y Primaria (39.6%); mayor diversidad de niveles (Secundaria y CAM) en zonas urbanas. |
+| **`internet`** | 2 | **0.9627** | 0.9979 | 0.9601 | 0.8431 | 0.8146 | 0.8648 | A nivel global parece equilibrado (61.3% sin internet vs. 38.7% con internet), pero al dividir por ámbito se polariza: **74.8% sin internet en rural** vs. **71.3% con internet en urbano**. |
+| **`gm_2020_entidad`** | 5 | **0.8609** | 0.5193 | 0.8890 | 0.6959 | 0.8334 | 0.8391 | En 2020 el levantamiento se concentró en estados de marginación *Muy alta* ($H_{norm}=0.5193$), diversificándose en 2021. |
+
+---
+
+## 4. Visualizaciones Multivariadas y Cobertura Territorial
+
+La **Figura 3** contrasta la concentración territorial del padrón auditado (encabezado por Guerrero con 904 CCT y Zacatecas con 342) frente al gradiente de conectividad digital según el grado de marginación estatal de CONAPO: mientras en entidades de marginación *Muy baja* el **80.32%** de los planteles cuenta con internet, en estados de marginación *Muy alta* la conectividad cae al **15.34%**.
+
+![Cobertura estatal y conectividad por marginación](img/entidades_conectividad.png)
+
+La **Figura 4** confirma esta relación inversa a nivel agregado por entidad federativa: conforme aumenta el Índice de Marginación 2020 (donde valores más altos indican mejores condiciones socioeconómicas), disminuye sistemáticamente el porcentaje de escuelas sin acceso a internet.
+
+![Relación entre índice de marginación estatal y falta de internet](img/marginacion_conectividad.png)
+
+---
+
+## 5. Hallazgos Documentados para Limpieza y Modelado
+
+1. **Hallazgo 1 — Colapso total de campos estructurales tras conversión numérica (`SAFE_CAST`)**
+   - **Frase verificable:** El 100% de los registros ($2,684 / 2,684$) en `num_aulas`, `estructuras_atipicas` y `num_edificios` resultaron en `NULL` luego de aplicar `SAFE_CAST(... AS INT64)` en el ensamble inicial.
+   - **Evidencia:** Tabla de conteo de valores nulos de `eda_ensamble_crudo`.
+   - **Tipo:** Inesperado.
+   - **Vínculo con E0:** Esto no permite calcular razones básicas como computadoras o sillas por aula disponible ($P_2$ y $P_3$).
+   - **Consecuencia para Parte B:** El Integrante 2 debe inspeccionar las cadenas de texto originales en `eq_staging.Infraestructura` (posibles etiquetas como `"SIN INFORMACIÓN"`, `"N/A"` o formatos con decimales/comas) para rescatar los valores numéricos antes de imputar o descartar.
+
+2. **Hallazgo 2 — Corrimiento de columnas y variable constante sin varianza**
+   - **Frase verificable:** El registro con llave `cct = '08DJN0231Q'` (Chihuahua, 2020) presenta el valor numérico `'11049'` en la columna `nombre` y `11049.0` en `fn_nombre` (único registro no nulo de esa columna), mientras que la columna `con_luz` toma el valor único `'CON LUZ'` en los 2,684 registros (100%).
+   - **Evidencia:** Perfilamiento de esquemas y frecuencias categóricas.
+   - **Tipo:** Inesperado.
+   - **Vínculo con E0:** Evita falsas conclusiones sobre cobertura eléctrica universal en $P_1$.
+   - **Consecuencia para Parte B:** Corregir el corrimiento del CCT `08DJN0231Q`, eliminar `fn_nombre` por dispersión del 99.96% y descartar `con_luz` en la reducción de dimensionalidad por varianza nula.
+
+3. **Hallazgo 3 — Brecha digital y tecnológica ligada al ámbito rural y marginación estatal**
+   - **Frase verificable:** El 74.79% de los planteles rurales carece de internet (frente al 28.70% en urbanos) y el coeficiente de Gini de computadoras alcanza 0.7738, con una caída de conectividad del 80.32% en estados de marginación *Muy baja* al 15.34% en *Muy alta*.
+   - **Evidencia:** Tabla comparativa Rural vs. Urbano, Curvas de Lorenz y gráficos de conectividad territorial.
+   - **Tipo:** Esperado (confirmado con magnitud cuantificada).
+   - **Vínculo con E0:** Responde a $P_1$, $P_2$ y $P_3$ sobre desigualdad de infraestructura educativa y su relación con el rezago socioeconómico territorial.
+   - **Consecuencia para Parte B:** Conservar los ceros en `computadora` y `laptop` como ceros estructurales reales para no distorsionar la medición de brecha digital.
+
+4. **Hallazgo 4 — Naturaleza de corte transversal repetido y cobertura parcial por año**
+   - **Frase verificable:** Los 2,684 registros corresponden a 2,684 planteles (`cct`) distintos distribuidos en 19 entidades federativas entre 2020 (10 entidades), 2021 (11 entidades) y 2022 (15 entidades), sin repetición longitudinal de un mismo plantel entre años.
+   - **Evidencia:** Ficha de alcance de `eda_ensamble_crudo` (Sección 1).
+   - **Tipo:** Inesperad.
+   - **Vínculo con E0:** Nos da cota del alcance temporal y municipal de $P_4$: las comparaciones entre 2020, 2021 y 2022 reflejan cambios en las entidades auditadas cada año y no la evolución longitudinal de las mismas escuelas.
+   - **Consecuencia para Parte B y E1:** Documentar en `trazabilidad.qmd` y `ajustes.qmd` de que el análisis interanual se controlará por entidad y no como panel longitudinal.

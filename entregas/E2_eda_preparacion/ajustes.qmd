@@ -14,3 +14,22 @@ format:
 ---
 
 
+## 1. Ajustes Derivados de la Evidencia Empírica (EDA)
+
+Con base en la auditoría de la vista `proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo` se formalizan los siguientes ajustes al alcance que teníamos en cuenta en E0 y al diseño de almacenamiento de E1:
+
+1. **Naturaleza de corte transversal repetido:**
+   * *Planteamiento previo:* Seguimiento de infraestructura educativa a lo largo del periodo 2020–2022.
+   * *Ajuste:* Al verificar que existen **2,684 combinaciones únicas `(cct, anio)`** y exactamente **2,684 planteles únicos (`cct`)** distribuidos en **19 entidades federativas** (10 entidades en 2020, 11 en 2021 y 15 en 2022), se establece que el dataset es un **corte transversal repetido por olas estatales** y no un panel longitudinal. Las comparaciones entre años deben controlarse por entidad y ámbito (`RURAL` vs. `URBANO`), evitando atribuir cambios composicionales a evolución temporal de las mismas escuelas.
+
+2. **Tratamiento de CONAPO 2020 y PEF 2026 como atributos de contexto estatal fijo:**
+   * *Planteamiento previo:* Cruce temporal por año entre infraestructura, marginación y presupuesto.
+   * *Ajuste:* Dado que `Infraestructura` abarca levantamientos de **2020–2022**, mientras que `Indice de marginación` corresponde al corte censal **2020** y `PEF` al ejercicio fiscal **2026** desglosado por partidas estatales, ambas fuentes se integran mediante `LEFT JOIN` por `entidad_federativa_etq` (previa agregación del PEF por entidad para evitar duplicación de planteles). En el modelo analítico funcionan como variables de contexto estructural estatal y no como series anuales sincronizadas.
+
+3. **Acotamiento de la estimación de ahorro municipal ($P_4$):**
+   * *Planteamiento previo:* Estimación nacional por municipio del ahorro en licenciamiento y contraste contra presupuesto municipal.
+   * *Ajuste:* La estimación municipal se circunscribe a los **392 municipios** presentes en las 19 entidades auditadas, utilizando el parque de cómputo reportado (`computadora + laptop`) como base de cálculo, mientras que el contraste presupuestal (`monto_pef_sep_2026`) se reporta a nivel entidad federativa.
+
+4. **Redefinición de reglas de limpieza para variables críticas (insumo para Parte B):**
+   * **Ceros estructurales:** No se eliminarán ni imputarán los valores iguales a `0` en `computadora` (36.62%), `laptop` (75.37%) o `silla` (13.23%), ya que representan carencia real de equipamiento y son el núcleo de la medición de brecha digital ($Gini = 0.7738$).
+   * **Depuración de columnas sin varianza o con fallos de origen:** Se excluye `con_luz` del modelado predictivo por presentar varianza nula (`100% CON LUZ`), se descarta `fn_nombre` (99.96% nulos) tras corregir el corrimiento del registro `08DJN0231Q`, y se instruye el rescate de cadenas originales en `num_aulas`, `estructuras_atipicas` y `num_edificios` antes de aplicar `CAST` numérico.
