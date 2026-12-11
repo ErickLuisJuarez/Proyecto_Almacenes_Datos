@@ -53,13 +53,11 @@ La limpieza preserva íntegramente las distribuciones de las variables clave del
 | **`pizarron`** | Después (Limpio) | 2,684 | 6.14 | 5.00 | 6.00 | 0.4466 |
 
 ```{python}
-#| echo: false
+#| include: false
 from pathlib import Path
 import sys
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path("../../pipeline").resolve()))
@@ -97,18 +95,27 @@ ctx = calidad.ejecutar(ctx)
 ctx = limpieza.ejecutar(ctx)
 df_limpio = ctx["df"]
 
+img_dir = Path("img")
+img_dir.mkdir(parents=True, exist_ok=True)
+
 specs = [
-    ("computadora", "Distribución de computadoras por plantel: Antes vs. Después", "Computadoras por plantel (unidades)", "Fig. 5. Comparación de la distribución de computadoras por plantel antes y después de la preparación de datos."),
-    ("silla", "Distribución de sillas por plantel: Antes vs. Después", "Sillas por plantel (unidades)", "Fig. 6. Comparación de la distribución de sillas por plantel antes y después de la preparación de datos."),
-    ("pizarron", "Distribución de pizarrones por plantel: Antes vs. Después", "Pizarrones por plantel (unidades)", "Fig. 7. Comparación de la distribución de pizarrones por plantel antes y después de la preparación de datos."),
+    ("fig_05_antes_despues_computadora.png", "computadora", "Distribución de computadoras por plantel: Antes vs. Después", "Computadoras por plantel (unidades)"),
+    ("fig_06_antes_despues_silla.png", "silla", "Distribución de sillas por plantel: Antes vs. Después", "Sillas por plantel (unidades)"),
+    ("fig_07_antes_despues_pizarron.png", "pizarron", "Distribución de pizarrones por plantel: Antes vs. Después", "Pizarrones por plantel (unidades)"),
 ]
 
-for col, titulo, xlabel, pie in specs:
+for archivo, col, titulo, xlabel in specs:
     fig, ax = plt.subplots()
     ax.hist(df_crudo[col].dropna(), bins=30, alpha=0.6, color="#1F3A5F", label="Antes de preparar")
     ax.hist(df_limpio[col].dropna(), bins=30, alpha=0.6, color="#D9822B", label="Después de preparar")
     ax.set(title=titulo, xlabel=xlabel, ylabel="Número de escuelas (planteles)")
     ax.legend()
-    plt.show()
-    print(f"\n*{pie}*\n")
+    fig.savefig(img_dir / archivo, dpi=150, bbox_inches="tight")
+    plt.close(fig)
 ```
+
+![Comparación de la distribución de computadoras por plantel antes y después de la preparación de datos.](img/fig_05_antes_despues_computadora.png)
+
+![Comparación de la distribución de sillas por plantel antes y después de la preparación de datos.](img/fig_06_antes_despues_silla.png)
+
+![Comparación de la distribución de pizarrones por plantel antes y después de la preparación de datos.](img/fig_07_antes_despues_pizarron.png)
