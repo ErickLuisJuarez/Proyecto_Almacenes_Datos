@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6ac2aec46ad7f46b16024ee4409aa65c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bcee6f4fb1efaec4da1e3493886933c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -230,6 +230,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#advertencia-sobre-comparaciones-entre-años-2020-2021-y-2022" id="toc-advertencia-sobre-comparaciones-entre-años-2020-2021-y-2022" class="nav-link" data-scroll-target="#advertencia-sobre-comparaciones-entre-años-2020-2021-y-2022">5. Advertencia sobre comparaciones entre años (2020, 2021 y 2022)</a></li>
   </ul></li>
   <li><a href="#glosario-breve" id="toc-glosario-breve" class="nav-link" data-scroll-target="#glosario-breve">Glosario Breve</a></li>
+  <li><a href="#decisiones-complementarias-para-el-modelado" id="toc-decisiones-complementarias-para-el-modelado" class="nav-link" data-scroll-target="#decisiones-complementarias-para-el-modelado">Decisiones complementarias para el modelado</a>
+  <ul class="collapse">
+  <li><a href="#no-confundir-disponibilidad-con-funcionamiento" id="toc-no-confundir-disponibilidad-con-funcionamiento" class="nav-link" data-scroll-target="#no-confundir-disponibilidad-con-funcionamiento">6. No confundir disponibilidad con funcionamiento</a></li>
+  <li><a href="#cuidado-con-las-variables-de-contexto" id="toc-cuidado-con-las-variables-de-contexto" class="nav-link" data-scroll-target="#cuidado-con-las-variables-de-contexto">7. Cuidado con las variables de contexto</a></li>
+  <li><a href="#riesgos-que-se-deben-vigilar" id="toc-riesgos-que-se-deben-vigilar" class="nav-link" data-scroll-target="#riesgos-que-se-deben-vigilar">8. Riesgos que se deben vigilar</a></li>
+  </ul></li>
+  <li><a href="#glosario-ampliado" id="toc-glosario-ampliado" class="nav-link" data-scroll-target="#glosario-ampliado">Glosario ampliado</a></li>
   </ul>
 </nav>
     </div>
@@ -329,6 +336,109 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Varianza nula:</strong> Situación en la que una columna tiene exactamente el mismo valor en todos los registros, por lo que no aporta información para comparar escuelas.</li>
 <li><strong>Corte transversal:</strong> Fotografía de distintos planteles tomados en diferentes momentos, a diferencia de un seguimiento continuo de las mismas escuelas a lo largo del tiempo.</li>
 </ul>
+</section>
+<section id="decisiones-complementarias-para-el-modelado" class="level2">
+<h2 class="anchored" data-anchor-id="decisiones-complementarias-para-el-modelado">Decisiones complementarias para el modelado</h2>
+<section id="no-confundir-disponibilidad-con-funcionamiento" class="level3">
+<h3 class="anchored" data-anchor-id="no-confundir-disponibilidad-con-funcionamiento">6. No confundir disponibilidad con funcionamiento</h3>
+<p>Para el proyecto se utiliza la presencia de computadoras o laptops como un primer filtro para identificar escuelas que podrían entrar a una revisión técnica. Sin embargo, el inventario reportado no indica si los equipos encienden, tienen memoria suficiente o cuentan con un procesador compatible. Por esta razón, la etiqueta <code>apto_proxy</code> solo representa disponibilidad reportada y no debe presentarse como una clasificación definitiva de compatibilidad con Linux Mint.</p>
+<p>La comprobación final requiere una visita o levantamiento técnico que registre, por equipo, al menos su estado físico, memoria RAM, procesador y posibilidad de arranque. Hasta contar con esa información, el modelo puede ayudar a ordenar el trabajo, pero no reemplaza el diagnóstico de campo.</p>
+</section>
+<section id="cuidado-con-las-variables-de-contexto" class="level3">
+<h3 class="anchored" data-anchor-id="cuidado-con-las-variables-de-contexto">7. Cuidado con las variables de contexto</h3>
+<p>El índice y el grado de marginación corresponden a CONAPO 2020, mientras que la infraestructura se recopiló entre 2020 y 2022 y el presupuesto corresponde al ejercicio 2026. Estas fuentes no describen exactamente el mismo momento. Por eso se utilizan como contexto para comparar territorios, dejando claro el año de referencia de cada una. No se debe afirmar que el índice de marginación o el presupuesto cambiaron al mismo ritmo que el inventario escolar.</p>
+</section>
+<section id="riesgos-que-se-deben-vigilar" class="level3">
+<h3 class="anchored" data-anchor-id="riesgos-que-se-deben-vigilar">8. Riesgos que se deben vigilar</h3>
+<ul>
+<li><strong>Cobertura parcial:</strong> los resultados corresponden a los planteles y municipios presentes en las fuentes integradas; no se deben extrapolar automáticamente a todo México.</li>
+<li><strong>Calidad de captura:</strong> el caso de 08DJN0231 demuestra que puede haber errores de captura que no se resuelven solo cambiando el tipo de dato.</li>
+<li><strong>Valores faltantes:</strong> cuando no hay información de aulas, edificios o población, no se debe sustituir por cero. Cero significa que se reportó ausencia; nulo significa que no se tiene el dato.</li>
+<li><strong>Supuesto económico:</strong> los $2,500 MXN por equipo son un parámetro del equipo para estimar un escenario de ahorro. Si cambia el costo de referencia, deben actualizarse los cálculos.</li>
+<li><strong>Comparación temporal:</strong> como no se sigue a los mismos planteles en cada año, las diferencias entre años pueden deberse a que se incluyeron entidades distintas.</li>
+</ul>
+</section>
+</section>
+<section id="glosario-ampliado" class="level2">
+<h2 class="anchored" data-anchor-id="glosario-ampliado">Glosario ampliado</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Término</th>
+<th>Explicación en el contexto del proyecto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Data Warehouse (DW)</strong></td>
+<td>Repositorio organizado para integrar información de distintas fuentes y facilitar consultas de análisis.</td>
+</tr>
+<tr class="even">
+<td><strong>DataMart</strong></td>
+<td>Conjunto de tablas o consultas preparadas para responder preguntas específicas, como ahorro por municipio o equipos por nivel educativo.</td>
+</tr>
+<tr class="odd">
+<td><strong>Esquema estrella</strong></td>
+<td>Diseño que coloca una tabla de hechos al centro y dimensiones alrededor para describir los datos desde distintos puntos de vista.</td>
+</tr>
+<tr class="even">
+<td><strong>Tabla de hechos</strong></td>
+<td>Tabla que guarda los registros medibles del proyecto, como equipos por plantel y sus llaves hacia las dimensiones.</td>
+</tr>
+<tr class="odd">
+<td><strong>Dimensión</strong></td>
+<td>Tabla descriptiva, por ejemplo, la ubicación geográfica, el ciclo escolar o el perfil de hardware.</td>
+</tr>
+<tr class="even">
+<td><strong>Llave sustituta</strong></td>
+<td>Identificador numérico generado para relacionar una fila de hechos con su dimensión correspondiente.</td>
+</tr>
+<tr class="odd">
+<td><strong>Grano</strong></td>
+<td>Nivel de detalle que representa cada fila. En este proyecto se definió como un plantel por ciclo escolar.</td>
+</tr>
+<tr class="even">
+<td><strong>ETL</strong></td>
+<td>Proceso de extracción, transformación y carga de datos desde las fuentes hasta el DW.</td>
+</tr>
+<tr class="odd">
+<td><strong>Staging</strong></td>
+<td>Área intermedia donde se integran los datos antes de aplicar las reglas finales de preparación.</td>
+</tr>
+<tr class="even">
+<td><strong>OLAP</strong></td>
+<td>Forma de analizar datos agregados desde diferentes dimensiones, por ejemplo, comparar municipios, niveles educativos y grados de marginación.</td>
+</tr>
+<tr class="odd">
+<td><strong>Chi-cuadrada</strong></td>
+<td>Prueba estadística para revisar si existe asociación entre dos variables categóricas.</td>
+</tr>
+<tr class="even">
+<td><strong>V de Cramér</strong></td>
+<td>Medida que ayuda a interpretar la intensidad de la asociación entre variables categóricas.</td>
+</tr>
+<tr class="odd">
+<td><strong>Correlación de Spearman</strong></td>
+<td>Medida de asociación basada en rangos; permite detectar relaciones monotónicas entre variables numéricas.</td>
+</tr>
+<tr class="even">
+<td><strong>PCA</strong></td>
+<td>Técnica que resume parte de la variación de varias variables numéricas en componentes principales.</td>
+</tr>
+<tr class="odd">
+<td><strong>Fuga de información</strong></td>
+<td>Situación en la que el modelo utiliza información que no debería conocer durante el entrenamiento, lo que puede inflar su evaluación.</td>
+</tr>
+<tr class="even">
+<td><strong>Muestreo</strong></td>
+<td>Selección de una parte de los registros. En esta fase se decidió conservar todos los planteles disponibles.</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

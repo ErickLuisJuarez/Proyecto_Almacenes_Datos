@@ -31,6 +31,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -50,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6ac2aec46ad7f46b16024ee4409aa65c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bcee6f4fb1efaec4da1e3493886933c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,6 +113,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -215,8 +253,23 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#propósito" id="toc-propósito" class="nav-link active" data-scroll-target="#propósito">1. Propósito</a></li>
+  <li><a href="#organización-de-carpetas" id="toc-organización-de-carpetas" class="nav-link" data-scroll-target="#organización-de-carpetas">2. Organización de carpetas</a></li>
+  <li><a href="#arquitectura-de-carga-al-data-warehouse" id="toc-arquitectura-de-carga-al-data-warehouse" class="nav-link" data-scroll-target="#arquitectura-de-carga-al-data-warehouse">3. Arquitectura de carga al Data Warehouse</a></li>
+  <li><a href="#claves-y-manejo-de-cambios-scd" id="toc-claves-y-manejo-de-cambios-scd" class="nav-link" data-scroll-target="#claves-y-manejo-de-cambios-scd">4. Claves y manejo de cambios (SCD)</a></li>
+  <li><a href="#reglas-de-transformación-relevantes" id="toc-reglas-de-transformación-relevantes" class="nav-link" data-scroll-target="#reglas-de-transformación-relevantes">5. Reglas de transformación relevantes</a></li>
+  <li><a href="#ejecución" id="toc-ejecución" class="nav-link" data-scroll-target="#ejecución">6. Ejecución</a></li>
+  <li><a href="#validaciones-sql-del-data-warehouse" id="toc-validaciones-sql-del-data-warehouse" class="nav-link" data-scroll-target="#validaciones-sql-del-data-warehouse">7. Validaciones SQL del Data Warehouse</a></li>
+  <li><a href="#consultas-analíticas-del-datamart" id="toc-consultas-analíticas-del-datamart" class="nav-link" data-scroll-target="#consultas-analíticas-del-datamart">8. Consultas analíticas del DataMart</a></li>
+  <li><a href="#prueba-de-ejecución-independiente" id="toc-prueba-de-ejecución-independiente" class="nav-link" data-scroll-target="#prueba-de-ejecución-independiente">9. Prueba de ejecución independiente</a></li>
+  <li><a href="#cierre" id="toc-cierre" class="nav-link" data-scroll-target="#cierre">10. Cierre</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -256,8 +309,200 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="propósito" class="level2">
+<h2 class="anchored" data-anchor-id="propósito">1. Propósito</h2>
+<p>El pipeline organiza el recorrido de los datos desde el ensamble de origen hasta las tablas analíticas. La intención es que otra persona pueda repetir el proceso con la misma configuración y obtener las mismas reglas de limpieza, sin tener que modificar manualmente los archivos entre cada paso.</p>
+<p>El flujo planeado para esta entrega es:</p>
+<ol type="1">
+<li><strong>Ingesta:</strong> recuperar el ensamble de infraestructura escolar y sus atributos de contexto desde BigQuery.</li>
+<li><strong>Calidad:</strong> revisar tipos, faltantes, duplicados, rangos y llaves de cruce.</li>
+<li><strong>Limpieza:</strong> aplicar las reglas justificadas en preparacion.qmd y guardar un registro de los cambios.</li>
+<li><strong>Reducción:</strong> revisar asociaciones, redundancia y componentes principales.</li>
+<li><strong>Muestreo:</strong> conservar el conjunto completo porque el volumen es manejable y la cobertura territorial importa.</li>
+<li><strong>Carga:</strong> poblar dimensiones, hechos y consultas del DataMart.</li>
+</ol>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    A["Fuentes SEP, CONAPO y PEF"] --&gt; B["Staging: ensamble crudo"]
+    B --&gt; C["Diagnóstico de calidad"]
+    C --&gt; D["Limpieza y registro de cambios"]
+    D --&gt; E["Reducción y selección de variables"]
+    E --&gt; F["Muestreo: no aplica"]
+    F --&gt; G["Data Warehouse: dimensiones y hechos"]
+    G --&gt; H["DataMart y consultas OLAP"]
+    H --&gt; I["Validaciones y evidencias"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="organización-de-carpetas" class="level2">
+<h2 class="anchored" data-anchor-id="organización-de-carpetas">2. Organización de carpetas</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ruta</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pipeline/config.yaml</code></td>
+<td>Proyecto, datasets, umbrales, semilla y parámetros de salida.</td>
+</tr>
+<tr class="even">
+<td><code>pipeline/run_pipeline.py</code></td>
+<td>Punto de entrada para ejecutar el flujo.</td>
+</tr>
+<tr class="odd">
+<td><code>pipeline/src/</code></td>
+<td>Código de ingesta, calidad, limpieza, reducción, muestreo y carga.</td>
+</tr>
+<tr class="even">
+<td><code>pipeline/data/sample/</code></td>
+<td>Ubicación reservada para los CSV reales que consumen las páginas de E2.</td>
+</tr>
+<tr class="odd">
+<td><code>pipeline/output/</code></td>
+<td>Salida de pruebas de demostración; no debe confundirse con resultados reales.</td>
+</tr>
+<tr class="even">
+<td><code>sql/01_ddl_dw.sql</code></td>
+<td>Creación de dimensiones y tabla de hechos.</td>
+</tr>
+<tr class="odd">
+<td><code>sql/02_etl_poblar_dw.sql</code></td>
+<td>Transformación y carga desde staging al esquema estrella.</td>
+</tr>
+<tr class="even">
+<td><code>sql/03_validaciones_dw.sql</code></td>
+<td>Conteos, llaves huérfanas, unicidad del grano y llaves nulas.</td>
+</tr>
+<tr class="odd">
+<td><code>sql/04_consultas_datamart.sql</code></td>
+<td>Consultas analíticas y agregaciones OLAP.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="arquitectura-de-carga-al-data-warehouse" class="level2">
+<h2 class="anchored" data-anchor-id="arquitectura-de-carga-al-data-warehouse">3. Arquitectura de carga al Data Warehouse</h2>
+<p>El modelo utiliza un esquema estrella dentro del dataset eq_dw. Las dimensiones describen el plantel, la ubicación, el ciclo escolar, el perfil de hardware y el contexto de marginación. La tabla de hechos fact_infraestructura_escolar concentra los conteos de computadoras y laptops, conectividad y montos calculados.</p>
+<p>El grano esperado de la tabla de hechos es un registro por plantel y ciclo escolar. Las llaves sustitutas (sk_*) conectan cada hecho con sus dimensiones. La carga está escrita con CREATE OR REPLACE, de modo que volver a ejecutar el script reemplaza el resultado anterior en lugar de acumular duplicados.</p>
+<p>La carga de dim_perfil_hardware utiliza cuatro perfiles operativos: sin equipamiento, laboratorio básico sin internet, laboratorio básico con internet y laboratorio consolidado. Son categorías de trabajo definidas por el equipo, no una certificación del estado físico de las computadoras.</p>
+</section>
+<section id="claves-y-manejo-de-cambios-scd" class="level2">
+<h2 class="anchored" data-anchor-id="claves-y-manejo-de-cambios-scd">4. Claves y manejo de cambios (SCD)</h2>
+<p>Las dimensiones utilizan llaves sustitutas (sk_cct, sk_geografica, sk_fecha, sk_perfil_hardware y sk_marginacion). El CCT y los atributos naturales de ubicación se conservan para poder rastrear cada registro hasta su fuente. La llave del hecho (sk_hecho) identifica cada fila de la tabla de hechos, cuyo grano se definió como un plantel por ciclo escolar.</p>
+<p>Para esta entrega utilizamos una política equivalente a SCD tipo 1 en las dimensiones descriptivas: si se corrige un atributo, se reemplaza por su valor corregido y no se conserva una versión histórica. La razón es que el ensamble actual contiene una observación por CCT y no permite reconstruir cambios de una misma escuela a través del tiempo. El año de levantamiento sí se conserva en dim_fecha.</p>
+<p>Si en una fase posterior se integran observaciones repetidas del mismo plantel y se necesita consultar su información histórica, se deberá implementar SCD tipo 2 en la dimensión correspondiente, agregando fechas de vigencia y una llave sustituta distinta por cada versión. No se simula ese historial con los datos actuales.</p>
+</section>
+<section id="reglas-de-transformación-relevantes" class="level2">
+<h2 class="anchored" data-anchor-id="reglas-de-transformación-relevantes">5. Reglas de transformación relevantes</h2>
+<ul>
+<li>Se estandarizan CCT, entidad y municipio mediante limpieza de espacios y mayúsculas.</li>
+<li>Los valores faltantes de nombre se sustituyen por una etiqueta controlada, sin inventar un nombre de escuela.</li>
+<li>Los ceros de computadoras y laptops se conservan porque representan ausencia de equipo reportado.</li>
+<li>El ahorro de licenciamiento se estima con el supuesto de <strong>$2,500 MXN por equipo</strong>. Es un supuesto del proyecto y debe presentarse como estimación, no como precio oficial.</li>
+<li>La variable con_luz se conserva en el SQL actual como atributo de compatibilidad, pero no debe interpretarse como indicador útil porque en el EDA presenta un único valor.</li>
+<li>pob_total se deja nulo en la carga actual porque el ensamble descrito no aporta una población municipal vinculada al nivel requerido. No se debe interpretar como cero habitantes.</li>
+</ul>
+</section>
+<section id="ejecución" class="level2">
+<h2 class="anchored" data-anchor-id="ejecución">6. Ejecución</h2>
+<p>Desde la carpeta pipeline/, instalar las dependencias indicadas en requirements.txt y autenticar BigQuery con las credenciales autorizadas del proyecto. No se deben guardar llaves JSON ni credenciales en el repositorio.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> pipeline</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> auth application-default login</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_pipeline.py <span class="at">--demo</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La opción –demo sirve para comprobar el flujo con datos sintéticos y sin consultar BigQuery. Sus archivos se escriben en pipeline/output/. <strong>No se deben usar las cifras de esa corrida como evidencia del proyecto.</strong></p>
+<p>Para una ejecución real se requiere que los módulos de ingesta y carga estén conectados a las tablas existentes en BigQuery, que los nombres de tablas de config.yaml coincidan con el proyecto y que la cuenta tenga permisos suficientes. Después de esa verificación se ejecuta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_pipeline.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Las páginas E2 leen pipeline/data/sample/analitico_crudo.csv y analitico_limpio.csv. Antes de entregar hay que comprobar que esos archivos provengan de la corrida real y que el registro de limpieza se haya generado.</p>
+</section>
+<section id="validaciones-sql-del-data-warehouse" class="level2">
+<h2 class="anchored" data-anchor-id="validaciones-sql-del-data-warehouse">7. Validaciones SQL del Data Warehouse</h2>
+<p>El archivo sql/03_validaciones_dw.sql incluye cuatro comprobaciones:</p>
+<ol type="1">
+<li>Conteo de filas en cada dimensión y en la tabla de hechos.</li>
+<li>Búsqueda de llaves huérfanas al relacionar hechos con dimensiones.</li>
+<li>Revisión de unicidad del grano mediante la combinación de plantel y fecha.</li>
+<li>Conteo de llaves foráneas nulas en la tabla de hechos.</li>
+</ol>
+<p>Los resultados esperados que aparecen como comentarios en el SQL son criterios de aceptación, no resultados que debamos dar por cumplidos sin ejecutar las consultas. En particular, la cantidad esperada de hechos es 2,684; si el conteo real es distinto, se debe investigar antes de cerrar la entrega.</p>
+</section>
+<section id="consultas-analíticas-del-datamart" class="level2">
+<h2 class="anchored" data-anchor-id="consultas-analíticas-del-datamart">8. Consultas analíticas del DataMart</h2>
+<p>El archivo sql/04_consultas_datamart.sql contiene consultas para responder preguntas del proyecto:</p>
+<ul>
+<li>Ahorro estimado y parque reacondicionable por municipio.</li>
+<li>Planteles y equipos por nivel educativo.</li>
+<li>Conectividad y ahorro por grado de marginación y entidad.</li>
+<li>Distribución de planteles por perfil de hardware.</li>
+<li>Resúmenes con ROLLUP, GROUPING SETS y funciones de ventana para subtotales, rankings y porcentajes.</li>
+</ul>
+<p>Estas consultas permiten pasar de los registros individuales a indicadores que pueden apoyar la priorización de brigadas. Los resultados deben interpretarse dentro de la cobertura de 19 entidades y 392 municipios documentada en el EDA.</p>
+</section>
+<section id="prueba-de-ejecución-independiente" class="level2">
+<h2 class="anchored" data-anchor-id="prueba-de-ejecución-independiente">9. Prueba de ejecución independiente</h2>
+<p>La prueba externa consiste en que un integrante distinto de quien preparó el código clone el repositorio y siga las instrucciones del README. Debe registrar:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento a comprobar</th>
+<th>Evidencia que se debe guardar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instalación</td>
+<td>Salida de instalación de dependencias o versión de Python.</td>
+</tr>
+<tr class="even">
+<td>Ejecución de prueba</td>
+<td>Salida de python run_pipeline.py –demo, identificada expresamente como demo.</td>
+</tr>
+<tr class="odd">
+<td>Ejecución real</td>
+<td>Salida del pipeline conectado a BigQuery, sin credenciales incluidas.</td>
+</tr>
+<tr class="even">
+<td>Carga al DW</td>
+<td>Resultado de los conteos por tabla.</td>
+</tr>
+<tr class="odd">
+<td>Integridad</td>
+<td>Resultado de las consultas de llaves huérfanas, llaves nulas y unicidad.</td>
+</tr>
+<tr class="even">
+<td>DataMart</td>
+<td>Captura de al menos una consulta ejecutada y sus resultados.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cierre" class="level2">
+<h2 class="anchored" data-anchor-id="cierre">10. Cierre</h2>
+<p>Con esta estructura queda documentado cómo se conectan la preparación de datos, el modelo estrella y las consultas del DataMart. La reproducibilidad no depende solamente de tener scripts: también requiere conservar la configuración, registrar las transformaciones y adjuntar evidencia de que otra persona pudo repetir la ejecución. Esa última comprobación es el paso que falta realizar con el entorno real de BigQuery.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

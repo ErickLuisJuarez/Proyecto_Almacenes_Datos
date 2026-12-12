@@ -31,10 +31,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -50,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6ac2aec46ad7f46b16024ee4409aa65c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bcee6f4fb1efaec4da1e3493886933c1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,6 +113,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -215,8 +253,27 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#objetivo-de-la-reducción" id="toc-objetivo-de-la-reducción" class="nav-link active" data-scroll-target="#objetivo-de-la-reducción">1. Objetivo de la reducción</a></li>
+  <li><a href="#variable-objetivo-de-referencia" id="toc-variable-objetivo-de-referencia" class="nav-link" data-scroll-target="#variable-objetivo-de-referencia">2. Variable objetivo de referencia</a></li>
+  <li><a href="#criterios-y-umbrales" id="toc-criterios-y-umbrales" class="nav-link" data-scroll-target="#criterios-y-umbrales">3. Criterios y umbrales</a></li>
+  <li><a href="#ejecución-reproducible" id="toc-ejecución-reproducible" class="nav-link" data-scroll-target="#ejecución-reproducible">4. Ejecución reproducible</a></li>
+  <li><a href="#resultados-de-las-técnicas" id="toc-resultados-de-las-técnicas" class="nav-link" data-scroll-target="#resultados-de-las-técnicas">5. Resultados de las técnicas</a>
+  <ul class="collapse">
+  <li><a href="#tabla-de-decisión-por-variable" id="toc-tabla-de-decisión-por-variable" class="nav-link" data-scroll-target="#tabla-de-decisión-por-variable">5.1 Tabla de decisión por variable</a></li>
+  <li><a href="#asociaciones-con-la-variable-de-referencia" id="toc-asociaciones-con-la-variable-de-referencia" class="nav-link" data-scroll-target="#asociaciones-con-la-variable-de-referencia">5.2 Asociaciones con la variable de referencia</a></li>
+  <li><a href="#correlaciones-de-spearman" id="toc-correlaciones-de-spearman" class="nav-link" data-scroll-target="#correlaciones-de-spearman">5.3 Correlaciones de Spearman</a></li>
+  <li><a href="#componentes-principales-pca" id="toc-componentes-principales-pca" class="nav-link" data-scroll-target="#componentes-principales-pca">5.4 Componentes principales (PCA)</a></li>
+  </ul></li>
+  <li><a href="#decisión-de-muestreo" id="toc-decisión-de-muestreo" class="nav-link" data-scroll-target="#decisión-de-muestreo">6. Decisión de muestreo</a></li>
+  <li><a href="#prevención-de-fuga-de-información" id="toc-prevención-de-fuga-de-información" class="nav-link" data-scroll-target="#prevención-de-fuga-de-información">7. Prevención de fuga de información</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">8. Conclusión</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -256,8 +313,384 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="objetivo-de-la-reducción" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo-de-la-reducción">1. Objetivo de la reducción</h2>
+<p>En esta parte revisamos qué variables conviene mantener para los análisis posteriores. No buscamos reducir columnas únicamente para que el archivo sea más pequeño, sino evitar información repetida, identificar variables que no ayudan a distinguir planteles y conservar los datos que sí tienen una explicación dentro del problema de infraestructura escolar.</p>
+<p>Para comparar asociaciones se consideran tres técnicas: chi-cuadrada con V de Cramér para variables categóricas (y numéricas agrupadas por cuartiles), correlación de Spearman para detectar variables numéricas redundantes y componentes principales (PCA) para observar cuánta información comparten las variables numéricas una vez estandarizadas.</p>
+</section>
+<section id="variable-objetivo-de-referencia" class="level2">
+<h2 class="anchored" data-anchor-id="variable-objetivo-de-referencia">2. Variable objetivo de referencia</h2>
+<p>Como referencia exploratoria se define apto_proxy: toma el valor 1 cuando el plantel reporta al menos una computadora o laptop, y 0 cuando no reporta ninguna. Esta variable es un proxy de disponibilidad, no significa que el equipo esté encendido, funcione correctamente o cumpla los requisitos técnicos para instalar Linux Mint.</p>
+<p>También evitamos una comparación circular: computadora y laptop forman parte de la definición de apto_proxy, por lo que no se evalúan como predictores de esa misma variable. Se mantienen para describir el inventario y estimar el parque de equipos.</p>
+</section>
+<section id="criterios-y-umbrales" class="level2">
+<h2 class="anchored" data-anchor-id="criterios-y-umbrales">3. Criterios y umbrales</h2>
+<p>Los umbrales se toman de pipeline/config.yaml, para que no queden números distintos entre el código y el informe.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Técnica</th>
+<th>Criterio utilizado</th>
+<th>Cómo se interpreta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chi-cuadrada</td>
+<td>p_valor menor a 0.05 después del ajuste de Bonferroni</td>
+<td>La asociación difícilmente se explica por azar bajo la prueba, pero no demuestra causalidad.</td>
+</tr>
+<tr class="even">
+<td>V de Cramér</td>
+<td>Igual o mayor a 0.10</td>
+<td>Se considera una asociación de magnitud al menos pequeña para revisión.</td>
+</tr>
+<tr class="odd">
+<td>Spearman</td>
+<td>Valor absoluto de rho igual o mayor a 0.90</td>
+<td>Las variables pueden estar midiendo información muy parecida.</td>
+</tr>
+<tr class="even">
+<td>PCA</td>
+<td>Varianza acumulada de al menos 85%</td>
+<td>Se identifica el número de componentes necesario para resumir la variación numérica.</td>
+</tr>
+</tbody>
+</table>
+<p>La significancia estadística no se toma como única razón para eliminar una variable. Con varios registros es posible obtener valores p pequeños incluso cuando la relación es débil; por eso también se revisa V de Cramér y el sentido de la variable para las preguntas de E0.</p>
+</section>
+<section id="ejecución-reproducible" class="level2">
+<h2 class="anchored" data-anchor-id="ejecución-reproducible">4. Ejecución reproducible</h2>
+<p>El siguiente bloque utiliza el CSV limpio generado por una corrida real. Si todavía no existe, construye datos sintéticos únicamente para comprobar que el código funciona. En ese caso, las tablas y cifras resultantes son una demostración y <strong>no deben reportarse como hallazgos del proyecto</strong>.</p>
+<div id="bfb50271" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(Path(<span class="st">"../../pipeline"</span>).resolve()))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src <span class="im">import</span> reduccion</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>ruta <span class="op">=</span> Path(<span class="st">"../../pipeline/data/sample/analitico_limpio.csv"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>es_demo <span class="op">=</span> <span class="kw">not</span> ruta.exists()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> es_demo:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    df_reduccion <span class="op">=</span> pd.read_csv(ruta)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="dv">300</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    computadora <span class="op">=</span> rng.poisson(<span class="dv">4</span>, n)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    laptop <span class="op">=</span> rng.binomial(<span class="dv">2</span>, <span class="fl">0.35</span>, n)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    df_reduccion <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">"computadora"</span>: computadora,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">"laptop"</span>: laptop,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">"silla"</span>: rng.integers(<span class="dv">0</span>, <span class="dv">160</span>, n),</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="st">"pizarron"</span>: rng.integers(<span class="dv">1</span>, <span class="dv">12</span>, n),</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"internet"</span>: rng.choice([<span class="st">"CON INTERNET"</span>, <span class="st">"SIN INTERNET"</span>], n),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ambito"</span>: rng.choice([<span class="st">"RURAL"</span>, <span class="st">"URBANO"</span>], n),</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"nivel"</span>: rng.choice([<span class="st">"PREESCOLAR"</span>, <span class="st">"PRIMARIA"</span>, <span class="st">"SECUNDARIA"</span>], n)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> es_demo:</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"AVISO: no se encontró analitico_limpio.csv. Se usan datos sintéticos de prueba."</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Datos reales locales: </span><span class="sc">{</span><span class="bu">len</span>(df_reduccion)<span class="sc">:,}</span><span class="ss"> filas y </span><span class="sc">{</span>df_reduccion<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> variables."</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>ctx_reduccion <span class="op">=</span> {</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"df"</span>: df_reduccion,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cfg"</span>: {<span class="st">"umbrales"</span>: {</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        <span class="st">"correlacion_redundante"</span>: <span class="fl">0.90</span>,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        <span class="st">"p_valor"</span>: <span class="fl">0.05</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        <span class="st">"v_cramer_minimo"</span>: <span class="fl">0.10</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        <span class="st">"varianza_pca"</span>: <span class="fl">0.85</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    }}</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>ctx_reduccion <span class="op">=</span> reduccion.ejecutar(ctx_reduccion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>AVISO: no se encontró analitico_limpio.csv. Se usan datos sintéticos de prueba.
+    reducción: 7 variables evaluadas; objetivo=apto_proxy</code></pre>
+</div>
+</div>
+</section>
+<section id="resultados-de-las-técnicas" class="level2">
+<h2 class="anchored" data-anchor-id="resultados-de-las-técnicas">5. Resultados de las técnicas</h2>
+<section id="tabla-de-decisión-por-variable" class="level3">
+<h3 class="anchored" data-anchor-id="tabla-de-decisión-por-variable">5.1 Tabla de decisión por variable</h3>
+<p>La tabla contiene una fila por cada variable disponible. La decisión no se toma de forma automática por una sola prueba: se combina el resultado estadístico con la utilidad que tiene cada campo para responder las preguntas del proyecto.</p>
+<div id="edcc73b1" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>display(ctx_reduccion[<span class="st">"tabla_decision"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Variable</th>
+<th data-quarto-table-cell-role="th">Tipo</th>
+<th data-quarto-table-cell-role="th">Técnica(s)</th>
+<th data-quarto-table-cell-role="th">Decisión</th>
+<th data-quarto-table-cell-role="th">Justificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>computadora</td>
+<td>Numérica</td>
+<td>Regla de negocio; revisión de circularidad</td>
+<td>Conservar</td>
+<td>No usar como predictor de apto_proxy: forma pa...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>laptop</td>
+<td>Numérica</td>
+<td>Regla de negocio; revisión de circularidad</td>
+<td>Conservar</td>
+<td>No usar como predictor de apto_proxy: forma pa...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>silla</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>pizarron</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>internet</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>ambito</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>nivel</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="asociaciones-con-la-variable-de-referencia" class="level3">
+<h3 class="anchored" data-anchor-id="asociaciones-con-la-variable-de-referencia">5.2 Asociaciones con la variable de referencia</h3>
+<p>Las variables numéricas se agrupan por cuartiles antes de aplicar chi-cuadrada. Se reporta V de Cramér para no depender solamente del valor p.&nbsp;El ajuste de Bonferroni ayuda a controlar el riesgo de encontrar asociaciones por hacer varias pruebas al mismo tiempo.</p>
+<div id="1f0ab673" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>chi2_tabla <span class="op">=</span> ctx_reduccion.get(<span class="st">"chi2_resultados"</span>, pd.DataFrame())</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(chi2_tabla):</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    display(chi2_tabla[[<span class="st">"variable"</span>, <span class="st">"n"</span>, <span class="st">"p_valor"</span>, <span class="st">"p_ajustado_bonferroni"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"v_cramer"</span>, <span class="st">"celdas_esperadas_menores_a_5"</span>]]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            .sort_values(<span class="st">"v_cramer"</span>, ascending<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No se pudo calcular chi-cuadrada: no hay variable objetivo o no hay categorías suficientes."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">variable</th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">p_valor</th>
+<th data-quarto-table-cell-role="th">p_ajustado_bonferroni</th>
+<th data-quarto-table-cell-role="th">v_cramer</th>
+<th data-quarto-table-cell-role="th">celdas_esperadas_menores_a_5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>silla</td>
+<td>300</td>
+<td>0.390081</td>
+<td>1.0</td>
+<td>0.100167</td>
+<td>0.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>pizarron</td>
+<td>300</td>
+<td>0.483210</td>
+<td>1.0</td>
+<td>0.090489</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>nivel</td>
+<td>300</td>
+<td>0.420410</td>
+<td>1.0</td>
+<td>0.076005</td>
+<td>0.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>internet</td>
+<td>300</td>
+<td>0.261682</td>
+<td>1.0</td>
+<td>0.064803</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>ambito</td>
+<td>300</td>
+<td>0.290696</td>
+<td>1.0</td>
+<td>0.061003</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Una proporción alta de celdas esperadas menores a cinco obliga a interpretar la prueba con cautela. En esos casos no conviene afirmar que existe una relación sólida sin revisar la distribución original.</p>
+</section>
+<section id="correlaciones-de-spearman" class="level3">
+<h3 class="anchored" data-anchor-id="correlaciones-de-spearman">5.3 Correlaciones de Spearman</h3>
+<p>Se revisan pares numéricos con correlación absoluta igual o superior al umbral configurado. Un par con correlación alta se considera candidato a redundancia, pero no se elimina automáticamente: primero se revisa cuál variable es más clara y más útil para la pregunta de negocio.</p>
+<div id="37a52c44" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pares <span class="op">=</span> ctx_reduccion.get(<span class="st">"pares_correlacion"</span>, pd.DataFrame())</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(pares):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    display(pares)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No se encontraron pares por encima del umbral de correlación configurado."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>No se encontraron pares por encima del umbral de correlación configurado.</code></pre>
+</div>
+</div>
+</section>
+<section id="componentes-principales-pca" class="level3">
+<h3 class="anchored" data-anchor-id="componentes-principales-pca">5.4 Componentes principales (PCA)</h3>
+<p>PCA se aplica a variables numéricas con variación, después de estandarizarlas. Los valores faltantes numéricos se sustituyen por la mediana únicamente para este análisis exploratorio. Las variables binarias o categóricas no se meten directamente al PCA.</p>
+<div id="3d7e35ec" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> ctx_reduccion.get(<span class="st">"pca_resultados"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> pca <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    display(pca[<span class="st">"varianza"</span>])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Componentes necesarios para alcanzar el umbral: </span><span class="sc">{</span>pca[<span class="st">'componentes'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    display(pca[<span class="st">"cargas"</span>])</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(ctx_reduccion.get(<span class="st">"pca_aviso"</span>, <span class="st">"No hay suficientes variables numéricas para PCA."</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">componente</th>
+<th data-quarto-table-cell-role="th">varianza</th>
+<th data-quarto-table-cell-role="th">acumulada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>PC1</td>
+<td>0.51316</td>
+<td>0.51316</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>PC2</td>
+<td>0.48684</td>
+<td>1.00000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Componentes necesarios para alcanzar el umbral: 2</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">componente</th>
+<th data-quarto-table-cell-role="th">PC1</th>
+<th data-quarto-table-cell-role="th">PC2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">silla</th>
+<td>0.707107</td>
+<td>-0.707107</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">pizarron</th>
+<td>0.707107</td>
+<td>0.707107</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="decisión-de-muestreo" class="level2">
+<h2 class="anchored" data-anchor-id="decisión-de-muestreo">6. Decisión de muestreo</h2>
+<p>No se aplica submuestreo en el análisis principal. El conjunto descrito en EDA contiene 2,684 planteles y su tamaño es manejable para los cálculos de esta fase. Además, conservar todos los registros evita perder planteles de entidades o municipios con menor representación. Esto es importante porque las preguntas del proyecto incluyen comparar brechas territoriales y estimar inventario por municipio.</p>
+<p>La decisión no significa que la muestra sea representativa de todas las escuelas de México: el ensamble cubre 19 entidades y 392 municipios, por lo que las conclusiones deben limitarse a los planteles incluidos en las fuentes integradas.</p>
+</section>
+<section id="prevención-de-fuga-de-información" class="level2">
+<h2 class="anchored" data-anchor-id="prevención-de-fuga-de-información">7. Prevención de fuga de información</h2>
+<p>Los resultados de esta página sirven para tomar decisiones exploratorias sobre las variables. Cuando se construya un modelo predictivo, cualquier transformación que aprenda parámetros de los datos —por ejemplo, imputación, escalamiento, PCA o selección estadística— deberá ajustarse únicamente con el conjunto de entrenamiento. Después se aplicarán esos mismos parámetros al conjunto de validación y prueba.</p>
+<p>Esto evita que el modelo obtenga información indirecta de los datos con los que posteriormente se evaluará. La separación entrenamiento/validación/prueba debe hacerse antes de ajustar esas transformaciones.</p>
+</section>
+<section id="conclusión" class="level2">
+<h2 class="anchored" data-anchor-id="conclusión">8. Conclusión</h2>
+<p>La reducción de dimensionalidad se utiliza como apoyo para entender la información, no como una instrucción para borrar columnas sin revisar su significado. En este proyecto es importante conservar variables que describen la desigualdad de equipamiento, conectividad y contexto territorial. La variable apto_proxy permite delimitar planteles con equipo reportado, pero no sustituye una revisión física de cada computadora. Por eso, la selección final de variables deberá considerar tanto los resultados estadísticos como las necesidades operativas de las brigadas.</p>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
