@@ -13,4 +13,147 @@ format:
     toc: true
 ---
 
+## 1. Objetivo de la reducción
 
+En esta parte revisamos qué variables conviene mantener para los análisis posteriores. No buscamos reducir columnas únicamente para que el archivo sea más pequeño, sino evitar información repetida, identificar variables que no ayudan a distinguir planteles y conservar los datos que sí tienen una explicación dentro del problema de infraestructura escolar.
+
+Para comparar asociaciones se consideran tres técnicas: chi-cuadrada con V de Cramér para variables categóricas (y numéricas agrupadas por cuartiles), correlación de Spearman para detectar variables numéricas redundantes y componentes principales (PCA) para observar cuánta información comparten las variables numéricas una vez estandarizadas.
+
+## 2. Variable objetivo de referencia
+
+Como referencia exploratoria se define apto_proxy: toma el valor 1 cuando el plantel reporta al menos una computadora o laptop, y 0 cuando no reporta ninguna. Esta variable es un proxy de disponibilidad, no significa que el equipo esté encendido, funcione correctamente o cumpla los requisitos técnicos para instalar Linux Mint.
+
+También evitamos una comparación circular: computadora y laptop forman parte de la definición de apto_proxy, por lo que no se evalúan como predictores de esa misma variable. Se mantienen para describir el inventario y estimar el parque de equipos.
+
+## 3. Criterios y umbrales
+
+Los umbrales se toman de pipeline/config.yaml, para que no queden números distintos entre el código y el informe.
+
+| Técnica | Criterio utilizado | Cómo se interpreta |
+|---|---|---|
+| Chi-cuadrada | p_valor menor a 0.05 después del ajuste de Bonferroni | La asociación difícilmente se explica por azar bajo la prueba, pero no demuestra causalidad. |
+| V de Cramér | Igual o mayor a 0.10 | Se considera una asociación de magnitud al menos pequeña para revisión. |
+| Spearman | Valor absoluto de rho igual o mayor a 0.90 | Las variables pueden estar midiendo información muy parecida. |
+| PCA | Varianza acumulada de al menos 85% | Se identifica el número de componentes necesario para resumir la variación numérica. |
+
+La significancia estadística no se toma como única razón para eliminar una variable. Con varios registros es posible obtener valores p pequeños incluso cuando la relación es débil; por eso también se revisa V de Cramér y el sentido de la variable para las preguntas de E0.
+
+## 4. Ejecución reproducible
+
+El siguiente bloque utiliza el CSV limpio generado por una corrida real. Si todavía no existe, construye datos sintéticos únicamente para comprobar que el código funciona. En ese caso, las tablas y cifras resultantes son una demostración y **no deben reportarse como hallazgos del proyecto**.
+
+```{python}
+#| warning: false
+from pathlib import Path
+import sys
+import numpy as np
+import pandas as pd
+from IPython.display import display
+
+sys.path.insert(0, str(Path("../../pipeline").resolve()))
+from src import reduccion
+
+ruta = Path("../../pipeline/data/sample/analitico_limpio.csv")
+es_demo = not ruta.exists()
+
+if not es_demo:
+    df_reduccion = pd.read_csv(ruta)
+else:
+    rng = np.random.default_rng(42)
+    n = 300
+    computadora = rng.poisson(4, n)
+    laptop = rng.binomial(2, 0.35, n)
+    df_reduccion = pd.DataFrame({
+        "computadora": computadora,
+        "laptop": laptop,
+        "silla": rng.integers(0, 160, n),
+        "pizarron": rng.integers(1, 12, n),
+        "internet": rng.choice(["CON INTERNET", "SIN INTERNET"], n),
+        "ambito": rng.choice(["RURAL", "URBANO"], n),
+        "nivel": rng.choice(["PREESCOLAR", "PRIMARIA", "SECUNDARIA"], n)
+    })
+
+if es_demo:
+    print("AVISO: no se encontró analitico_limpio.csv. Se usan datos sintéticos de prueba.")
+else:
+    print(f"Datos reales locales: {len(df_reduccion):,} filas y {df_reduccion.shape[1]} variables.")
+
+ctx_reduccion = {
+    "df": df_reduccion,
+    "cfg": {"umbrales": {
+        "correlacion_redundante": 0.90,
+        "p_valor": 0.05,
+        "v_cramer_minimo": 0.10,
+        "varianza_pca": 0.85
+    }}
+}
+ctx_reduccion = reduccion.ejecutar(ctx_reduccion)
+```
+
+## 5. Resultados de las técnicas
+
+### 5.1 Tabla de decisión por variable
+
+La tabla contiene una fila por cada variable disponible. La decisión no se toma de forma automática por una sola prueba: se combina el resultado estadístico con la utilidad que tiene cada campo para responder las preguntas del proyecto.
+
+```{python}
+display(ctx_reduccion["tabla_decision"])
+```
+
+### 5.2 Asociaciones con la variable de referencia
+
+Las variables numéricas se agrupan por cuartiles antes de aplicar chi-cuadrada. Se reporta V de Cramér para no depender solamente del valor p. El ajuste de Bonferroni ayuda a controlar el riesgo de encontrar asociaciones por hacer varias pruebas al mismo tiempo.
+
+```{python}
+chi2_tabla = ctx_reduccion.get("chi2_resultados", pd.DataFrame())
+if len(chi2_tabla):
+    display(chi2_tabla[["variable", "n", "p_valor", "p_ajustado_bonferroni",
+                       "v_cramer", "celdas_esperadas_menores_a_5"]]
+            .sort_values("v_cramer", ascending=False))
+else:
+    print("No se pudo calcular chi-cuadrada: no hay variable objetivo o no hay categorías suficientes.")
+```
+
+Una proporción alta de celdas esperadas menores a cinco obliga a interpretar la prueba con cautela. En esos casos no conviene afirmar que existe una relación sólida sin revisar la distribución original.
+
+### 5.3 Correlaciones de Spearman
+
+Se revisan pares numéricos con correlación absoluta igual o superior al umbral configurado. Un par con correlación alta se considera candidato a redundancia, pero no se elimina automáticamente: primero se revisa cuál variable es más clara y más útil para la pregunta de negocio.
+
+```{python}
+pares = ctx_reduccion.get("pares_correlacion", pd.DataFrame())
+if len(pares):
+    display(pares)
+else:
+    print("No se encontraron pares por encima del umbral de correlación configurado.")
+```
+
+### 5.4 Componentes principales (PCA)
+
+PCA se aplica a variables numéricas con variación, después de estandarizarlas. Los valores faltantes numéricos se sustituyen por la mediana únicamente para este análisis exploratorio. Las variables binarias o categóricas no se meten directamente al PCA.
+
+```{python}
+pca = ctx_reduccion.get("pca_resultados")
+if pca is not None:
+    display(pca["varianza"])
+    print(f"Componentes necesarios para alcanzar el umbral: {pca['componentes']}")
+    display(pca["cargas"])
+else:
+    print(ctx_reduccion.get("pca_aviso", "No hay suficientes variables numéricas para PCA."))
+```
+
+## 6. Decisión de muestreo
+
+No se aplica submuestreo en el análisis principal. El conjunto descrito en EDA contiene 2,684 planteles y su tamaño es manejable para los cálculos de esta fase. Además, conservar todos los registros evita perder planteles de entidades o municipios con menor representación. Esto es importante porque las preguntas del proyecto incluyen comparar brechas territoriales y estimar inventario por municipio.
+
+La decisión no significa que la muestra sea representativa de todas las escuelas de México: el ensamble cubre 19 entidades y 392 municipios, por lo que las conclusiones deben limitarse a los planteles incluidos en las fuentes integradas.
+
+## 7. Prevención de fuga de información
+
+Los resultados de esta página sirven para tomar decisiones exploratorias sobre las variables. Cuando se construya un modelo predictivo, cualquier transformación que aprenda parámetros de los datos —por ejemplo, imputación, escalamiento, PCA o selección estadística— deberá ajustarse únicamente con el conjunto de entrenamiento. Después se aplicarán esos mismos parámetros al conjunto de validación y prueba.
+
+Esto evita que el modelo obtenga información indirecta de los datos con los que posteriormente se evaluará. La separación entrenamiento/validación/prueba debe hacerse antes de ajustar esas transformaciones.
+
+## 8. Conclusión
+
+La reducción de dimensionalidad se utiliza como apoyo para entender la información, no como una instrucción para borrar columnas sin revisar su significado. En este proyecto es importante conservar variables que describen la desigualdad de equipamiento, conectividad y contexto territorial. La variable apto_proxy permite delimitar planteles con equipo reportado, pero no sustituye una revisión física de cada computadora. Por eso, la selección final de variables deberá considerar tanto los resultados estadísticos como las necesidades operativas de las brigadas.

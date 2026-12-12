@@ -13,3 +13,129 @@ format:
     toc: true
 ---
 
+## 1. Propósito
+
+El pipeline organiza el recorrido de los datos desde el ensamble de origen hasta las tablas analíticas. La intención es que otra persona pueda repetir el proceso con la misma configuración y obtener las mismas reglas de limpieza, sin tener que modificar manualmente los archivos entre cada paso.
+
+El flujo planeado para esta entrega es:
+
+1. **Ingesta:** recuperar el ensamble de infraestructura escolar y sus atributos de contexto desde BigQuery.
+2. **Calidad:** revisar tipos, faltantes, duplicados, rangos y llaves de cruce.
+3. **Limpieza:** aplicar las reglas justificadas en preparacion.qmd y guardar un registro de los cambios.
+4. **Reducción:** revisar asociaciones, redundancia y componentes principales.
+5. **Muestreo:** conservar el conjunto completo porque el volumen es manejable y la cobertura territorial importa.
+6. **Carga:** poblar dimensiones, hechos y consultas del DataMart.
+
+```{mermaid}
+flowchart TD
+    A["Fuentes SEP, CONAPO y PEF"] --> B["Staging: ensamble crudo"]
+    B --> C["Diagnóstico de calidad"]
+    C --> D["Limpieza y registro de cambios"]
+    D --> E["Reducción y selección de variables"]
+    E --> F["Muestreo: no aplica"]
+    F --> G["Data Warehouse: dimensiones y hechos"]
+    G --> H["DataMart y consultas OLAP"]
+    H --> I["Validaciones y evidencias"]
+```
+
+## 2. Organización de carpetas
+
+| Ruta | Función |
+|---|---|
+| `pipeline/config.yaml` | Proyecto, datasets, umbrales, semilla y parámetros de salida. |
+| `pipeline/run_pipeline.py` | Punto de entrada para ejecutar el flujo. |
+| `pipeline/src/` | Código de ingesta, calidad, limpieza, reducción, muestreo y carga. |
+| `pipeline/data/sample/` | Ubicación reservada para los CSV reales que consumen las páginas de E2. |
+| `pipeline/output/` | Salida de pruebas de demostración; no debe confundirse con resultados reales. |
+| `sql/01_ddl_dw.sql` | Creación de dimensiones y tabla de hechos. |
+| `sql/02_etl_poblar_dw.sql` | Transformación y carga desde staging al esquema estrella. |
+| `sql/03_validaciones_dw.sql` | Conteos, llaves huérfanas, unicidad del grano y llaves nulas. |
+| `sql/04_consultas_datamart.sql` | Consultas analíticas y agregaciones OLAP. |
+
+## 3. Arquitectura de carga al Data Warehouse
+
+El modelo utiliza un esquema estrella dentro del dataset eq_dw. Las dimensiones describen el plantel, la ubicación, el ciclo escolar, el perfil de hardware y el contexto de marginación. La tabla de hechos fact_infraestructura_escolar concentra los conteos de computadoras y laptops, conectividad y montos calculados.
+
+El grano esperado de la tabla de hechos es un registro por plantel y ciclo escolar. Las llaves sustitutas (sk_*) conectan cada hecho con sus dimensiones. La carga está escrita con CREATE OR REPLACE, de modo que volver a ejecutar el script reemplaza el resultado anterior en lugar de acumular duplicados.
+
+La carga de dim_perfil_hardware utiliza cuatro perfiles operativos: sin equipamiento, laboratorio básico sin internet, laboratorio básico con internet y laboratorio consolidado. Son categorías de trabajo definidas por el equipo, no una certificación del estado físico de las computadoras.
+
+## 4. Claves y manejo de cambios (SCD)
+
+Las dimensiones utilizan llaves sustitutas (sk_cct, sk_geografica, sk_fecha, sk_perfil_hardware y sk_marginacion). El CCT y los atributos naturales de ubicación se conservan para poder rastrear cada registro hasta su fuente. La llave del hecho (sk_hecho) identifica cada fila de la tabla de hechos, cuyo grano se definió como un plantel por ciclo escolar.
+
+Para esta entrega utilizamos una política equivalente a SCD tipo 1 en las dimensiones descriptivas: si se corrige un atributo, se reemplaza por su valor corregido y no se conserva una versión histórica. La razón es que el ensamble actual contiene una observación por CCT y no permite reconstruir cambios de una misma escuela a través del tiempo. El año de levantamiento sí se conserva en dim_fecha.
+
+Si en una fase posterior se integran observaciones repetidas del mismo plantel y se necesita consultar su información histórica, se deberá implementar SCD tipo 2 en la dimensión correspondiente, agregando fechas de vigencia y una llave sustituta distinta por cada versión. No se simula ese historial con los datos actuales.
+
+## 5. Reglas de transformación relevantes
+
+- Se estandarizan CCT, entidad y municipio mediante limpieza de espacios y mayúsculas.
+- Los valores faltantes de nombre se sustituyen por una etiqueta controlada, sin inventar un nombre de escuela.
+- Los ceros de computadoras y laptops se conservan porque representan ausencia de equipo reportado.
+- El ahorro de licenciamiento se estima con el supuesto de **$2,500 MXN por equipo**. Es un supuesto del proyecto y debe presentarse como estimación, no como precio oficial.
+- La variable con_luz se conserva en el SQL actual como atributo de compatibilidad, pero no debe interpretarse como indicador útil porque en el EDA presenta un único valor.
+- pob_total se deja nulo en la carga actual porque el ensamble descrito no aporta una población municipal vinculada al nivel requerido. No se debe interpretar como cero habitantes.
+
+## 6. Ejecución
+
+Desde la carpeta pipeline/, instalar las dependencias indicadas en requirements.txt y autenticar BigQuery con las credenciales autorizadas del proyecto. No se deben guardar llaves JSON ni credenciales en el repositorio.
+
+```bash
+cd pipeline
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+gcloud auth application-default login
+python run_pipeline.py --demo
+```
+
+La opción --demo sirve para comprobar el flujo con datos sintéticos y sin consultar BigQuery. Sus archivos se escriben en pipeline/output/. **No se deben usar las cifras de esa corrida como evidencia del proyecto.**
+
+Para una ejecución real se requiere que los módulos de ingesta y carga estén conectados a las tablas existentes en BigQuery, que los nombres de tablas de config.yaml coincidan con el proyecto y que la cuenta tenga permisos suficientes. Después de esa verificación se ejecuta:
+
+```bash
+python run_pipeline.py
+```
+
+Las páginas E2 leen pipeline/data/sample/analitico_crudo.csv y analitico_limpio.csv. Antes de entregar hay que comprobar que esos archivos provengan de la corrida real y que el registro de limpieza se haya generado.
+
+## 7. Validaciones SQL del Data Warehouse
+
+El archivo sql/03_validaciones_dw.sql incluye cuatro comprobaciones:
+
+1. Conteo de filas en cada dimensión y en la tabla de hechos.
+2. Búsqueda de llaves huérfanas al relacionar hechos con dimensiones.
+3. Revisión de unicidad del grano mediante la combinación de plantel y fecha.
+4. Conteo de llaves foráneas nulas en la tabla de hechos.
+
+Los resultados esperados que aparecen como comentarios en el SQL son criterios de aceptación, no resultados que debamos dar por cumplidos sin ejecutar las consultas. En particular, la cantidad esperada de hechos es 2,684; si el conteo real es distinto, se debe investigar antes de cerrar la entrega.
+
+## 8. Consultas analíticas del DataMart
+
+El archivo sql/04_consultas_datamart.sql contiene consultas para responder preguntas del proyecto:
+
+- Ahorro estimado y parque reacondicionable por municipio.
+- Planteles y equipos por nivel educativo.
+- Conectividad y ahorro por grado de marginación y entidad.
+- Distribución de planteles por perfil de hardware.
+- Resúmenes con ROLLUP, GROUPING SETS y funciones de ventana para subtotales, rankings y porcentajes.
+
+Estas consultas permiten pasar de los registros individuales a indicadores que pueden apoyar la priorización de brigadas. Los resultados deben interpretarse dentro de la cobertura de 19 entidades y 392 municipios documentada en el EDA.
+
+## 9. Prueba de ejecución independiente
+
+La prueba externa consiste en que un integrante distinto de quien preparó el código clone el repositorio y siga las instrucciones del README. Debe registrar:
+
+| Elemento a comprobar | Evidencia que se debe guardar |
+|---|---|
+| Instalación | Salida de instalación de dependencias o versión de Python. |
+| Ejecución de prueba | Salida de python run_pipeline.py --demo, identificada expresamente como demo. |
+| Ejecución real | Salida del pipeline conectado a BigQuery, sin credenciales incluidas. |
+| Carga al DW | Resultado de los conteos por tabla. |
+| Integridad | Resultado de las consultas de llaves huérfanas, llaves nulas y unicidad. |
+| DataMart | Captura de al menos una consulta ejecutada y sus resultados. |
+
+## 10. Cierre
+
+Con esta estructura queda documentado cómo se conectan la preparación de datos, el modelo estrella y las consultas del DataMart. La reproducibilidad no depende solamente de tener scripts: también requiere conservar la configuración, registrar las transformaciones y adjuntar evidencia de que otra persona pudo repetir la ejecución. Esa última comprobación es el paso que falta realizar con el entorno real de BigQuery.

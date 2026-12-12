@@ -55,3 +55,44 @@ Este informe explica, sin tecnicismos, qué problemas encontramos al revisar la 
 * **Imputación:** Técnica para estimar un dato faltante a partir de otros registros; en este proyecto se evitó sobre el equipamiento para no inventar computadoras inexistentes.
 * **Varianza nula:** Situación en la que una columna tiene exactamente el mismo valor en todos los registros, por lo que no aporta información para comparar escuelas.
 * **Corte transversal:** Fotografía de distintos planteles tomados en diferentes momentos, a diferencia de un seguimiento continuo de las mismas escuelas a lo largo del tiempo.
+
+## Decisiones complementarias para el modelado
+
+### 6. No confundir disponibilidad con funcionamiento
+
+Para el proyecto se utiliza la presencia de computadoras o laptops como un primer filtro para identificar escuelas que podrían entrar a una revisión técnica. Sin embargo, el inventario reportado no indica si los equipos encienden, tienen memoria suficiente o cuentan con un procesador compatible. Por esta razón, la etiqueta `apto_proxy` solo representa disponibilidad reportada y no debe presentarse como una clasificación definitiva de compatibilidad con Linux Mint.
+
+La comprobación final requiere una visita o levantamiento técnico que registre, por equipo, al menos su estado físico, memoria RAM, procesador y posibilidad de arranque. Hasta contar con esa información, el modelo puede ayudar a ordenar el trabajo, pero no reemplaza el diagnóstico de campo.
+
+### 7. Cuidado con las variables de contexto
+
+El índice y el grado de marginación corresponden a CONAPO 2020, mientras que la infraestructura se recopiló entre 2020 y 2022 y el presupuesto corresponde al ejercicio 2026. Estas fuentes no describen exactamente el mismo momento. Por eso se utilizan como contexto para comparar territorios, dejando claro el año de referencia de cada una. No se debe afirmar que el índice de marginación o el presupuesto cambiaron al mismo ritmo que el inventario escolar.
+
+### 8. Riesgos que se deben vigilar
+
+- **Cobertura parcial:** los resultados corresponden a los planteles y municipios presentes en las fuentes integradas; no se deben extrapolar automáticamente a todo México.
+- **Calidad de captura:** el caso de 08DJN0231 demuestra que puede haber errores de captura que no se resuelven solo cambiando el tipo de dato.
+- **Valores faltantes:** cuando no hay información de aulas, edificios o población, no se debe sustituir por cero. Cero significa que se reportó ausencia; nulo significa que no se tiene el dato.
+- **Supuesto económico:** los $2,500 MXN por equipo son un parámetro del equipo para estimar un escenario de ahorro. Si cambia el costo de referencia, deben actualizarse los cálculos.
+- **Comparación temporal:** como no se sigue a los mismos planteles en cada año, las diferencias entre años pueden deberse a que se incluyeron entidades distintas.
+
+## Glosario ampliado
+
+| Término | Explicación en el contexto del proyecto |
+|---|---|
+| **Data Warehouse (DW)** | Repositorio organizado para integrar información de distintas fuentes y facilitar consultas de análisis. |
+| **DataMart** | Conjunto de tablas o consultas preparadas para responder preguntas específicas, como ahorro por municipio o equipos por nivel educativo. |
+| **Esquema estrella** | Diseño que coloca una tabla de hechos al centro y dimensiones alrededor para describir los datos desde distintos puntos de vista. |
+| **Tabla de hechos** | Tabla que guarda los registros medibles del proyecto, como equipos por plantel y sus llaves hacia las dimensiones. |
+| **Dimensión** | Tabla descriptiva, por ejemplo, la ubicación geográfica, el ciclo escolar o el perfil de hardware. |
+| **Llave sustituta** | Identificador numérico generado para relacionar una fila de hechos con su dimensión correspondiente. |
+| **Grano** | Nivel de detalle que representa cada fila. En este proyecto se definió como un plantel por ciclo escolar. |
+| **ETL** | Proceso de extracción, transformación y carga de datos desde las fuentes hasta el DW. |
+| **Staging** | Área intermedia donde se integran los datos antes de aplicar las reglas finales de preparación. |
+| **OLAP** | Forma de analizar datos agregados desde diferentes dimensiones, por ejemplo, comparar municipios, niveles educativos y grados de marginación. |
+| **Chi-cuadrada** | Prueba estadística para revisar si existe asociación entre dos variables categóricas. |
+| **V de Cramér** | Medida que ayuda a interpretar la intensidad de la asociación entre variables categóricas. |
+| **Correlación de Spearman** | Medida de asociación basada en rangos; permite detectar relaciones monotónicas entre variables numéricas. |
+| **PCA** | Técnica que resume parte de la variación de varias variables numéricas en componentes principales. |
+| **Fuga de información** | Situación en la que el modelo utiliza información que no debería conocer durante el entrenamiento, lo que puede inflar su evaluación. |
+| **Muestreo** | Selección de una parte de los registros. En esta fase se decidió conservar todos los planteles disponibles. |
