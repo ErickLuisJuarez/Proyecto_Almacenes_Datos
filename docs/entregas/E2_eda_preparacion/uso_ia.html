@@ -219,7 +219,7 @@ ul.task-list li input[type="checkbox"] {
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -256,6 +256,88 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="column-page-left">
+<p>En cumplimiento con los lineamientos éticos de la asignatura, se documenta a continuación el uso de herramientas de inteligencia artificial durante el desarrollo de la Entrega E2 (EDA y preparación de datos).</p>
+<section id="herramientas-utilizadas-y-metodología-de-trabajo" class="level2">
+<h2 class="anchored" data-anchor-id="herramientas-utilizadas-y-metodología-de-trabajo">Herramientas utilizadas y metodología de trabajo</h2>
+<p>El equipo utilizó herramientas de asistencia con lenguaje natural y generación de código para apoyar el análisis exploratorio, el cálculo de métricas, la depuración del pipeline, las consultas SQL en BigQuery y la estructura de la documentación. Ninguna salida generada por estas herramientas se incorporó al entregable sin haber sido ejecutada y contrastada con los datos por los integrantes del equipo.</p>
+<hr>
+</section>
+<section id="bitácora-de-prompts-y-aportaciones-por-herramienta" class="level2">
+<h2 class="anchored" data-anchor-id="bitácora-de-prompts-y-aportaciones-por-herramienta">Bitácora de prompts y aportaciones por herramienta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Herramienta</th>
+<th style="text-align: left;">Tarea específica</th>
+<th style="text-align: left;">Prompt empleado (resumen)</th>
+<th style="text-align: left;">Resultado obtenido</th>
+<th style="text-align: left;">Validación del equipo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>ChatGPT</strong></td>
+<td style="text-align: left;">Apoyo en el análisis exploratorio (EDA) y cálculo de Gini y entropía</td>
+<td style="text-align: left;"><em>Se pidió ayuda para estructurar el EDA y para calcular el coeficiente de Gini, la curva de Lorenz y la entropía de Shannon normalizada sobre las variables de equipamiento escolar.</em></td>
+<td style="text-align: left;">Propuesta de código y de estructura para la estadística descriptiva, el Gini y la entropía normalizada.</td>
+<td style="text-align: left;">Se ejecutó el código sobre la vista ensamblada de BigQuery y se comprobó que el conjunto analizado tenía las 2,684 filas esperadas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ChatGPT</strong></td>
+<td style="text-align: left;">Depuración del pipeline</td>
+<td style="text-align: left;"><em>Se pidió ayuda para encontrar y corregir errores al ejecutar el pipeline.</em></td>
+<td style="text-align: left;">Correcciones al código del pipeline.</td>
+<td style="text-align: left;">Se ejecutó el pipeline con la opción <code>--sin-carga</code> y se verificó que terminara sin errores y con las 2,684 filas.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>ChatGPT</strong></td>
+<td style="text-align: left;">Consultas SQL en BigQuery</td>
+<td style="text-align: left;"><em>Se pidió apoyo para escribir y corregir consultas SQL en BigQuery (vistas y consultas del DW).</em></td>
+<td style="text-align: left;">Consultas SQL y definición de vistas.</td>
+<td style="text-align: left;">Se ejecutaron en BigQuery y se validaron las vistas creadas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ChatGPT</strong></td>
+<td style="text-align: left;">Actualización de <code>trazabilidad.qmd</code> y <code>pipeline.qmd</code></td>
+<td style="text-align: left;"><em>Se pidió ayuda para redactar y actualizar la matriz de trazabilidad extendida y la documentación del pipeline.</em></td>
+<td style="text-align: left;">Borradores de ambos documentos.</td>
+<td style="text-align: left;">Se revisó que las cifras y los estados de cobertura coincidieran con los resultados del EDA y de las vistas de BigQuery.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Claude (Anthropic)</strong></td>
+<td style="text-align: left;">Plantilla de la documentación de uso de IA</td>
+<td style="text-align: left;"><em>Se pidió una estructura para documentar el uso de herramientas de IA.</em></td>
+<td style="text-align: left;">Estructura de este documento: herramienta, tarea, prompt, resultado y validación.</td>
+<td style="text-align: left;">El equipo la llenó con su propio registro de uso.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Claude (Anthropic)</strong></td>
+<td style="text-align: left;">Estructura base de E2 y código auxiliar</td>
+<td style="text-align: left;"><em>Se pidió revisar el instructivo de E2 y el repositorio, repartir el trabajo y armar una base para que el equipo trabajara sin pisarse.</em></td>
+<td style="text-align: left;">Carpetas y páginas <code>.qmd</code> de E2, menú de Quarto, convenciones del equipo, funciones auxiliares en Python (métricas de Gini y entropía, tablas de EDA, figuras, chi-cuadrada, correlación y PCA), pruebas automáticas y un borrador de <code>ajustes.qmd</code>.</td>
+<td style="text-align: left;">Las funciones se probaron con datos sintéticos mediante pruebas automáticas (<code>pipeline/tests/</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<ul>
+<li><strong>Interpretaciones:</strong> las interpretaciones de los resultados del EDA se conservaron solo cuando están respaldadas por una tabla o figura del propio dataset.</li>
+</ul>
+<hr>
+</section>
+<section id="declaración-de-responsabilidad" class="level2">
+<h2 class="anchored" data-anchor-id="declaración-de-responsabilidad">Declaración de responsabilidad</h2>
+<p>El equipo verificó que ningún archivo de llaves <code>.json</code>, token de acceso o credencial de servicio de Google Cloud fuera subido al repositorio público de GitHub. Ninguna cifra ni afirmación sobre la cobertura de los datos se incorporó al entregable sin la confirmación directa de los integrantes del equipo.</p>
+</section>
+</div>
 
 
 
