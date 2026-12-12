@@ -79,35 +79,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -249,8 +220,10 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#matriz-de-trazabilidad-de-preguntas-de-investigación" id="toc-matriz-de-trazabilidad-de-preguntas-de-investigación" class="nav-link active" data-scroll-target="#matriz-de-trazabilidad-de-preguntas-de-investigación">1. Matriz de Trazabilidad de Preguntas de Investigación</a></li>
-  <li><a href="#brechas-de-información-identificadas" id="toc-brechas-de-información-identificadas" class="nav-link" data-scroll-target="#brechas-de-información-identificadas">2. Brechas de Información Identificadas</a></li>
+  <li><a href="#matriz-de-trazabilidad-de-preguntas-de-investigación" id="toc-matriz-de-trazabilidad-de-preguntas-de-investigación" class="nav-link active" data-scroll-target="#matriz-de-trazabilidad-de-preguntas-de-investigación">1. Matriz de trazabilidad de preguntas de investigación</a></li>
+  <li><a href="#brechas-de-información-identificadas" id="toc-brechas-de-información-identificadas" class="nav-link" data-scroll-target="#brechas-de-información-identificadas">2. Brechas de información identificadas</a></li>
+  <li><a href="#corrección-de-variables-recuperadas" id="toc-corrección-de-variables-recuperadas" class="nav-link" data-scroll-target="#corrección-de-variables-recuperadas">3. Corrección de variables recuperadas</a></li>
+  <li><a href="#implicaciones-para-las-siguientes-etapas" id="toc-implicaciones-para-las-siguientes-etapas" class="nav-link" data-scroll-target="#implicaciones-para-las-siguientes-etapas">4. Implicaciones para las siguientes etapas</a></li>
   </ul>
 </nav>
     </div>
@@ -293,70 +266,115 @@ window.Quarto = {
 
 
 <section id="matriz-de-trazabilidad-de-preguntas-de-investigación" class="level2">
-<h2 class="anchored" data-anchor-id="matriz-de-trazabilidad-de-preguntas-de-investigación">1. Matriz de Trazabilidad de Preguntas de Investigación</h2>
-<p>La siguiente tabla vincula cada pregunta de negocio priorizada en la <strong>Entrega E0</strong> con las variables disponibles en la vista ensamblada <code>proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo</code> (<span class="math inline">\(n = 2,684\)</span> planteles), su estado de cobertura empírica y las implicaciones para la limpieza (Parte B) y el modelado.</p>
+<h2 class="anchored" data-anchor-id="matriz-de-trazabilidad-de-preguntas-de-investigación">1. Matriz de trazabilidad de preguntas de investigación</h2>
+<p>La siguiente tabla vincula cada pregunta de negocio priorizada en la Entrega E0 con las variables disponibles en la vista corregida <code>proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo_v2</code> (\(n = 2,684\) planteles), su estado de cobertura empírica y las implicaciones para la limpieza y las siguientes etapas del proyecto.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 16%">
 <col style="width: 16%">
 <col style="width: 16%">
-<col style="width: 20%">
+<col style="width: 16%">
 <col style="width: 16%">
 <col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">ID</th>
-<th style="text-align: left;">Pregunta de Negocio (E0) y Tarea</th>
-<th style="text-align: left;">Variables Requeridas vs.&nbsp;Disponibles en Ensamble</th>
-<th style="text-align: center;">Estado de Cobertura</th>
+<th style="text-align: left;">Pregunta de negocio (E0) y tarea</th>
+<th style="text-align: left;">Variables requeridas vs.&nbsp;disponibles</th>
+<th style="text-align: left;">Estado de cobertura</th>
 <th style="text-align: left;">Evidencia / Hallazgo EDA (E2)</th>
-<th style="text-align: left;">Acción para Limpieza y Modelado</th>
+<th style="text-align: left;">Acción para limpieza y etapas posteriores</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P_1\)</span></strong></td>
-<td style="text-align: left;"><strong>Aptitud técnica para Linux Mint sin hardware nuevo</strong><br><em>(Clasificación Binaria)</em></td>
-<td style="text-align: left;"><strong>Disponibles:</strong> <code>computadora</code>, <code>laptop</code>, <code>con_luz</code>, <code>ambito</code>, <code>nivel</code>.<br><strong>Faltantes:</strong> Estado funcional individual, RAM <span class="math inline">\(\ge 2\text{ GB}\)</span> y CPU (previstos vía muestra piloto en campo).</td>
-<td style="text-align: center;"><strong>Parcial</strong><br><em>(Con filtro estructural)</em></td>
-<td style="text-align: left;"><strong>Hallazgo 2 y 3:</strong> <code>con_luz</code> tiene varianza cero (<code>100% CON LUZ</code>). El <strong>36.62%</strong> de los CCT tiene <code>computadora = 0</code> (42.05% en rural) y el <strong>75.37%</strong> tiene <code>laptop = 0</code>.</td>
-<td style="text-align: left;">Descartar <code>con_luz</code> por varianza nula. Aplicar filtro determinístico previo (<code>computadora + laptop &gt; 0</code>) antes de entrenar el clasificador con la muestra piloto.</td>
+<td style="text-align: left;"><strong>P₁</strong></td>
+<td style="text-align: left;"><strong>Aptitud técnica para Linux Mint sin hardware nuevo</strong> (Clasificación binaria)</td>
+<td style="text-align: left;"><strong>Disponibles:</strong> <code>computadora</code>, <code>laptop</code>, <code>con_luz</code>, <code>ambito</code>, <code>nivel</code>. <strong>Faltantes:</strong> estado funcional individual, RAM ≥ 2 GB y CPU.</td>
+<td style="text-align: left;"><strong>Parcial</strong> (requiere validación física)</td>
+<td style="text-align: left;"><code>con_luz</code> tiene varianza cero (100% con luz). El <strong>36.62%</strong> de los CCT tiene <code>computadora = 0</code> y el <strong>75.37%</strong> tiene <code>laptop = 0</code>.</td>
+<td style="text-align: left;">Descartar <code>con_luz</code> por varianza nula. Aplicar un filtro determinístico (<code>computadora + laptop &gt; 0</code>) antes de una futura evaluación de aptitud con datos piloto.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P_2\)</span></strong></td>
-<td style="text-align: left;"><strong>Ranking de planteles aptos por impacto social y operativo</strong><br><em>(Scoring / Priorización)</em></td>
-<td style="text-align: left;"><strong>Disponibles:</strong> <code>nivel</code>, <code>internet</code>, <code>ambito</code>, <code>im_2020_entidad</code>, <code>gm_2020_entidad</code>.<br><strong>Faltantes:</strong> <code>matricula_total</code> directa; marginación a nivel localidad/municipio.</td>
-<td style="text-align: center;"><strong>Parcial</strong><br><em>(Requiere proxy de tamaño)</em></td>
-<td style="text-align: left;"><strong>Hallazgo 1 y 3:</strong> <code>silla</code> (mediana 47.5, IQR 95.0) opera como proxy de aforo estudiantil. El <strong>74.79%</strong> de escuelas rurales carece de internet; en marginación <em>Muy alta</em> cae al <strong>15.34%</strong> con internet.</td>
-<td style="text-align: left;">Rescatar <code>num_aulas</code> en Parte B (actualmente 100% <code>NULL</code> tras <code>SAFE_CAST</code>) o usar <code>silla</code> + <code>nivel</code> como proxy de matrícula. Usar <code>im_2020_entidad</code> como contexto estatal.</td>
+<td style="text-align: left;"><strong>P₂</strong></td>
+<td style="text-align: left;"><strong>Ranking de planteles aptos por impacto social y operativo</strong> (Scoring / Priorización)</td>
+<td style="text-align: left;"><strong>Disponibles:</strong> <code>nivel</code>, <code>internet</code>, <code>ambito</code>, <code>im_2020_entidad</code>, <code>gm_2020_entidad</code>, <code>num_aulas</code>. <strong>Faltantes:</strong> matrícula directa y marginación a nivel localidad/municipio.</td>
+<td style="text-align: left;"><strong>Parcial</strong> (requiere proxy de tamaño)</td>
+<td style="text-align: left;"><code>silla</code> puede utilizarse como proxy de capacidad instalada. El <strong>74.79%</strong> de las escuelas rurales carece de internet; en marginación muy alta la conectividad alcanza el <strong>15.34%</strong>.</td>
+<td style="text-align: left;">Se recuperó <code>num_aulas</code> como categoría de texto mediante el cruce con Infraestructura en <code>eda_ensamble_crudo_v2</code>. Se conserva <code>silla</code> y <code>nivel</code> como variables complementarias porque no existe matrícula directa.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(P_3\)</span></strong></td>
-<td style="text-align: left;"><strong>Perfiles homogéneos de infraestructura para ISOs educativas</strong><br><em>(Clustering / <span class="math inline">\(k\)</span>-Means)</em></td>
-<td style="text-align: left;"><strong>Disponibles:</strong> <code>computadora</code>, <code>laptop</code>, <code>internet</code>, <code>telefonia_fija</code>, <code>pizarron</code>, <code>ambito</code>, <code>nivel</code>.<br><strong>Faltantes:</strong> Topología de red LAN interna y conteo de aulas (<code>num_aulas</code> en <code>NULL</code>).</td>
-<td style="text-align: center;"><strong>Cubierta</strong><br><em>(Con proxy de conectividad)</em></td>
-<td style="text-align: left;"><strong>Hallazgo 3:</strong> Alta concentración de equipo (<code>Gini computadora = 0.7738</code>, CV = 226.56%) y polarización binaria en <code>internet</code> (<span class="math inline">\(H_{norm} = 0.9627\)</span> global, pero 74.8% sin red en rural vs.&nbsp;71.3% con red en urbano).</td>
-<td style="text-align: left;">Conservar los ceros en <code>computadora</code> y <code>laptop</code> como ceros estructurales (no imputar ni recortar como <em>outliers</em>). Estandarizar variables numéricas antes de <span class="math inline">\(k\)</span>-Means.</td>
+<td style="text-align: left;"><strong>P₃</strong></td>
+<td style="text-align: left;"><strong>Perfiles homogéneos de infraestructura para ISOs educativas</strong> (Clustering / k-Means)</td>
+<td style="text-align: left;"><strong>Disponibles:</strong> <code>computadora</code>, <code>laptop</code>, <code>internet</code>, <code>telefonia_fija</code>, <code>pizarron</code>, <code>ambito</code>, <code>nivel</code>, <code>num_aulas</code>, <code>estructuras_atipicas</code>. <strong>Faltantes:</strong> topología de red LAN interna.</td>
+<td style="text-align: left;"><strong>Cubierta con proxies</strong></td>
+<td style="text-align: left;">Alta concentración de equipo: Gini de computadoras = <strong>0.7738</strong>. La entropía normalizada de internet es <strong>0.9627</strong> global.</td>
+<td style="text-align: left;">Conservar los ceros en <code>computadora</code> y <code>laptop</code> como ceros estructurales. Estandarizar variables numéricas antes de una futura aplicación de k-Means. Las variables categóricas deben codificarse apropiadamente.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(P_4\)</span></strong></td>
-<td style="text-align: left;"><strong>Ahorro económico estimado en licenciamiento por municipio</strong><br><em>(Regresión / Estimación Financiera)</em></td>
-<td style="text-align: left;"><strong>Disponibles:</strong> <code>computadora</code>, <code>laptop</code>, <code>municipio</code>, <code>entidad_federativa_etq</code>, <code>monto_pef_sep_2026</code>.<br><strong>Faltantes:</strong> Precios de referencia de licencias (catálogo externo) y presupuesto PEF desglosado a nivel municipal.</td>
-<td style="text-align: center;"><strong>Parcial</strong><br><em>(Desajuste de granularidad)</em></td>
-<td style="text-align: left;"><strong>Hallazgo 4:</strong> El ensamble cubre <strong>392 municipios</strong> en <strong>19 entidades</strong> (corte transversal 2020–2022) y el <code>PEF 2026</code> solo reporta agregados estatales (<code>monto_pef_sep_2026</code>).</td>
-<td style="text-align: left;">Calcular el parque reacondicionable (<code>computadora + laptop</code>) agregado por municipio en los 392 municipios cubiertos y acotar el alcance financiero a nivel estatal/muestral.</td>
+<td style="text-align: left;"><strong>P₄</strong></td>
+<td style="text-align: left;"><strong>Ahorro económico estimado en licenciamiento por municipio</strong> (Estimación financiera)</td>
+<td style="text-align: left;"><strong>Disponibles:</strong> <code>computadora</code>, <code>laptop</code>, <code>municipio</code>, <code>entidad_federativa_etq</code>, <code>monto_pef_sep_2026</code>. <strong>Faltantes:</strong> precios externos de referencia de licencias y presupuesto PEF desglosado a nivel municipal.</td>
+<td style="text-align: left;"><strong>Parcial</strong> (desajuste de granularidad)</td>
+<td style="text-align: left;">El ensamble cubre <strong>392 municipios</strong> en <strong>19 entidades</strong>. El PEF 2026 reporta agregados estatales.</td>
+<td style="text-align: left;">Calcular el parque reacondicionable (<code>computadora + laptop</code>) por municipio y acotar el alcance financiero a la información estatal disponible. El ahorro de licenciamiento debe presentarse como estimación basada en el supuesto del proyecto.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="brechas-de-información-identificadas" class="level2">
-<h2 class="anchored" data-anchor-id="brechas-de-información-identificadas">2. Brechas de Información Identificadas</h2>
+<h2 class="anchored" data-anchor-id="brechas-de-información-identificadas">2. Brechas de información identificadas</h2>
 <ol type="1">
-<li><strong>Ausencia de matrícula directa en la fuente SEP:</strong> El archivo de infraestructura reporta mobiliario (<code>silla</code>, <code>mesa_banco</code>) y sanitarios (<code>wc_alumnos</code>, <code>wc_alumnas</code>), pero no incluye el conteo de alumnos inscritos. Para <span class="math inline">\(P_2\)</span>, la capacidad instalada de asientos (<code>silla + mesa_banco + silla_paleta</code>) constituye el sustituto empírico más directo del tamaño de la comunidad estudiantil.</li>
-<li><strong>Granularidad estatal del contexto socioeconómico y presupuestal:</strong> Tanto el Índice de Marginación como PEF 2026 operan a nivel entidad federativa, mientras que la unidad de intervención operativa de las brigadas (<span class="math inline">\(P_1\)</span>–<span class="math inline">\(P_3\)</span>) es el plantel (<code>cct</code>) y la agregación financiera (<span class="math inline">\(P_4\)</span>) es municipal (<code>municipio</code>).</li>
-<li><strong>Dependencia del levantamiento piloto en campo (<span class="math inline">\(P_1\)</span>):</strong> Los datos abiertos no registran arquitectura de procesador, memoria RAM ni estado operativo de cada computadora; por ello, el dataset ensamblado permite identificar el <strong>universo elegible</strong> (<span class="math inline">\(1,701\)</span> CCT con al menos una computadora de escritorio y <span class="math inline">\(661\)</span> CCT con al menos una laptop), sobre el cual se aplicará el modelo entrenado con la muestra piloto.</li>
+<li><p><strong>Ausencia de matrícula directa en la fuente SEP:</strong> El archivo de infraestructura reporta mobiliario (<code>silla</code>, <code>mesa_banco</code>) y sanitarios (<code>wc_alumnos</code>, <code>wc_alumnas</code>), pero no incluye el conteo de alumnos inscritos. Para P₂, la capacidad instalada de asientos constituye un sustituto empírico del tamaño de la comunidad estudiantil, pero no equivale a la matrícula real.</p></li>
+<li><p><strong>Granularidad estatal del contexto socioeconómico y presupuestal:</strong> Tanto el Índice de Marginación como PEF 2026 operan a nivel entidad federativa, mientras que la unidad de intervención operativa es el plantel y la agregación financiera es municipal. Esta diferencia limita la precisión de las estimaciones locales.</p></li>
+<li><p><strong>Dependencia del levantamiento piloto en campo (P₁):</strong> Los datos abiertos no registran arquitectura del procesador, memoria RAM ni estado operativo de cada computadora. Por ello, el dataset permite identificar planteles con equipo reportado, pero no certificar por sí solo la compatibilidad técnica con Linux Mint.</p></li>
 </ol>
+</section>
+<section id="corrección-de-variables-recuperadas" class="level2">
+<h2 class="anchored" data-anchor-id="corrección-de-variables-recuperadas">3. Corrección de variables recuperadas</h2>
+<p>En la vista original eda_ensamble_crudo, las variables num_aulas y estructuras_atipicas se convertían mediante SAFE_CAST a enteros. Como sus valores originales eran categorías textuales, la conversión producía valores nulos.</p>
+<p>Para corregirlo se creó la vista eq_staging.eda_ensamble_crudo_v2, que recupera ambas columnas desde eq_staging.Infraestructura, utilizando CCT y año como claves de correspondencia.</p>
+<p>La validación de la vista corregida obtuvo los siguientes resultados:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Indicador</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Registros</td>
+<td style="text-align: right;">2,684</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CCT distintos</td>
+<td style="text-align: right;">2,684</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>num_aulas</code> nulos</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>estructuras_atipicas</code> nulos</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Posteriormente, para integrar estas variables con los hechos existentes, se creó la vista eq_dw.vw_fact_infraestructura_escolar_e2. Esta vista relaciona la tabla de hechos con la dimensión de CCT y la fuente corregida.</p>
+<p>La validación de la vista integrada obtuvo 2,684 registros, cero valores nulos en num_aulas y cero valores nulos en estructuras_atipicas.</p>
+<p>La solución conserva la tabla de hechos original y evita ejecutar operaciones DML que fueron restringidas por la configuración de facturación del proyecto de Google Cloud.</p>
+</section>
+<section id="implicaciones-para-las-siguientes-etapas" class="level2">
+<h2 class="anchored" data-anchor-id="implicaciones-para-las-siguientes-etapas">4. Implicaciones para las siguientes etapas</h2>
+<ul>
+<li>La aptitud técnica definitiva requiere una revisión física del hardware.</li>
+<li>La priorización debe distinguir entre matrícula real y proxies de capacidad instalada.</li>
+<li>Los perfiles de infraestructura deben considerar tanto el equipamiento como la conectividad.</li>
+<li>Las estimaciones financieras deben respetar la granularidad de los datos presupuestales disponibles.</li>
+<li>Las variables categóricas recuperadas pueden incorporarse a consultas analíticas posteriores mediante la vista integrada.</li>
+</ul>
 
 
 </section>

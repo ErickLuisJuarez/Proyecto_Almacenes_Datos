@@ -367,7 +367,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="ejecución-reproducible" class="level2">
 <h2 class="anchored" data-anchor-id="ejecución-reproducible">4. Ejecución reproducible</h2>
 <p>El siguiente bloque utiliza el CSV limpio generado por una corrida real. Si todavía no existe, construye datos sintéticos únicamente para comprobar que el código funciona. En ese caso, las tablas y cifras resultantes son una demostración y <strong>no deben reportarse como hallazgos del proyecto</strong>.</p>
-<div id="bfb50271" class="cell" data-execution_count="1">
+<div id="61dc2ac7" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -413,8 +413,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>ctx_reduccion <span class="op">=</span> reduccion.ejecutar(ctx_reduccion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>AVISO: no se encontró analitico_limpio.csv. Se usan datos sintéticos de prueba.
-    reducción: 7 variables evaluadas; objetivo=apto_proxy</code></pre>
+<pre><code>Datos reales locales: 2,684 filas y 54 variables.
+    reducción: 54 variables evaluadas; objetivo=apto_proxy</code></pre>
 </div>
 </div>
 </section>
@@ -423,7 +423,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="tabla-de-decisión-por-variable" class="level3">
 <h3 class="anchored" data-anchor-id="tabla-de-decisión-por-variable">5.1 Tabla de decisión por variable</h3>
 <p>La tabla contiene una fila por cada variable disponible. La decisión no se toma de forma automática por una sola prueba: se combina el resultado estadístico con la utilidad que tiene cada campo para responder las preguntas del proyecto.</p>
-<div id="edcc73b1" class="cell" data-execution_count="2">
+<div id="d82f3446" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>display(ctx_reduccion[<span class="st">"tabla_decision"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -443,55 +443,431 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
+<td>cct</td>
+<td>Categórica</td>
+<td>Perfilamiento y criterio del negocio</td>
+<td>Conservar</td>
+<td>Se conserva porque aporta información descript...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>anio</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>entidad_federativa</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>entidad_federativa_etq</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>municipio</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>localidad</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>nombre</td>
+<td>Categórica</td>
+<td>Perfilamiento y criterio del negocio</td>
+<td>Conservar</td>
+<td>Se conserva porque aporta información descript...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>ambito</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>nivel</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>anio_creacion</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>antiguedad</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>alimentacion_agua</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>bebederos</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>descarga_agua_residual</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>telefonia_fija</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>internet</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>nivel_accesibilidad</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>wc_alumnos</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>wc_alumnas</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>wc_discapacitados</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>wc_docentes</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>condicion_fis_wc</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>num_edificios</td>
+<td>Numérica</td>
+<td>Varianza nula</td>
+<td>Descartar</td>
+<td>No presenta variación en esta muestra; se desc...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>plan_proteccion_civil</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>mesa_binaria</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>mesa</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>silla</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>silla_paleta</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>mesa_banco</td>
+<td>Numérica</td>
+<td>PCA exploratorio sobre numéricas estandarizadas</td>
+<td>Conservar</td>
+<td>Participa en el análisis PCA; se requieren 10 ...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>mesa_banco_binario</td>
+<td>Numérica</td>
+<td>PCA exploratorio sobre numéricas estandarizadas</td>
+<td>Conservar</td>
+<td>Participa en el análisis PCA; se requieren 10 ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>pizarron</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">31</th>
 <td>computadora</td>
 <td>Numérica</td>
 <td>Regla de negocio; revisión de circularidad</td>
 <td>Conservar</td>
 <td>No usar como predictor de apto_proxy: forma pa...</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">32</th>
 <td>laptop</td>
 <td>Numérica</td>
 <td>Regla de negocio; revisión de circularidad</td>
 <td>Conservar</td>
 <td>No usar como predictor de apto_proxy: forma pa...</td>
 </tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>silla</td>
-<td>Numérica</td>
-<td>Chi-cuadrada; V de Cramér</td>
-<td>Conservar</td>
-<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
-</tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>pizarron</td>
-<td>Numérica</td>
-<td>Chi-cuadrada; V de Cramér</td>
-<td>Conservar</td>
-<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>internet</td>
+<th data-quarto-table-cell-role="th">33</th>
+<td>cancha_deportiva</td>
 <td>Categórica</td>
 <td>Chi-cuadrada; V de Cramér</td>
 <td>Conservar</td>
-<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
-<td>ambito</td>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>cubierta_techumbre_ext</td>
 <td>Categórica</td>
 <td>Chi-cuadrada; V de Cramér</td>
 <td>Conservar</td>
-<td>No supera simultáneamente p ajustado &lt; 0.05 y ...</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>cve_ent_conapo</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
-<td>nivel</td>
+<th data-quarto-table-cell-role="th">36</th>
+<td>pob_tot_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con monto_pef_sep_202...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">37</th>
+<td>analf_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con sbasc_entidad (rh...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">38</th>
+<td>sbasc_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con analf_entidad (rh...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>ovsde_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con analf_entidad (rh...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>ovsee_entidad</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>ovsae_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con ovpt_entidad (rho...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">42</th>
+<td>ovpt_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con ovsae_entidad (rh...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">43</th>
+<td>vhac_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con analf_entidad (rh...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">44</th>
+<td>pl_5000_entidad</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">45</th>
+<td>po2sm_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con sbasc_entidad (rh...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">46</th>
+<td>im_2020_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con analf_entidad (rh...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">47</th>
+<td>gm_2020_entidad</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">48</th>
+<td>imn_2020_entidad</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con analf_entidad (rh...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">49</th>
+<td>total_partidas_pef_2026</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50</th>
+<td>monto_pef_total_2026</td>
+<td>Numérica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">51</th>
+<td>monto_pef_sep_2026</td>
+<td>Numérica</td>
+<td>Correlación de Spearman (|rho| &gt;= 0.90)</td>
+<td>Conservar</td>
+<td>Presenta asociación alta con pob_tot_entidad (...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">52</th>
+<td>num_aulas</td>
+<td>Categórica</td>
+<td>Chi-cuadrada; V de Cramér</td>
+<td>Conservar</td>
+<td>Asociación con apto_proxy después de Bonferron...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">53</th>
+<td>estructuras_atipicas</td>
 <td>Categórica</td>
 <td>Chi-cuadrada; V de Cramér</td>
 <td>Conservar</td>
@@ -507,7 +883,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="asociaciones-con-la-variable-de-referencia" class="level3">
 <h3 class="anchored" data-anchor-id="asociaciones-con-la-variable-de-referencia">5.2 Asociaciones con la variable de referencia</h3>
 <p>Las variables numéricas se agrupan por cuartiles antes de aplicar chi-cuadrada. Se reporta V de Cramér para no depender solamente del valor p.&nbsp;El ajuste de Bonferroni ayuda a controlar el riesgo de encontrar asociaciones por hacer varias pruebas al mismo tiempo.</p>
-<div id="1f0ab673" class="cell" data-execution_count="3">
+<div id="ea20abf9" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>chi2_tabla <span class="op">=</span> ctx_reduccion.get(<span class="st">"chi2_resultados"</span>, pd.DataFrame())</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(chi2_tabla):</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    display(chi2_tabla[[<span class="st">"variable"</span>, <span class="st">"n"</span>, <span class="st">"p_valor"</span>, <span class="st">"p_ajustado_bonferroni"</span>,</span>
@@ -533,49 +909,427 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>silla</td>
-<td>300</td>
-<td>0.390081</td>
-<td>1.0</td>
-<td>0.100167</td>
-<td>0.5</td>
+<th data-quarto-table-cell-role="th">4</th>
+<td>localidad</td>
+<td>2684</td>
+<td>1.273945e-06</td>
+<td>5.987541e-05</td>
+<td>0.867034</td>
+<td>0.993634</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>pizarron</td>
-<td>300</td>
-<td>0.483210</td>
-<td>1.0</td>
-<td>0.090489</td>
-<td>0.5</td>
+<th data-quarto-table-cell-role="th">3</th>
+<td>municipio</td>
+<td>2684</td>
+<td>1.405502e-29</td>
+<td>6.605862e-28</td>
+<td>0.543666</td>
+<td>0.820153</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>nivel</td>
-<td>300</td>
-<td>0.420410</td>
-<td>1.0</td>
-<td>0.076005</td>
-<td>0.5</td>
+<th data-quarto-table-cell-role="th">1</th>
+<td>entidad_federativa</td>
+<td>2684</td>
+<td>1.776816e-77</td>
+<td>8.351035e-76</td>
+<td>0.394535</td>
+<td>0.289474</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">2</th>
-<td>internet</td>
-<td>300</td>
-<td>0.261682</td>
-<td>1.0</td>
-<td>0.064803</td>
-<td>0.5</td>
+<td>entidad_federativa_etq</td>
+<td>2684</td>
+<td>1.776816e-77</td>
+<td>8.351035e-76</td>
+<td>0.394535</td>
+<td>0.289474</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">45</th>
+<td>num_aulas</td>
+<td>2684</td>
+<td>3.384515e-76</td>
+<td>1.590722e-74</td>
+<td>0.365186</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>internet</td>
+<td>2684</td>
+<td>2.186535e-79</td>
+<td>1.027671e-77</td>
+<td>0.364150</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25</th>
+<td>pizarron</td>
+<td>2684</td>
+<td>1.664976e-75</td>
+<td>7.825389e-74</td>
+<td>0.360999</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>wc_alumnos</td>
+<td>2684</td>
+<td>3.854118e-70</td>
+<td>1.811436e-68</td>
+<td>0.347978</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>wc_alumnas</td>
+<td>2684</td>
+<td>4.486281e-70</td>
+<td>2.108552e-68</td>
+<td>0.347815</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">38</th>
+<td>po2sm_entidad</td>
+<td>2684</td>
+<td>1.811650e-61</td>
+<td>8.514755e-60</td>
+<td>0.325823</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">37</th>
+<td>pl_5000_entidad</td>
+<td>2684</td>
+<td>5.763604e-58</td>
+<td>2.708894e-56</td>
+<td>0.316432</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">30</th>
+<td>analf_entidad</td>
+<td>2684</td>
+<td>6.420362e-55</td>
+<td>3.017570e-53</td>
+<td>0.308028</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>ovsae_entidad</td>
+<td>2684</td>
+<td>1.205481e-52</td>
+<td>5.665762e-51</td>
+<td>0.298465</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">40</th>
+<td>gm_2020_entidad</td>
+<td>2684</td>
+<td>1.393447e-47</td>
+<td>6.549200e-46</td>
+<td>0.289692</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>cancha_deportiva</td>
+<td>2684</td>
+<td>3.844218e-49</td>
+<td>1.806782e-47</td>
+<td>0.284418</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">31</th>
+<td>sbasc_entidad</td>
+<td>2684</td>
+<td>1.367115e-45</td>
+<td>6.425440e-44</td>
+<td>0.280727</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">39</th>
+<td>im_2020_entidad</td>
+<td>2684</td>
+<td>3.311447e-45</td>
+<td>1.556380e-43</td>
+<td>0.276257</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>imn_2020_entidad</td>
+<td>2684</td>
+<td>3.311447e-45</td>
+<td>1.556380e-43</td>
+<td>0.276257</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">32</th>
+<td>ovsde_entidad</td>
+<td>2684</td>
+<td>5.052474e-44</td>
+<td>2.374663e-42</td>
+<td>0.272557</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">12</th>
+<td>telefonia_fija</td>
+<td>2684</td>
+<td>6.178865e-44</td>
+<td>2.904067e-42</td>
+<td>0.268336</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">11</th>
+<td>descarga_agua_residual</td>
+<td>2684</td>
+<td>6.043404e-35</td>
+<td>2.840400e-33</td>
+<td>0.254694</td>
+<td>0.428571</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">10</th>
+<td>bebederos</td>
+<td>2684</td>
+<td>7.101180e-39</td>
+<td>3.337554e-37</td>
+<td>0.251731</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>nivel</td>
+<td>2684</td>
+<td>3.277927e-36</td>
+<td>1.540626e-34</td>
+<td>0.250258</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">28</th>
+<td>cve_ent_conapo</td>
+<td>2684</td>
+<td>1.066917e-35</td>
+<td>5.014509e-34</td>
+<td>0.248484</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
 <td>ambito</td>
-<td>300</td>
-<td>0.290696</td>
-<td>1.0</td>
-<td>0.061003</td>
-<td>0.5</td>
+<td>2684</td>
+<td>4.875333e-37</td>
+<td>2.291407e-35</td>
+<td>0.245430</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">44</th>
+<td>monto_pef_sep_2026</td>
+<td>2684</td>
+<td>3.840869e-34</td>
+<td>1.805208e-32</td>
+<td>0.239445</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">29</th>
+<td>pob_tot_entidad</td>
+<td>2684</td>
+<td>3.938042e-32</td>
+<td>1.850880e-30</td>
+<td>0.232129</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>ovsee_entidad</td>
+<td>2684</td>
+<td>1.488490e-30</td>
+<td>6.995902e-29</td>
+<td>0.229914</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">23</th>
+<td>silla</td>
+<td>2684</td>
+<td>8.174899e-29</td>
+<td>3.842202e-27</td>
+<td>0.223279</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">36</th>
+<td>vhac_entidad</td>
+<td>2684</td>
+<td>3.681664e-27</td>
+<td>1.730382e-25</td>
+<td>0.216783</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">9</th>
+<td>alimentacion_agua</td>
+<td>2684</td>
+<td>3.616022e-24</td>
+<td>1.699530e-22</td>
+<td>0.214170</td>
+<td>0.357143</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">22</th>
+<td>mesa</td>
+<td>2684</td>
+<td>7.785190e-25</td>
+<td>3.659040e-23</td>
+<td>0.203385</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">43</th>
+<td>monto_pef_total_2026</td>
+<td>2684</td>
+<td>1.700634e-22</td>
+<td>7.992981e-21</td>
+<td>0.197288</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">42</th>
+<td>total_partidas_pef_2026</td>
+<td>2684</td>
+<td>5.754334e-22</td>
+<td>2.704537e-20</td>
+<td>0.194950</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">27</th>
+<td>cubierta_techumbre_ext</td>
+<td>2684</td>
+<td>1.850636e-22</td>
+<td>8.697990e-21</td>
+<td>0.188191</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>ovpt_entidad</td>
+<td>2684</td>
+<td>3.551485e-21</td>
+<td>1.669198e-19</td>
+<td>0.187316</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>silla_paleta</td>
+<td>2684</td>
+<td>5.845507e-20</td>
+<td>2.747388e-18</td>
+<td>0.176561</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>anio_creacion</td>
+<td>2684</td>
+<td>9.736840e-16</td>
+<td>4.576315e-14</td>
+<td>0.164915</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>wc_docentes</td>
+<td>2684</td>
+<td>2.297964e-15</td>
+<td>1.080043e-13</td>
+<td>0.152953</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">8</th>
+<td>antiguedad</td>
+<td>2684</td>
+<td>4.800335e-12</td>
+<td>2.256157e-10</td>
+<td>0.151926</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>plan_proteccion_civil</td>
+<td>2684</td>
+<td>5.619926e-14</td>
+<td>2.641365e-12</td>
+<td>0.145088</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">14</th>
+<td>nivel_accesibilidad</td>
+<td>2684</td>
+<td>1.911591e-06</td>
+<td>8.984478e-05</td>
+<td>0.099055</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">19</th>
+<td>condicion_fis_wc</td>
+<td>2684</td>
+<td>7.116910e-06</td>
+<td>3.344948e-04</td>
+<td>0.093981</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">0</th>
+<td>anio</td>
+<td>2684</td>
+<td>1.537589e-06</td>
+<td>7.226668e-05</td>
+<td>0.092772</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">46</th>
+<td>estructuras_atipicas</td>
+<td>2684</td>
+<td>9.466958e-04</td>
+<td>4.449470e-02</td>
+<td>0.063812</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>wc_discapacitados</td>
+<td>2684</td>
+<td>2.531441e-01</td>
+<td>1.000000e+00</td>
+<td>0.022058</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">21</th>
+<td>mesa_binaria</td>
+<td>2684</td>
+<td>4.722291e-01</td>
+<td>1.000000e+00</td>
+<td>0.013876</td>
+<td>0.000000</td>
 </tr>
 </tbody>
 </table>
@@ -588,28 +1342,158 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="correlaciones-de-spearman" class="level3">
 <h3 class="anchored" data-anchor-id="correlaciones-de-spearman">5.3 Correlaciones de Spearman</h3>
 <p>Se revisan pares numéricos con correlación absoluta igual o superior al umbral configurado. Un par con correlación alta se considera candidato a redundancia, pero no se elimina automáticamente: primero se revisa cuál variable es más clara y más útil para la pregunta de negocio.</p>
-<div id="37a52c44" class="cell" data-execution_count="4">
+<div id="9ab50903" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pares <span class="op">=</span> ctx_reduccion.get(<span class="st">"pares_correlacion"</span>, pd.DataFrame())</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(pares):</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    display(pares)</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No se encontraron pares por encima del umbral de correlación configurado."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>No se encontraron pares por encima del umbral de correlación configurado.</code></pre>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">variable_a</th>
+<th data-quarto-table-cell-role="th">variable_b</th>
+<th data-quarto-table-cell-role="th">rho</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>pob_tot_entidad</td>
+<td>monto_pef_sep_2026</td>
+<td>0.962083</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>analf_entidad</td>
+<td>sbasc_entidad</td>
+<td>0.950482</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>analf_entidad</td>
+<td>ovsde_entidad</td>
+<td>0.906758</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>analf_entidad</td>
+<td>vhac_entidad</td>
+<td>0.955694</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>analf_entidad</td>
+<td>im_2020_entidad</td>
+<td>-0.970456</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>analf_entidad</td>
+<td>imn_2020_entidad</td>
+<td>-0.970456</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>sbasc_entidad</td>
+<td>ovsde_entidad</td>
+<td>0.926755</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>sbasc_entidad</td>
+<td>po2sm_entidad</td>
+<td>0.916475</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>ovsde_entidad</td>
+<td>po2sm_entidad</td>
+<td>0.922013</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>ovsde_entidad</td>
+<td>im_2020_entidad</td>
+<td>-0.912395</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>ovsde_entidad</td>
+<td>imn_2020_entidad</td>
+<td>-0.912395</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>ovsae_entidad</td>
+<td>ovpt_entidad</td>
+<td>0.957401</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>ovsae_entidad</td>
+<td>vhac_entidad</td>
+<td>0.917930</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>ovsae_entidad</td>
+<td>im_2020_entidad</td>
+<td>-0.909362</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>ovsae_entidad</td>
+<td>imn_2020_entidad</td>
+<td>-0.909362</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>ovpt_entidad</td>
+<td>vhac_entidad</td>
+<td>0.910215</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>vhac_entidad</td>
+<td>im_2020_entidad</td>
+<td>-0.956793</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>vhac_entidad</td>
+<td>imn_2020_entidad</td>
+<td>-0.956793</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>im_2020_entidad</td>
+<td>imn_2020_entidad</td>
+<td>1.000000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
 </div>
 </div>
 </section>
 <section id="componentes-principales-pca" class="level3">
 <h3 class="anchored" data-anchor-id="componentes-principales-pca">5.4 Componentes principales (PCA)</h3>
 <p>PCA se aplica a variables numéricas con variación, después de estandarizarlas. Los valores faltantes numéricos se sustituyen por la mediana únicamente para este análisis exploratorio. Las variables binarias o categóricas no se meten directamente al PCA.</p>
-<div id="3d7e35ec" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> ctx_reduccion.get(<span class="st">"pca_resultados"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> pca <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    display(pca[<span class="st">"varianza"</span>])</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Componentes necesarios para alcanzar el umbral: </span><span class="sc">{</span>pca[<span class="st">'componentes'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    display(pca[<span class="st">"cargas"</span>])</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(ctx_reduccion.get(<span class="st">"pca_aviso"</span>, <span class="st">"No hay suficientes variables numéricas para PCA."</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="3c9e8be0" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> ctx_reduccion.get(<span class="st">"pca_resultados"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> pca <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    display(pca[<span class="st">"varianza"</span>])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Componentes necesarios para alcanzar el umbral: </span><span class="sc">{</span>pca[<span class="st">'componentes'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    display(pca[<span class="st">"cargas"</span>])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(ctx_reduccion.get(<span class="st">"pca_aviso"</span>, <span class="st">"No hay suficientes variables numéricas para PCA."</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -627,14 +1511,176 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>PC1</td>
-<td>0.51316</td>
-<td>0.51316</td>
+<td>3.701604e-01</td>
+<td>0.370160</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>PC2</td>
-<td>0.48684</td>
-<td>1.00000</td>
+<td>1.360210e-01</td>
+<td>0.506181</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>PC3</td>
+<td>8.432406e-02</td>
+<td>0.590505</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>PC4</td>
+<td>6.287379e-02</td>
+<td>0.653379</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>PC5</td>
+<td>5.365901e-02</td>
+<td>0.707038</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>PC6</td>
+<td>3.980734e-02</td>
+<td>0.746846</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>PC7</td>
+<td>3.546700e-02</td>
+<td>0.782313</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>PC8</td>
+<td>3.460307e-02</td>
+<td>0.816916</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>PC9</td>
+<td>3.088718e-02</td>
+<td>0.847803</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>PC10</td>
+<td>2.771398e-02</td>
+<td>0.875517</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>PC11</td>
+<td>2.592283e-02</td>
+<td>0.901440</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>PC12</td>
+<td>2.379262e-02</td>
+<td>0.925232</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>PC13</td>
+<td>1.942466e-02</td>
+<td>0.944657</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>PC14</td>
+<td>1.615452e-02</td>
+<td>0.960811</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>PC15</td>
+<td>1.026942e-02</td>
+<td>0.971081</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>PC16</td>
+<td>8.248474e-03</td>
+<td>0.979329</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>PC17</td>
+<td>5.961793e-03</td>
+<td>0.985291</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>PC18</td>
+<td>4.648385e-03</td>
+<td>0.989939</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>PC19</td>
+<td>3.115823e-03</td>
+<td>0.993055</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>PC20</td>
+<td>2.561419e-03</td>
+<td>0.995617</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>PC21</td>
+<td>1.945588e-03</td>
+<td>0.997562</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>PC22</td>
+<td>1.540572e-03</td>
+<td>0.999103</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>PC23</td>
+<td>3.921433e-04</td>
+<td>0.999495</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>PC24</td>
+<td>2.676479e-04</td>
+<td>0.999763</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>PC25</td>
+<td>1.226562e-04</td>
+<td>0.999885</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>PC26</td>
+<td>7.258246e-05</td>
+<td>0.999958</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>PC27</td>
+<td>4.211315e-05</td>
+<td>1.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>PC28</td>
+<td>7.185647e-17</td>
+<td>1.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>PC29</td>
+<td>0.000000e+00</td>
+<td>1.000000</td>
 </tr>
 </tbody>
 </table>
@@ -642,7 +1688,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Componentes necesarios para alcanzar el umbral: 2</code></pre>
+<pre><code>Componentes necesarios para alcanzar el umbral: 10</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
@@ -654,22 +1700,728 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th data-quarto-table-cell-role="th">componente</th>
 <th data-quarto-table-cell-role="th">PC1</th>
 <th data-quarto-table-cell-role="th">PC2</th>
+<th data-quarto-table-cell-role="th">PC3</th>
+<th data-quarto-table-cell-role="th">PC4</th>
+<th data-quarto-table-cell-role="th">PC5</th>
+<th data-quarto-table-cell-role="th">PC6</th>
+<th data-quarto-table-cell-role="th">PC7</th>
+<th data-quarto-table-cell-role="th">PC8</th>
+<th data-quarto-table-cell-role="th">PC9</th>
+<th data-quarto-table-cell-role="th">PC10</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">PC20</th>
+<th data-quarto-table-cell-role="th">PC21</th>
+<th data-quarto-table-cell-role="th">PC22</th>
+<th data-quarto-table-cell-role="th">PC23</th>
+<th data-quarto-table-cell-role="th">PC24</th>
+<th data-quarto-table-cell-role="th">PC25</th>
+<th data-quarto-table-cell-role="th">PC26</th>
+<th data-quarto-table-cell-role="th">PC27</th>
+<th data-quarto-table-cell-role="th">PC28</th>
+<th data-quarto-table-cell-role="th">PC29</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">silla</th>
-<td>0.707107</td>
-<td>-0.707107</td>
+<th data-quarto-table-cell-role="th">anio</th>
+<td>-0.162607</td>
+<td>-0.015962</td>
+<td>-0.253181</td>
+<td>-0.184530</td>
+<td>-0.046346</td>
+<td>0.213255</td>
+<td>-0.080442</td>
+<td>0.088576</td>
+<td>-0.051603</td>
+<td>-0.153279</td>
+<td>...</td>
+<td>0.026284</td>
+<td>-0.042233</td>
+<td>-0.075489</td>
+<td>0.019612</td>
+<td>0.003852</td>
+<td>0.018102</td>
+<td>-0.011573</td>
+<td>0.006863</td>
+<td>-0.000000e+00</td>
+<td>0.000000e+00</td>
 </tr>
 <tr class="even">
+<th data-quarto-table-cell-role="th">anio_creacion</th>
+<td>-0.027693</td>
+<td>-0.115360</td>
+<td>0.212427</td>
+<td>-0.115678</td>
+<td>0.244044</td>
+<td>-0.160747</td>
+<td>0.216314</td>
+<td>-0.176673</td>
+<td>0.612536</td>
+<td>-0.182184</td>
+<td>...</td>
+<td>0.010670</td>
+<td>-0.021317</td>
+<td>0.003901</td>
+<td>0.002456</td>
+<td>0.001146</td>
+<td>-0.005388</td>
+<td>0.001307</td>
+<td>-0.000117</td>
+<td>9.345474e-16</td>
+<td>3.030199e-15</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">wc_alumnos</th>
+<td>0.067072</td>
+<td>0.402931</td>
+<td>-0.184723</td>
+<td>0.086195</td>
+<td>0.028849</td>
+<td>-0.006605</td>
+<td>-0.058400</td>
+<td>-0.070512</td>
+<td>0.052661</td>
+<td>-0.151199</td>
+<td>...</td>
+<td>-0.636113</td>
+<td>0.026272</td>
+<td>0.012109</td>
+<td>0.004909</td>
+<td>-0.000049</td>
+<td>-0.000023</td>
+<td>0.006779</td>
+<td>0.000650</td>
+<td>1.728991e-15</td>
+<td>6.549568e-16</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">wc_alumnas</th>
+<td>0.081282</td>
+<td>0.409943</td>
+<td>-0.159172</td>
+<td>0.080810</td>
+<td>0.064274</td>
+<td>-0.005911</td>
+<td>-0.071799</td>
+<td>-0.081282</td>
+<td>0.035050</td>
+<td>-0.115390</td>
+<td>...</td>
+<td>0.674436</td>
+<td>-0.039486</td>
+<td>-0.020148</td>
+<td>-0.010468</td>
+<td>0.000525</td>
+<td>0.001678</td>
+<td>-0.008839</td>
+<td>-0.000881</td>
+<td>-1.510271e-15</td>
+<td>1.282505e-15</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">wc_discapacitados</th>
+<td>0.053006</td>
+<td>-0.048215</td>
+<td>-0.111389</td>
+<td>0.140818</td>
+<td>0.308857</td>
+<td>-0.463842</td>
+<td>0.114144</td>
+<td>-0.003292</td>
+<td>-0.130691</td>
+<td>0.687664</td>
+<td>...</td>
+<td>-0.031577</td>
+<td>0.013354</td>
+<td>-0.003483</td>
+<td>0.002811</td>
+<td>-0.001102</td>
+<td>0.000234</td>
+<td>0.001745</td>
+<td>-0.002453</td>
+<td>1.460826e-15</td>
+<td>-9.832593e-17</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">wc_docentes</th>
+<td>0.004619</td>
+<td>0.249476</td>
+<td>-0.104640</td>
+<td>0.167557</td>
+<td>-0.111346</td>
+<td>-0.069362</td>
+<td>0.069894</td>
+<td>0.039506</td>
+<td>0.022048</td>
+<td>0.094430</td>
+<td>...</td>
+<td>0.013922</td>
+<td>-0.006192</td>
+<td>-0.013510</td>
+<td>0.003033</td>
+<td>0.000571</td>
+<td>0.001991</td>
+<td>0.001281</td>
+<td>0.000667</td>
+<td>4.722174e-16</td>
+<td>-2.335765e-15</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">mesa_binaria</th>
+<td>0.012080</td>
+<td>0.088823</td>
+<td>-0.139197</td>
+<td>0.046873</td>
+<td>0.328186</td>
+<td>0.645801</td>
+<td>0.083107</td>
+<td>0.208499</td>
+<td>0.222485</td>
+<td>0.382264</td>
+<td>...</td>
+<td>0.031382</td>
+<td>0.005534</td>
+<td>0.008518</td>
+<td>0.008062</td>
+<td>0.008703</td>
+<td>0.001639</td>
+<td>-0.000692</td>
+<td>0.002303</td>
+<td>1.127922e-15</td>
+<td>4.174693e-15</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mesa</th>
+<td>0.062309</td>
+<td>0.309280</td>
+<td>0.250817</td>
+<td>-0.045479</td>
+<td>0.314517</td>
+<td>-0.188390</td>
+<td>-0.159800</td>
+<td>-0.076979</td>
+<td>-0.209068</td>
+<td>-0.256659</td>
+<td>...</td>
+<td>0.070118</td>
+<td>-0.001507</td>
+<td>0.111531</td>
+<td>0.019735</td>
+<td>0.007418</td>
+<td>0.003928</td>
+<td>0.004491</td>
+<td>0.004118</td>
+<td>-1.287346e-15</td>
+<td>1.557424e-15</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">silla</th>
+<td>0.079937</td>
+<td>0.292409</td>
+<td>0.142023</td>
+<td>-0.042533</td>
+<td>0.480483</td>
+<td>0.169239</td>
+<td>-0.087631</td>
+<td>0.012306</td>
+<td>-0.044244</td>
+<td>-0.057829</td>
+<td>...</td>
+<td>-0.095742</td>
+<td>-0.002361</td>
+<td>-0.040512</td>
+<td>-0.015778</td>
+<td>-0.006758</td>
+<td>0.000315</td>
+<td>0.000239</td>
+<td>0.001464</td>
+<td>-3.239648e-15</td>
+<td>-3.059806e-15</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">silla_paleta</th>
+<td>-0.011020</td>
+<td>0.225674</td>
+<td>-0.321256</td>
+<td>0.140851</td>
+<td>-0.361729</td>
+<td>-0.141999</td>
+<td>-0.022657</td>
+<td>-0.289330</td>
+<td>0.231567</td>
+<td>0.086074</td>
+<td>...</td>
+<td>-0.016045</td>
+<td>0.003035</td>
+<td>-0.012421</td>
+<td>0.003483</td>
+<td>-0.004614</td>
+<td>-0.000712</td>
+<td>0.002035</td>
+<td>-0.002766</td>
+<td>-1.895898e-16</td>
+<td>-7.723110e-16</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">mesa_banco</th>
+<td>0.022944</td>
+<td>0.058133</td>
+<td>-0.122241</td>
+<td>0.015865</td>
+<td>-0.005733</td>
+<td>-0.286070</td>
+<td>0.279596</td>
+<td>0.836883</td>
+<td>0.089678</td>
+<td>-0.234105</td>
+<td>...</td>
+<td>0.007285</td>
+<td>0.001374</td>
+<td>0.000014</td>
+<td>0.001777</td>
+<td>-0.003444</td>
+<td>0.000542</td>
+<td>0.000551</td>
+<td>-0.000729</td>
+<td>-5.828956e-16</td>
+<td>-2.456408e-15</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mesa_banco_binario</th>
+<td>0.006713</td>
+<td>0.068283</td>
+<td>-0.023017</td>
+<td>-0.015190</td>
+<td>-0.007535</td>
+<td>0.158806</td>
+<td>0.812125</td>
+<td>-0.235218</td>
+<td>-0.457702</td>
+<td>-0.126695</td>
+<td>...</td>
+<td>-0.000433</td>
+<td>-0.000532</td>
+<td>0.012466</td>
+<td>0.000815</td>
+<td>0.000505</td>
+<td>0.000014</td>
+<td>-0.000336</td>
+<td>0.000025</td>
+<td>2.151747e-16</td>
+<td>-4.419165e-15</td>
+</tr>
+<tr class="odd">
 <th data-quarto-table-cell-role="th">pizarron</th>
-<td>0.707107</td>
-<td>0.707107</td>
+<td>0.045025</td>
+<td>0.381840</td>
+<td>-0.234503</td>
+<td>0.075716</td>
+<td>-0.030002</td>
+<td>-0.050328</td>
+<td>0.142524</td>
+<td>0.013329</td>
+<td>0.173177</td>
+<td>0.031771</td>
+<td>...</td>
+<td>-0.006121</td>
+<td>0.004324</td>
+<td>0.012123</td>
+<td>-0.006760</td>
+<td>0.007062</td>
+<td>-0.002225</td>
+<td>-0.000354</td>
+<td>0.000077</td>
+<td>1.476107e-15</td>
+<td>2.024060e-15</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">cve_ent_conapo</th>
+<td>0.001987</td>
+<td>-0.098072</td>
+<td>0.174582</td>
+<td>0.622558</td>
+<td>-0.016957</td>
+<td>0.171682</td>
+<td>0.065304</td>
+<td>0.003558</td>
+<td>0.131165</td>
+<td>-0.133675</td>
+<td>...</td>
+<td>-0.126938</td>
+<td>0.053757</td>
+<td>-0.158881</td>
+<td>-0.034832</td>
+<td>0.231357</td>
+<td>-0.041685</td>
+<td>0.047902</td>
+<td>0.103626</td>
+<td>1.384566e-15</td>
+<td>1.118610e-14</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">pob_tot_entidad</th>
+<td>-0.123066</td>
+<td>0.270892</td>
+<td>0.364640</td>
+<td>-0.196919</td>
+<td>-0.025233</td>
+<td>-0.130636</td>
+<td>0.046926</td>
+<td>0.018568</td>
+<td>-0.000051</td>
+<td>0.134888</td>
+<td>...</td>
+<td>-0.123679</td>
+<td>0.181221</td>
+<td>-0.329396</td>
+<td>-0.345405</td>
+<td>0.054043</td>
+<td>-0.197672</td>
+<td>0.057219</td>
+<td>-0.082239</td>
+<td>3.192044e-14</td>
+<td>-1.974360e-14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">analf_entidad</th>
+<td>-0.298032</td>
+<td>0.020374</td>
+<td>-0.058404</td>
+<td>0.002651</td>
+<td>0.097327</td>
+<td>-0.058630</td>
+<td>-0.034044</td>
+<td>-0.008112</td>
+<td>-0.053693</td>
+<td>-0.014569</td>
+<td>...</td>
+<td>-0.002742</td>
+<td>0.143795</td>
+<td>0.122793</td>
+<td>0.033737</td>
+<td>0.000696</td>
+<td>-0.118783</td>
+<td>-0.451633</td>
+<td>0.682351</td>
+<td>3.717800e-01</td>
+<td>5.299181e-02</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">sbasc_entidad</th>
+<td>-0.286154</td>
+<td>0.027930</td>
+<td>0.022954</td>
+<td>0.074913</td>
+<td>0.154574</td>
+<td>-0.095486</td>
+<td>0.025228</td>
+<td>-0.049092</td>
+<td>0.017465</td>
+<td>-0.045075</td>
+<td>...</td>
+<td>-0.056670</td>
+<td>0.252930</td>
+<td>0.087232</td>
+<td>0.628081</td>
+<td>-0.026716</td>
+<td>0.449993</td>
+<td>0.033141</td>
+<td>-0.232134</td>
+<td>3.685992e-02</td>
+<td>5.253843e-03</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ovsde_entidad</th>
+<td>-0.283149</td>
+<td>-0.020086</td>
+<td>-0.109460</td>
+<td>-0.008357</td>
+<td>0.136740</td>
+<td>-0.045386</td>
+<td>0.010316</td>
+<td>-0.034073</td>
+<td>-0.005901</td>
+<td>-0.030460</td>
+<td>...</td>
+<td>0.050923</td>
+<td>-0.387248</td>
+<td>-0.483936</td>
+<td>-0.026092</td>
+<td>-0.325916</td>
+<td>0.026532</td>
+<td>-0.043516</td>
+<td>-0.229079</td>
+<td>3.160252e-01</td>
+<td>4.504478e-02</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ovsee_entidad</th>
+<td>-0.201216</td>
+<td>0.013830</td>
+<td>-0.064432</td>
+<td>-0.321549</td>
+<td>-0.066958</td>
+<td>0.045281</td>
+<td>0.203821</td>
+<td>-0.091716</td>
+<td>0.284319</td>
+<td>0.031888</td>
+<td>...</td>
+<td>-0.027042</td>
+<td>0.265383</td>
+<td>-0.170433</td>
+<td>0.092275</td>
+<td>-0.070038</td>
+<td>-0.162232</td>
+<td>0.010062</td>
+<td>-0.020385</td>
+<td>1.265435e-01</td>
+<td>1.803692e-02</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ovsae_entidad</th>
+<td>-0.290758</td>
+<td>0.008612</td>
+<td>-0.095742</td>
+<td>-0.012357</td>
+<td>0.019536</td>
+<td>0.010072</td>
+<td>-0.073490</td>
+<td>0.017540</td>
+<td>-0.083670</td>
+<td>-0.016955</td>
+<td>...</td>
+<td>-0.154870</td>
+<td>-0.356237</td>
+<td>0.155709</td>
+<td>-0.188391</td>
+<td>0.351439</td>
+<td>0.069161</td>
+<td>-0.426406</td>
+<td>-0.370578</td>
+<td>6.319443e-02</td>
+<td>9.007443e-03</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ovpt_entidad</th>
+<td>-0.289638</td>
+<td>-0.000189</td>
+<td>-0.135630</td>
+<td>-0.102736</td>
+<td>0.086291</td>
+<td>-0.046903</td>
+<td>-0.028517</td>
+<td>-0.021110</td>
+<td>-0.041142</td>
+<td>-0.014969</td>
+<td>...</td>
+<td>-0.066365</td>
+<td>-0.304407</td>
+<td>0.062847</td>
+<td>-0.102845</td>
+<td>0.202288</td>
+<td>0.165134</td>
+<td>0.719720</td>
+<td>0.347007</td>
+<td>9.750613e-02</td>
+<td>1.389807e-02</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">vhac_entidad</th>
+<td>-0.287432</td>
+<td>-0.004155</td>
+<td>-0.079784</td>
+<td>0.083518</td>
+<td>-0.007657</td>
+<td>0.071552</td>
+<td>-0.085640</td>
+<td>0.049896</td>
+<td>-0.083098</td>
+<td>-0.020285</td>
+<td>...</td>
+<td>0.018686</td>
+<td>0.487036</td>
+<td>0.320798</td>
+<td>-0.474834</td>
+<td>-0.351179</td>
+<td>0.154117</td>
+<td>0.145284</td>
+<td>-0.210014</td>
+<td>1.031779e-01</td>
+<td>1.470651e-02</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">pl_5000_entidad</th>
+<td>-0.210329</td>
+<td>-0.041944</td>
+<td>0.061700</td>
+<td>0.458220</td>
+<td>0.033604</td>
+<td>-0.000221</td>
+<td>-0.078982</td>
+<td>0.024387</td>
+<td>-0.115280</td>
+<td>-0.089905</td>
+<td>...</td>
+<td>0.001759</td>
+<td>-0.038263</td>
+<td>-0.106749</td>
+<td>0.171346</td>
+<td>-0.316136</td>
+<td>-0.451349</td>
+<td>0.143163</td>
+<td>-0.065843</td>
+<td>6.465758e-02</td>
+<td>9.215994e-03</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">po2sm_entidad</th>
+<td>-0.272496</td>
+<td>-0.006790</td>
+<td>0.090243</td>
+<td>0.223608</td>
+<td>0.037283</td>
+<td>-0.054218</td>
+<td>0.091811</td>
+<td>-0.035863</td>
+<td>0.084629</td>
+<td>-0.009072</td>
+<td>...</td>
+<td>0.233015</td>
+<td>0.165954</td>
+<td>-0.039238</td>
+<td>-0.167713</td>
+<td>0.530277</td>
+<td>0.060051</td>
+<td>0.024398</td>
+<td>-0.128240</td>
+<td>9.790899e-02</td>
+<td>1.395550e-02</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">im_2020_entidad</th>
+<td>0.301081</td>
+<td>-0.000620</td>
+<td>0.066809</td>
+<td>-0.008324</td>
+<td>-0.077909</td>
+<td>0.030554</td>
+<td>-0.004221</td>
+<td>0.021277</td>
+<td>0.001916</td>
+<td>0.020474</td>
+<td>...</td>
+<td>-0.015496</td>
+<td>0.012102</td>
+<td>0.074503</td>
+<td>0.031694</td>
+<td>0.064346</td>
+<td>0.022739</td>
+<td>0.093264</td>
+<td>-0.121243</td>
+<td>6.857445e-01</td>
+<td>-6.165107e-01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">imn_2020_entidad</th>
+<td>0.301081</td>
+<td>-0.000620</td>
+<td>0.066809</td>
+<td>-0.008324</td>
+<td>-0.077909</td>
+<td>0.030554</td>
+<td>-0.004221</td>
+<td>0.021277</td>
+<td>0.001916</td>
+<td>0.020474</td>
+<td>...</td>
+<td>-0.015496</td>
+<td>0.012102</td>
+<td>0.074503</td>
+<td>0.031694</td>
+<td>0.064346</td>
+<td>0.022739</td>
+<td>0.093264</td>
+<td>-0.121243</td>
+<td>4.861860e-01</td>
+<td>7.835523e-01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">total_partidas_pef_2026</th>
+<td>-0.226815</td>
+<td>0.178107</td>
+<td>0.104149</td>
+<td>-0.201203</td>
+<td>-0.180450</td>
+<td>0.081183</td>
+<td>-0.097006</td>
+<td>0.127135</td>
+<td>-0.124089</td>
+<td>0.156470</td>
+<td>...</td>
+<td>0.029101</td>
+<td>0.075226</td>
+<td>0.124061</td>
+<td>0.372047</td>
+<td>0.269963</td>
+<td>-0.466700</td>
+<td>0.146624</td>
+<td>-0.145933</td>
+<td>1.412410e-13</td>
+<td>-3.367782e-14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">monto_pef_total_2026</th>
+<td>-0.092332</td>
+<td>0.227749</td>
+<td>0.373295</td>
+<td>0.022958</td>
+<td>-0.342817</td>
+<td>0.119816</td>
+<td>-0.052563</td>
+<td>0.154313</td>
+<td>-0.084597</td>
+<td>0.188854</td>
+<td>...</td>
+<td>0.017250</td>
+<td>-0.019716</td>
+<td>-0.323958</td>
+<td>0.060620</td>
+<td>-0.069934</td>
+<td>0.481986</td>
+<td>-0.077016</td>
+<td>0.191576</td>
+<td>-9.486881e-14</td>
+<td>8.273450e-15</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">monto_pef_sep_2026</th>
+<td>-0.168491</td>
+<td>0.165438</td>
+<td>0.378576</td>
+<td>0.065868</td>
+<td>-0.161587</td>
+<td>0.036351</td>
+<td>0.176781</td>
+<td>0.015505</td>
+<td>0.210663</td>
+<td>0.142803</td>
+<td>...</td>
+<td>0.021666</td>
+<td>-0.402914</td>
+<td>0.532703</td>
+<td>-0.015187</td>
+<td>-0.276571</td>
+<td>-0.029930</td>
+<td>-0.015257</td>
+<td>0.001839</td>
+<td>-6.447714e-14</td>
+<td>1.454809e-14</td>
 </tr>
 </tbody>
 </table>
 
+<p>29 rows × 29 columns</p>
 </div>
 </div>
 </div>

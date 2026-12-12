@@ -14,19 +14,50 @@ format:
 ---
 
 
-## 1. Matriz de Trazabilidad de Preguntas de Investigación
+## 1. Matriz de trazabilidad de preguntas de investigación
 
-La siguiente tabla vincula cada pregunta de negocio priorizada en la **Entrega E0** con las variables disponibles en la vista ensamblada `proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo` ($n = 2,684$ planteles), su estado de cobertura empírica y las implicaciones para la limpieza (Parte B) y el modelado.
+La siguiente tabla vincula cada pregunta de negocio priorizada en la Entrega E0 con las variables disponibles en la vista corregida `proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo_v2` (\\(n = 2,684\\) planteles), su estado de cobertura empírica y las implicaciones para la limpieza y las siguientes etapas del proyecto.
 
-| ID | Pregunta de Negocio (E0) y Tarea | Variables Requeridas vs. Disponibles en Ensamble | Estado de Cobertura | Evidencia / Hallazgo EDA (E2) | Acción para Limpieza y Modelado |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| **$P_1$** | **Aptitud técnica para Linux Mint sin hardware nuevo**<br>*(Clasificación Binaria)* | **Disponibles:** `computadora`, `laptop`, `con_luz`, `ambito`, `nivel`.<br>**Faltantes:** Estado funcional individual, RAM $\ge 2\text{ GB}$ y CPU (previstos vía muestra piloto en campo). | **Parcial**<br>*(Con filtro estructural)* | **Hallazgo 2 y 3:** `con_luz` tiene varianza cero (`100% CON LUZ`). El **36.62%** de los CCT tiene `computadora = 0` (42.05% en rural) y el **75.37%** tiene `laptop = 0`. | Descartar `con_luz` por varianza nula. Aplicar filtro determinístico previo (`computadora + laptop > 0`) antes de entrenar el clasificador con la muestra piloto. |
-| **$P_2$** | **Ranking de planteles aptos por impacto social y operativo**<br>*(Scoring / Priorización)* | **Disponibles:** `nivel`, `internet`, `ambito`, `im_2020_entidad`, `gm_2020_entidad`.<br>**Faltantes:** `matricula_total` directa; marginación a nivel localidad/municipio. | **Parcial**<br>*(Requiere proxy de tamaño)* | **Hallazgo 1 y 3:** `silla` (mediana 47.5, IQR 95.0) opera como proxy de aforo estudiantil. El **74.79%** de escuelas rurales carece de internet; en marginación *Muy alta* cae al **15.34%** con internet. | Rescatar `num_aulas` en Parte B (actualmente 100% `NULL` tras `SAFE_CAST`) o usar `silla` + `nivel` como proxy de matrícula. Usar `im_2020_entidad` como contexto estatal. |
-| **$P_3$** | **Perfiles homogéneos de infraestructura para ISOs educativas**<br>*(Clustering / $k$-Means)* | **Disponibles:** `computadora`, `laptop`, `internet`, `telefonia_fija`, `pizarron`, `ambito`, `nivel`.<br>**Faltantes:** Topología de red LAN interna y conteo de aulas (`num_aulas` en `NULL`). | **Cubierta**<br>*(Con proxy de conectividad)* | **Hallazgo 3:** Alta concentración de equipo (`Gini computadora = 0.7738`, CV = 226.56%) y polarización binaria en `internet` ($H_{norm} = 0.9627$ global, pero 74.8% sin red en rural vs. 71.3% con red en urbano). | Conservar los ceros en `computadora` y `laptop` como ceros estructurales (no imputar ni recortar como *outliers*). Estandarizar variables numéricas antes de $k$-Means. |
-| **$P_4$** | **Ahorro económico estimado en licenciamiento por municipio**<br>*(Regresión / Estimación Financiera)* | **Disponibles:** `computadora`, `laptop`, `municipio`, `entidad_federativa_etq`, `monto_pef_sep_2026`.<br>**Faltantes:** Precios de referencia de licencias (catálogo externo) y presupuesto PEF desglosado a nivel municipal. | **Parcial**<br>*(Desajuste de granularidad)* | **Hallazgo 4:** El ensamble cubre **392 municipios** en **19 entidades** (corte transversal 2020–2022) y el `PEF 2026` solo reporta agregados estatales (`monto_pef_sep_2026`). | Calcular el parque reacondicionable (`computadora + laptop`) agregado por municipio en los 392 municipios cubiertos y acotar el alcance financiero a nivel estatal/muestral. |
+| ID | Pregunta de negocio (E0) y tarea | Variables requeridas vs. disponibles | Estado de cobertura | Evidencia / Hallazgo EDA (E2) | Acción para limpieza y etapas posteriores |
+|:---|:---|:---|:---|:---|:---|
+| **P₁** | **Aptitud técnica para Linux Mint sin hardware nuevo** (Clasificación binaria) | **Disponibles:** `computadora`, `laptop`, `con_luz`, `ambito`, `nivel`. **Faltantes:** estado funcional individual, RAM ≥ 2 GB y CPU. | **Parcial** (requiere validación física) | `con_luz` tiene varianza cero (100% con luz). El **36.62%** de los CCT tiene `computadora = 0` y el **75.37%** tiene `laptop = 0`. | Descartar `con_luz` por varianza nula. Aplicar un filtro determinístico (`computadora + laptop > 0`) antes de una futura evaluación de aptitud con datos piloto. |
+| **P₂** | **Ranking de planteles aptos por impacto social y operativo** (Scoring / Priorización) | **Disponibles:** `nivel`, `internet`, `ambito`, `im_2020_entidad`, `gm_2020_entidad`, `num_aulas`. **Faltantes:** matrícula directa y marginación a nivel localidad/municipio. | **Parcial** (requiere proxy de tamaño) | `silla` puede utilizarse como proxy de capacidad instalada. El **74.79%** de las escuelas rurales carece de internet; en marginación muy alta la conectividad alcanza el **15.34%**. | Se recuperó `num_aulas` como categoría de texto mediante el cruce con Infraestructura en `eda_ensamble_crudo_v2`. Se conserva `silla` y `nivel` como variables complementarias porque no existe matrícula directa. |
+| **P₃** | **Perfiles homogéneos de infraestructura para ISOs educativas** (Clustering / k-Means) | **Disponibles:** `computadora`, `laptop`, `internet`, `telefonia_fija`, `pizarron`, `ambito`, `nivel`, `num_aulas`, `estructuras_atipicas`. **Faltantes:** topología de red LAN interna. | **Cubierta con proxies** | Alta concentración de equipo: Gini de computadoras = **0.7738**. La entropía normalizada de internet es **0.9627** global. | Conservar los ceros en `computadora` y `laptop` como ceros estructurales. Estandarizar variables numéricas antes de una futura aplicación de k-Means. Las variables categóricas deben codificarse apropiadamente. |
+| **P₄** | **Ahorro económico estimado en licenciamiento por municipio** (Estimación financiera) | **Disponibles:** `computadora`, `laptop`, `municipio`, `entidad_federativa_etq`, `monto_pef_sep_2026`. **Faltantes:** precios externos de referencia de licencias y presupuesto PEF desglosado a nivel municipal. | **Parcial** (desajuste de granularidad) | El ensamble cubre **392 municipios** en **19 entidades**. El PEF 2026 reporta agregados estatales. | Calcular el parque reacondicionable (`computadora + laptop`) por municipio y acotar el alcance financiero a la información estatal disponible. El ahorro de licenciamiento debe presentarse como estimación basada en el supuesto del proyecto. |
 
-## 2. Brechas de Información Identificadas
+## 2. Brechas de información identificadas
 
-1. **Ausencia de matrícula directa en la fuente SEP:** El archivo de infraestructura reporta mobiliario (`silla`, `mesa_banco`) y sanitarios (`wc_alumnos`, `wc_alumnas`), pero no incluye el conteo de alumnos inscritos. Para $P_2$, la capacidad instalada de asientos (`silla + mesa_banco + silla_paleta`) constituye el sustituto empírico más directo del tamaño de la comunidad estudiantil.
-2. **Granularidad estatal del contexto socioeconómico y presupuestal:** Tanto el Índice de Marginación como PEF 2026 operan a nivel entidad federativa, mientras que la unidad de intervención operativa de las brigadas ($P_1$–$P_3$) es el plantel (`cct`) y la agregación financiera ($P_4$) es municipal (`municipio`).
-3. **Dependencia del levantamiento piloto en campo ($P_1$):** Los datos abiertos no registran arquitectura de procesador, memoria RAM ni estado operativo de cada computadora; por ello, el dataset ensamblado permite identificar el **universo elegible** ($1,701$ CCT con al menos una computadora de escritorio y $661$ CCT con al menos una laptop), sobre el cual se aplicará el modelo entrenado con la muestra piloto.
+1. **Ausencia de matrícula directa en la fuente SEP:** El archivo de infraestructura reporta mobiliario (`silla`, `mesa_banco`) y sanitarios (`wc_alumnos`, `wc_alumnas`), pero no incluye el conteo de alumnos inscritos. Para P₂, la capacidad instalada de asientos constituye un sustituto empírico del tamaño de la comunidad estudiantil, pero no equivale a la matrícula real.
+
+2. **Granularidad estatal del contexto socioeconómico y presupuestal:** Tanto el Índice de Marginación como PEF 2026 operan a nivel entidad federativa, mientras que la unidad de intervención operativa es el plantel y la agregación financiera es municipal. Esta diferencia limita la precisión de las estimaciones locales.
+
+3. **Dependencia del levantamiento piloto en campo (P₁):** Los datos abiertos no registran arquitectura del procesador, memoria RAM ni estado operativo de cada computadora. Por ello, el dataset permite identificar planteles con equipo reportado, pero no certificar por sí solo la compatibilidad técnica con Linux Mint.
+
+## 3. Corrección de variables recuperadas
+
+En la vista original eda_ensamble_crudo, las variables num_aulas y estructuras_atipicas se convertían mediante SAFE_CAST a enteros. Como sus valores originales eran categorías textuales, la conversión producía valores nulos.
+
+Para corregirlo se creó la vista eq_staging.eda_ensamble_crudo_v2, que recupera ambas columnas desde eq_staging.Infraestructura, utilizando CCT y año como claves de correspondencia.
+
+La validación de la vista corregida obtuvo los siguientes resultados:
+
+| Indicador | Resultado |
+|:---|---:|
+| Registros | 2,684 |
+| CCT distintos | 2,684 |
+| `num_aulas` nulos | 0 |
+| `estructuras_atipicas` nulos | 0 |
+
+Posteriormente, para integrar estas variables con los hechos existentes, se creó la vista eq_dw.vw_fact_infraestructura_escolar_e2. Esta vista relaciona la tabla de hechos con la dimensión de CCT y la fuente corregida.
+
+La validación de la vista integrada obtuvo 2,684 registros, cero valores nulos en num_aulas y cero valores nulos en estructuras_atipicas.
+
+La solución conserva la tabla de hechos original y evita ejecutar operaciones DML que fueron restringidas por la configuración de facturación del proyecto de Google Cloud.
+
+## 4. Implicaciones para las siguientes etapas
+
+- La aptitud técnica definitiva requiere una revisión física del hardware.
+- La priorización debe distinguir entre matrícula real y proxies de capacidad instalada.
+- Los perfiles de infraestructura deben considerar tanto el equipamiento como la conectividad.
+- Las estimaciones financieras deben respetar la granularidad de los datos presupuestales disponibles.
+- Las variables categóricas recuperadas pueden incorporarse a consultas analíticas posteriores mediante la vista integrada.

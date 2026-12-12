@@ -1,5 +1,6 @@
 # Parámetros del pipeline de E2. Nada de esto debe estar escrito dentro del código.
 proyecto_gcp: "proyectoalmacenesdatos"   # cambiar si cada quien usa su propio proyecto
+vista_ensamble: "eda_ensamble_crudo_v2"
 ubicacion: "US"                          # los 3 datasets deben estar en la misma ubicación
 
 datasets:

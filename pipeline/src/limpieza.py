@@ -67,17 +67,18 @@ def ejecutar(ctx):
         ),
     ]:
         if col in df.columns:
+            afectados = int(df[col].notna().sum())
             df = df.drop(columns=[col])
             registrar(
                 ctx,
                 "Columna sin información / varianza nula",
                 col,
-                len(df),
+                afectados,
                 "Eliminar columna",
                 motivo,
             )
 
-    for col in ["num_aulas", "estructuras_atipicas", "num_edificios"]:
+    for col in ["num_edificios"]:
         if col in df.columns:
             nulos_antes = int(df[col].isna().sum())
             rescatado = rescatar_entero_crudo(df[col])

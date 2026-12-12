@@ -113,9 +113,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -258,16 +255,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#propósito" id="toc-propósito" class="nav-link active" data-scroll-target="#propósito">1. Propósito</a></li>
-  <li><a href="#organización-de-carpetas" id="toc-organización-de-carpetas" class="nav-link" data-scroll-target="#organización-de-carpetas">2. Organización de carpetas</a></li>
-  <li><a href="#arquitectura-de-carga-al-data-warehouse" id="toc-arquitectura-de-carga-al-data-warehouse" class="nav-link" data-scroll-target="#arquitectura-de-carga-al-data-warehouse">3. Arquitectura de carga al Data Warehouse</a></li>
-  <li><a href="#claves-y-manejo-de-cambios-scd" id="toc-claves-y-manejo-de-cambios-scd" class="nav-link" data-scroll-target="#claves-y-manejo-de-cambios-scd">4. Claves y manejo de cambios (SCD)</a></li>
-  <li><a href="#reglas-de-transformación-relevantes" id="toc-reglas-de-transformación-relevantes" class="nav-link" data-scroll-target="#reglas-de-transformación-relevantes">5. Reglas de transformación relevantes</a></li>
-  <li><a href="#ejecución" id="toc-ejecución" class="nav-link" data-scroll-target="#ejecución">6. Ejecución</a></li>
-  <li><a href="#validaciones-sql-del-data-warehouse" id="toc-validaciones-sql-del-data-warehouse" class="nav-link" data-scroll-target="#validaciones-sql-del-data-warehouse">7. Validaciones SQL del Data Warehouse</a></li>
-  <li><a href="#consultas-analíticas-del-datamart" id="toc-consultas-analíticas-del-datamart" class="nav-link" data-scroll-target="#consultas-analíticas-del-datamart">8. Consultas analíticas del DataMart</a></li>
-  <li><a href="#prueba-de-ejecución-independiente" id="toc-prueba-de-ejecución-independiente" class="nav-link" data-scroll-target="#prueba-de-ejecución-independiente">9. Prueba de ejecución independiente</a></li>
-  <li><a href="#cierre" id="toc-cierre" class="nav-link" data-scroll-target="#cierre">10. Cierre</a></li>
+  <li><a href="#objetivo-del-pipeline" id="toc-objetivo-del-pipeline" class="nav-link active" data-scroll-target="#objetivo-del-pipeline">1. Objetivo del pipeline</a></li>
+  <li><a href="#arquitectura-y-configuración" id="toc-arquitectura-y-configuración" class="nav-link" data-scroll-target="#arquitectura-y-configuración">2. Arquitectura y configuración</a></li>
+  <li><a href="#etapas-ejecutadas" id="toc-etapas-ejecutadas" class="nav-link" data-scroll-target="#etapas-ejecutadas">3. Etapas ejecutadas</a>
+  <ul class="collapse">
+  <li><a href="#ingesta" id="toc-ingesta" class="nav-link" data-scroll-target="#ingesta">3.1 Ingesta</a></li>
+  <li><a href="#diagnóstico-de-calidad" id="toc-diagnóstico-de-calidad" class="nav-link" data-scroll-target="#diagnóstico-de-calidad">3.2 Diagnóstico de calidad</a></li>
+  <li><a href="#limpieza" id="toc-limpieza" class="nav-link" data-scroll-target="#limpieza">3.3 Limpieza</a></li>
+  <li><a href="#reducción" id="toc-reducción" class="nav-link" data-scroll-target="#reducción">3.4 Reducción</a></li>
+  <li><a href="#muestreo" id="toc-muestreo" class="nav-link" data-scroll-target="#muestreo">3.5 Muestreo</a></li>
+  </ul></li>
+  <li><a href="#archivos-generados" id="toc-archivos-generados" class="nav-link" data-scroll-target="#archivos-generados">4. Archivos generados</a></li>
+  <li><a href="#integración-con-el-data-warehouse-de-e1" id="toc-integración-con-el-data-warehouse-de-e1" class="nav-link" data-scroll-target="#integración-con-el-data-warehouse-de-e1">5. Integración con el Data Warehouse de E1</a></li>
+  <li><a href="#restricción-de-facturación-y-alcance-de-la-carga" id="toc-restricción-de-facturación-y-alcance-de-la-carga" class="nav-link" data-scroll-target="#restricción-de-facturación-y-alcance-de-la-carga">6. Restricción de facturación y alcance de la carga</a></li>
+  <li><a href="#ejecución-reproducible" id="toc-ejecución-reproducible" class="nav-link" data-scroll-target="#ejecución-reproducible">7. Ejecución reproducible</a></li>
+  <li><a href="#validaciones-y-resultados" id="toc-validaciones-y-resultados" class="nav-link" data-scroll-target="#validaciones-y-resultados">8. Validaciones y resultados</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">9. Conclusión</a></li>
   </ul>
 </nav>
     </div>
@@ -309,41 +312,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="propósito" class="level2">
-<h2 class="anchored" data-anchor-id="propósito">1. Propósito</h2>
-<p>El pipeline organiza el recorrido de los datos desde el ensamble de origen hasta las tablas analíticas. La intención es que otra persona pueda repetir el proceso con la misma configuración y obtener las mismas reglas de limpieza, sin tener que modificar manualmente los archivos entre cada paso.</p>
-<p>El flujo planeado para esta entrega es:</p>
-<ol type="1">
-<li><strong>Ingesta:</strong> recuperar el ensamble de infraestructura escolar y sus atributos de contexto desde BigQuery.</li>
-<li><strong>Calidad:</strong> revisar tipos, faltantes, duplicados, rangos y llaves de cruce.</li>
-<li><strong>Limpieza:</strong> aplicar las reglas justificadas en preparacion.qmd y guardar un registro de los cambios.</li>
-<li><strong>Reducción:</strong> revisar asociaciones, redundancia y componentes principales.</li>
-<li><strong>Muestreo:</strong> conservar el conjunto completo porque el volumen es manejable y la cobertura territorial importa.</li>
-<li><strong>Carga:</strong> poblar dimensiones, hechos y consultas del DataMart.</li>
-</ol>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart TD
-    A["Fuentes SEP, CONAPO y PEF"] --&gt; B["Staging: ensamble crudo"]
-    B --&gt; C["Diagnóstico de calidad"]
-    C --&gt; D["Limpieza y registro de cambios"]
-    D --&gt; E["Reducción y selección de variables"]
-    E --&gt; F["Muestreo: no aplica"]
-    F --&gt; G["Data Warehouse: dimensiones y hechos"]
-    G --&gt; H["DataMart y consultas OLAP"]
-    H --&gt; I["Validaciones y evidencias"]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
+<section id="objetivo-del-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo-del-pipeline">1. Objetivo del pipeline</h2>
+<p>El pipeline de E2 integra los pasos de ingesta, diagnóstico de calidad, limpieza, reducción y muestreo del conjunto de datos de infraestructura escolar. Su propósito es generar un conjunto analítico limpio y reproducible, conservando el grano de análisis de un registro por CCT y año.</p>
+<p>La fuente analítica utilizada es la vista corregida proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo_v2, ubicada en el dataset eq_staging de Google BigQuery. Esta vista contiene 2,684 registros y permite recuperar correctamente las variables categóricas num_aulas y estructuras_atipicas.</p>
 </section>
-<section id="organización-de-carpetas" class="level2">
-<h2 class="anchored" data-anchor-id="organización-de-carpetas">2. Organización de carpetas</h2>
+<section id="arquitectura-y-configuración" class="level2">
+<h2 class="anchored" data-anchor-id="arquitectura-y-configuración">2. Arquitectura y configuración</h2>
+<p>El flujo se ejecuta desde pipeline/run_pipeline.py. Los parámetros de proyecto, datasets, vista de origen, semilla y criterios de preparación se mantienen en <code>pipeline/config.yaml</code>, mientras que las funciones de cada etapa se encuentran separadas dentro de pipeline/src/.</p>
+<p>La configuración utilizada para esta ejecución contempla:</p>
+<ul>
+<li>Proyecto de Google Cloud: <code>proyectoalmacenesdatos</code>.</li>
+<li>Dataset de origen: <code>eq_staging</code>.</li>
+<li>Vista de ingesta: <code>eda_ensamble_crudo_v2</code>.</li>
+<li>Dataset del almacén: <code>eq_dw</code>.</li>
+<li>Dataset del DataMart: <code>eq_mart</code>.</li>
+<li>Semilla de reproducibilidad: <code>42</code>.</li>
+<li>Muestreo: desactivado, por lo que se conserva el 100% de los registros.</li>
+</ul>
+<p>La autenticación con Google Cloud se realiza mediante Application Default Credentials. No se incorporan llaves de cuentas de servicio ni credenciales directamente en el repositorio.</p>
+</section>
+<section id="etapas-ejecutadas" class="level2">
+<h2 class="anchored" data-anchor-id="etapas-ejecutadas">3. Etapas ejecutadas</h2>
+<section id="ingesta" class="level3">
+<h3 class="anchored" data-anchor-id="ingesta">3.1 Ingesta</h3>
+<p>La ingesta consulta la vista eq_staging.eda_ensamble_crudo_v2 en BigQuery y recupera los registros para el procesamiento local. El resultado se exporta como pipeline/data/sample/analitico_crudo.csv.</p>
+<p>En la ejecución documentada se recuperaron 2,684 registros. La biblioteca de BigQuery Storage no estaba instalada, por lo que la descarga se realizó mediante el endpoint REST. Esto no impidió completar la ingesta.</p>
+</section>
+<section id="diagnóstico-de-calidad" class="level3">
+<h3 class="anchored" data-anchor-id="diagnóstico-de-calidad">3.2 Diagnóstico de calidad</h3>
+<p>La etapa de calidad revisa las características generales del conjunto de datos y genera los elementos necesarios para evaluar faltantes y valores atípicos. Durante la ejecución se conservaron los 2,684 registros.</p>
+<p>Se presentaron advertencias de cálculo relacionadas con medias de arreglos vacíos. Estas advertencias no detuvieron el proceso ni impidieron generar los archivos de salida; deben considerarse al revisar las métricas de columnas sin valores válidos.</p>
+</section>
+<section id="limpieza" class="level3">
+<h3 class="anchored" data-anchor-id="limpieza">3.3 Limpieza</h3>
+<p>La limpieza aplica las reglas documentadas para el conjunto de infraestructura escolar. Entre ellas se encuentran la revisión de duplicados con base en CCT y año, la corrección de inconsistencias identificadas y la eliminación de variables que no aportan información útil al análisis.</p>
+<p>Los ceros en las variables de equipamiento, como computadora y laptop, se conservan como ceros estructurales: representan planteles donde no se reportó ese equipo y no deben convertirse automáticamente en valores faltantes.</p>
+<p>Las variables num_aulas y estructuras_atipicas se conservan como categorías de texto, ya que sus valores de origen describen rangos o condiciones y no cantidades enteras directamente convertibles.</p>
+<p>Después de la limpieza se conservaron 2,684 registros. Las acciones aplicadas se documentan en <code>pipeline/data/sample/registro_limpieza.csv</code>.</p>
+</section>
+<section id="reducción" class="level3">
+<h3 class="anchored" data-anchor-id="reducción">3.4 Reducción</h3>
+<p>La etapa de reducción evaluó 54 variables con los criterios definidos en el proyecto. El resultado de la ejecución se registró como apto_proxy. Esta decisión corresponde a una evaluación de variables y no implica que se haya entrenado un modelo predictivo o de clustering.</p>
+<p>La reducción conserva las variables relevantes para describir el equipamiento, la conectividad, el contexto geográfico y las características de infraestructura. Las variables categóricas recuperadas pueden utilizarse en análisis posteriores mediante codificación adecuada.</p>
+</section>
+<section id="muestreo" class="level3">
+<h3 class="anchored" data-anchor-id="muestreo">3.5 Muestreo</h3>
+<p>El muestreo se encuentra desactivado en la configuración (<code>activo: false</code>). Por ello, no se redujo el número de observaciones y se conservó el 100% de los 2,684 registros.</p>
+<p>Esta decisión evita perder información de los planteles disponibles, dado que el conjunto de datos procesado tiene un tamaño manejable para las etapas de análisis realizadas.</p>
+</section>
+</section>
+<section id="archivos-generados" class="level2">
+<h2 class="anchored" data-anchor-id="archivos-generados">4. Archivos generados</h2>
+<p>La ejecución del pipeline produjo los siguientes archivos dentro de <code>pipeline/data/sample/</code>:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -351,155 +372,111 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ruta</th>
-<th>Función</th>
+<th style="text-align: left;">Archivo</th>
+<th style="text-align: left;">Contenido</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>pipeline/config.yaml</code></td>
-<td>Proyecto, datasets, umbrales, semilla y parámetros de salida.</td>
+<td style="text-align: left;"><code>analitico_crudo.csv</code></td>
+<td style="text-align: left;">Datos recuperados desde la vista de BigQuery antes de la preparación.</td>
 </tr>
 <tr class="even">
-<td><code>pipeline/run_pipeline.py</code></td>
-<td>Punto de entrada para ejecutar el flujo.</td>
+<td style="text-align: left;"><code>analitico_limpio.csv</code></td>
+<td style="text-align: left;">Datos después de calidad, limpieza, reducción y evaluación de muestreo.</td>
 </tr>
 <tr class="odd">
-<td><code>pipeline/src/</code></td>
-<td>Código de ingesta, calidad, limpieza, reducción, muestreo y carga.</td>
-</tr>
-<tr class="even">
-<td><code>pipeline/data/sample/</code></td>
-<td>Ubicación reservada para los CSV reales que consumen las páginas de E2.</td>
-</tr>
-<tr class="odd">
-<td><code>pipeline/output/</code></td>
-<td>Salida de pruebas de demostración; no debe confundirse con resultados reales.</td>
-</tr>
-<tr class="even">
-<td><code>sql/01_ddl_dw.sql</code></td>
-<td>Creación de dimensiones y tabla de hechos.</td>
-</tr>
-<tr class="odd">
-<td><code>sql/02_etl_poblar_dw.sql</code></td>
-<td>Transformación y carga desde staging al esquema estrella.</td>
-</tr>
-<tr class="even">
-<td><code>sql/03_validaciones_dw.sql</code></td>
-<td>Conteos, llaves huérfanas, unicidad del grano y llaves nulas.</td>
-</tr>
-<tr class="odd">
-<td><code>sql/04_consultas_datamart.sql</code></td>
-<td>Consultas analíticas y agregaciones OLAP.</td>
+<td style="text-align: left;"><code>registro_limpieza.csv</code></td>
+<td style="text-align: left;">Registro de las acciones de limpieza aplicadas.</td>
 </tr>
 </tbody>
 </table>
+<p>Estos archivos permiten revisar el resultado de la preparación sin volver a consultar manualmente cada etapa.</p>
 </section>
-<section id="arquitectura-de-carga-al-data-warehouse" class="level2">
-<h2 class="anchored" data-anchor-id="arquitectura-de-carga-al-data-warehouse">3. Arquitectura de carga al Data Warehouse</h2>
-<p>El modelo utiliza un esquema estrella dentro del dataset eq_dw. Las dimensiones describen el plantel, la ubicación, el ciclo escolar, el perfil de hardware y el contexto de marginación. La tabla de hechos fact_infraestructura_escolar concentra los conteos de computadoras y laptops, conectividad y montos calculados.</p>
-<p>El grano esperado de la tabla de hechos es un registro por plantel y ciclo escolar. Las llaves sustitutas (sk_*) conectan cada hecho con sus dimensiones. La carga está escrita con CREATE OR REPLACE, de modo que volver a ejecutar el script reemplaza el resultado anterior en lugar de acumular duplicados.</p>
-<p>La carga de dim_perfil_hardware utiliza cuatro perfiles operativos: sin equipamiento, laboratorio básico sin internet, laboratorio básico con internet y laboratorio consolidado. Son categorías de trabajo definidas por el equipo, no una certificación del estado físico de las computadoras.</p>
+<section id="integración-con-el-data-warehouse-de-e1" class="level2">
+<h2 class="anchored" data-anchor-id="integración-con-el-data-warehouse-de-e1">5. Integración con el Data Warehouse de E1</h2>
+<p>El Data Warehouse de E1 ya contiene las tablas dimensionales y la tabla de hechos correspondientes a los 2,684 planteles. Durante la revisión se verificó que la tabla eq_dw.fact_infraestructura_escolar contiene 2,684 registros y que las claves de CCT están asociadas con la dimensión correspondiente.</p>
+<p>También se detectó que la vista original eq_staging.eda_ensamble_crudo convertía num_aulas y estructuras_atipicas mediante SAFE_CAST a enteros. Como los valores originales son categorías textuales, esa conversión producía valores nulos.</p>
+<p>Para resolverlo se creó la vista corregida:</p>
+<p><code>proyectoalmacenesdatos.eq_staging.eda_ensamble_crudo_v2</code></p>
+<p>Esta vista recupera las dos variables desde eq_staging.Infraestructura, utilizando CCT y año como claves de correspondencia. La validación confirmó 2,684 registros, 2,684 CCT distintos y cero valores nulos en ambas variables.</p>
+<p>Posteriormente se creó la vista integrada:</p>
+<p><code>proyectoalmacenesdatos.eq_dw.vw_fact_infraestructura_escolar_e2</code></p>
+<p>Esta vista relaciona la tabla de hechos existente con la dimensión de CCT y la fuente corregida. Su validación confirmó 2,684 registros y cero valores nulos en num_aulas y estructuras_atipicas.</p>
+<p><strong>Importante:</strong> estas vistas permiten consultar las variables recuperadas junto con los hechos existentes, pero no modifican físicamente la tabla de hechos original. Las columnas que se agregaron previamente a la tabla de hechos permanecen sin completar porque la operación UPDATE no pudo ejecutarse.</p>
 </section>
-<section id="claves-y-manejo-de-cambios-scd" class="level2">
-<h2 class="anchored" data-anchor-id="claves-y-manejo-de-cambios-scd">4. Claves y manejo de cambios (SCD)</h2>
-<p>Las dimensiones utilizan llaves sustitutas (sk_cct, sk_geografica, sk_fecha, sk_perfil_hardware y sk_marginacion). El CCT y los atributos naturales de ubicación se conservan para poder rastrear cada registro hasta su fuente. La llave del hecho (sk_hecho) identifica cada fila de la tabla de hechos, cuyo grano se definió como un plantel por ciclo escolar.</p>
-<p>Para esta entrega utilizamos una política equivalente a SCD tipo 1 en las dimensiones descriptivas: si se corrige un atributo, se reemplaza por su valor corregido y no se conserva una versión histórica. La razón es que el ensamble actual contiene una observación por CCT y no permite reconstruir cambios de una misma escuela a través del tiempo. El año de levantamiento sí se conserva en dim_fecha.</p>
-<p>Si en una fase posterior se integran observaciones repetidas del mismo plantel y se necesita consultar su información histórica, se deberá implementar SCD tipo 2 en la dimensión correspondiente, agregando fechas de vigencia y una llave sustituta distinta por cada versión. No se simula ese historial con los datos actuales.</p>
+<section id="restricción-de-facturación-y-alcance-de-la-carga" class="level2">
+<h2 class="anchored" data-anchor-id="restricción-de-facturación-y-alcance-de-la-carga">6. Restricción de facturación y alcance de la carga</h2>
+<p>Durante la integración se intentó actualizar la tabla de hechos para incorporar físicamente las variables recuperadas. BigQuery rechazó la operación DML porque el proyecto de Google Cloud no tiene habilitada la facturación y esa operación no está permitida bajo la configuración gratuita utilizada.</p>
+<p>Por esta razón, se conservó la tabla de hechos original y se resolvió la consulta de las variables mediante las vistas descritas en la sección anterior. No se habilitó facturación ni se sustituyeron las tablas existentes.</p>
+<p>La ejecución final del pipeline se realizó con la opción –sin-carga, para ejecutar las etapas de preparación local sin iniciar los scripts SQL que reconstruyen o reemplazan tablas del Data Warehouse y del DataMart.</p>
 </section>
-<section id="reglas-de-transformación-relevantes" class="level2">
-<h2 class="anchored" data-anchor-id="reglas-de-transformación-relevantes">5. Reglas de transformación relevantes</h2>
-<ul>
-<li>Se estandarizan CCT, entidad y municipio mediante limpieza de espacios y mayúsculas.</li>
-<li>Los valores faltantes de nombre se sustituyen por una etiqueta controlada, sin inventar un nombre de escuela.</li>
-<li>Los ceros de computadoras y laptops se conservan porque representan ausencia de equipo reportado.</li>
-<li>El ahorro de licenciamiento se estima con el supuesto de <strong>$2,500 MXN por equipo</strong>. Es un supuesto del proyecto y debe presentarse como estimación, no como precio oficial.</li>
-<li>La variable con_luz se conserva en el SQL actual como atributo de compatibilidad, pero no debe interpretarse como indicador útil porque en el EDA presenta un único valor.</li>
-<li>pob_total se deja nulo en la carga actual porque el ensamble descrito no aporta una población municipal vinculada al nivel requerido. No se debe interpretar como cero habitantes.</li>
-</ul>
-</section>
-<section id="ejecución" class="level2">
-<h2 class="anchored" data-anchor-id="ejecución">6. Ejecución</h2>
-<p>Desde la carpeta pipeline/, instalar las dependencias indicadas en requirements.txt y autenticar BigQuery con las credenciales autorizadas del proyecto. No se deben guardar llaves JSON ni credenciales en el repositorio.</p>
+<section id="ejecución-reproducible" class="level2">
+<h2 class="anchored" data-anchor-id="ejecución-reproducible">7. Ejecución reproducible</h2>
+<p>Desde la carpeta del proyecto, con el entorno virtual y las dependencias instaladas, el flujo de preparación se ejecuta con:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> pipeline</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> auth application-default login</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_pipeline.py <span class="at">--demo</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>La opción –demo sirve para comprobar el flujo con datos sintéticos y sin consultar BigQuery. Sus archivos se escriben en pipeline/output/. <strong>No se deben usar las cifras de esa corrida como evidencia del proyecto.</strong></p>
-<p>Para una ejecución real se requiere que los módulos de ingesta y carga estén conectados a las tablas existentes en BigQuery, que los nombres de tablas de config.yaml coincidan con el proyecto y que la cuenta tenga permisos suficientes. Después de esa verificación se ejecuta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_pipeline.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Las páginas E2 leen pipeline/data/sample/analitico_crudo.csv y analitico_limpio.csv. Antes de entregar hay que comprobar que esos archivos provengan de la corrida real y que el registro de limpieza se haya generado.</p>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_pipeline.py <span class="at">--sin-carga</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Esta modalidad ejecuta ingesta, calidad, limpieza, reducción y muestreo, y genera los archivos CSV correspondientes. La salida confirma que la carga se omitió y que el Data Warehouse no fue modificado.</p>
+<p>No se debe ejecutar python run_pipeline.py sin –sin-carga en el entorno actual sin revisar previamente los scripts de carga y contar con autorización del equipo. Los scripts SQL asociados utilizan instrucciones CREATE OR REPLACE TABLE, que pueden reemplazar tablas existentes. Además, la carga física de las variables recuperadas requiere resolver la restricción de facturación o definir otra estrategia de integración aprobada por el equipo.</p>
 </section>
-<section id="validaciones-sql-del-data-warehouse" class="level2">
-<h2 class="anchored" data-anchor-id="validaciones-sql-del-data-warehouse">7. Validaciones SQL del Data Warehouse</h2>
-<p>El archivo sql/03_validaciones_dw.sql incluye cuatro comprobaciones:</p>
-<ol type="1">
-<li>Conteo de filas en cada dimensión y en la tabla de hechos.</li>
-<li>Búsqueda de llaves huérfanas al relacionar hechos con dimensiones.</li>
-<li>Revisión de unicidad del grano mediante la combinación de plantel y fecha.</li>
-<li>Conteo de llaves foráneas nulas en la tabla de hechos.</li>
-</ol>
-<p>Los resultados esperados que aparecen como comentarios en el SQL son criterios de aceptación, no resultados que debamos dar por cumplidos sin ejecutar las consultas. En particular, la cantidad esperada de hechos es 2,684; si el conteo real es distinto, se debe investigar antes de cerrar la entrega.</p>
-</section>
-<section id="consultas-analíticas-del-datamart" class="level2">
-<h2 class="anchored" data-anchor-id="consultas-analíticas-del-datamart">8. Consultas analíticas del DataMart</h2>
-<p>El archivo sql/04_consultas_datamart.sql contiene consultas para responder preguntas del proyecto:</p>
-<ul>
-<li>Ahorro estimado y parque reacondicionable por municipio.</li>
-<li>Planteles y equipos por nivel educativo.</li>
-<li>Conectividad y ahorro por grado de marginación y entidad.</li>
-<li>Distribución de planteles por perfil de hardware.</li>
-<li>Resúmenes con ROLLUP, GROUPING SETS y funciones de ventana para subtotales, rankings y porcentajes.</li>
-</ul>
-<p>Estas consultas permiten pasar de los registros individuales a indicadores que pueden apoyar la priorización de brigadas. Los resultados deben interpretarse dentro de la cobertura de 19 entidades y 392 municipios documentada en el EDA.</p>
-</section>
-<section id="prueba-de-ejecución-independiente" class="level2">
-<h2 class="anchored" data-anchor-id="prueba-de-ejecución-independiente">9. Prueba de ejecución independiente</h2>
-<p>La prueba externa consiste en que un integrante distinto de quien preparó el código clone el repositorio y siga las instrucciones del README. Debe registrar:</p>
+<section id="validaciones-y-resultados" class="level2">
+<h2 class="anchored" data-anchor-id="validaciones-y-resultados">8. Validaciones y resultados</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Elemento a comprobar</th>
-<th>Evidencia que se debe guardar</th>
+<th style="text-align: left;">Validación</th>
+<th style="text-align: right;">Resultado</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Instalación</td>
-<td>Salida de instalación de dependencias o versión de Python.</td>
+<td style="text-align: left;">Registros recuperados desde staging</td>
+<td style="text-align: right;">2,684</td>
 </tr>
 <tr class="even">
-<td>Ejecución de prueba</td>
-<td>Salida de python run_pipeline.py –demo, identificada expresamente como demo.</td>
+<td style="text-align: left;">Registros después de calidad</td>
+<td style="text-align: right;">2,684</td>
 </tr>
 <tr class="odd">
-<td>Ejecución real</td>
-<td>Salida del pipeline conectado a BigQuery, sin credenciales incluidas.</td>
+<td style="text-align: left;">Registros después de limpieza</td>
+<td style="text-align: right;">2,684</td>
 </tr>
 <tr class="even">
-<td>Carga al DW</td>
-<td>Resultado de los conteos por tabla.</td>
+<td style="text-align: left;">Registros después de reducción</td>
+<td style="text-align: right;">2,684</td>
 </tr>
 <tr class="odd">
-<td>Integridad</td>
-<td>Resultado de las consultas de llaves huérfanas, llaves nulas y unicidad.</td>
+<td style="text-align: left;">Registros después del muestreo</td>
+<td style="text-align: right;">2,684</td>
 </tr>
 <tr class="even">
-<td>DataMart</td>
-<td>Captura de al menos una consulta ejecutada y sus resultados.</td>
+<td style="text-align: left;">Porcentaje de registros conservados</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Registros en la tabla de hechos de E1</td>
+<td style="text-align: right;">2,684</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Registros en la vista integrada E2</td>
+<td style="text-align: right;">2,684</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nulos en <code>num_aulas</code> en la vista integrada</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nulos en <code>estructuras_atipicas</code> en la vista integrada</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>
+<p>Las validaciones indican que la preparación local conservó el conjunto completo de observaciones y que las variables recuperadas están disponibles mediante la vista integrada de E2. La carga física de esas dos variables en la tabla de hechos queda pendiente por la restricción de DML del proyecto.</p>
 </section>
-<section id="cierre" class="level2">
-<h2 class="anchored" data-anchor-id="cierre">10. Cierre</h2>
-<p>Con esta estructura queda documentado cómo se conectan la preparación de datos, el modelo estrella y las consultas del DataMart. La reproducibilidad no depende solamente de tener scripts: también requiere conservar la configuración, registrar las transformaciones y adjuntar evidencia de que otra persona pudo repetir la ejecución. Esa última comprobación es el paso que falta realizar con el entorno real de BigQuery.</p>
+<section id="conclusión" class="level2">
+<h2 class="anchored" data-anchor-id="conclusión">9. Conclusión</h2>
+<p>El pipeline permite reproducir las etapas de ingesta y preparación de los datos, conservar los 2,684 planteles y generar los archivos analíticos y el registro de limpieza. La corrección de <code>num_aulas</code> y estructuras_atipicas se realizó mediante vistas en BigQuery, evitando alterar o reemplazar las tablas de E1.</p>
+<p>El resultado mantiene disponible la información necesaria para el análisis de E2 y deja documentada la limitación de la carga física al Data Warehouse. Para futuras ejecuciones, se debe conservar la modalidad –sin-carga mientras no se revise y autorice expresamente una estrategia segura de actualización del almacén.</p>
 
 
 </section>

@@ -15,11 +15,32 @@ def tabla_calidad(df):
     )
 
 
-def atipicos_iqr(serie, k=1.5):
-    """Marca valores fuera de [Q1 - k*IQR, Q3 + k*IQR]."""
-    q1, q3 = serie.quantile(0.25), serie.quantile(0.75)
-    inf, sup = q1 - k * (q3 - q1), q3 + k * (q3 - q1)
-    return ((serie < inf) | (serie > sup)).fillna(False), (float(inf), float(sup))
+
+def atipicos_iqr(serie):
+    import pandas as pd
+
+    # Convertir a números y excluir valores nulos
+    numerica = pd.to_numeric(serie, errors="coerce")
+    validos = numerica.dropna().astype(float)
+
+    # Si no hay datos numéricos, no hay atípicos que evaluar
+    if validos.empty:
+        mascara = pd.Series(False, index=serie.index)
+        return mascara, (float("nan"), float("nan"))
+
+    q1 = float(validos.quantile(0.25))
+    q3 = float(validos.quantile(0.75))
+
+    iqr = q3 - q1
+    inferior = q1 - 1.5 * iqr
+    superior = q3 + 1.5 * iqr
+
+    mascara = (
+        (numerica < inferior) | (numerica > superior)
+    ).fillna(False)
+
+    return mascara, (float(inferior), float(superior))
+
 
 
 def atipicos_z_robusto(serie, umbral=3.5):
